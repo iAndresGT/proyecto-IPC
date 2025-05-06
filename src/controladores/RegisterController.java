@@ -12,29 +12,33 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 
 /**
  * FXML Controller class
  *
- * @author marco
+ * @author Usuario
  */
 public class RegisterController implements Initializable {
 
     @FXML
-    private Label regBirthError;
-    @FXML
-    private Label regPassErr;
-    @FXML
-    private Label regMailErr;
-    @FXML
-    private Label regCon;
-    @FXML
-    private TextField regPass;
+    private TextField RegUser;
     @FXML
     private Label regUserError;
     @FXML
-    private TextField RegUser;
+    private Label regCon;
+    @FXML
+    private PasswordField regPass;
+    @FXML
+    private Label regPasswordErr;
+    @FXML
+    private Label regCorreo;
+    @FXML
+    private TextField regMail;
+    @FXML
+    private Label regBirthError;
     @FXML
     private DatePicker regBirth;
     @FXML
@@ -42,9 +46,9 @@ public class RegisterController implements Initializable {
     @FXML
     private Button volverButton;
     @FXML
-    private Label regCorreo;
+    private Button regImButton;
     @FXML
-    private TextField regMail;
+    private ImageView regIm;
 
     /**
      * Initializes the controller class.

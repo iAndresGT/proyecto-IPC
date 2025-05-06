@@ -30,63 +30,75 @@
       <RowConstraints maxHeight="72.0" minHeight="10.0" prefHeight="58.39999999999998" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <Label fx:id="regBirthError" prefHeight="22.0" prefWidth="284.0" textFill="RED" GridPane.columnSpan="2" GridPane.rowIndex="4">
-         <GridPane.margin>
-            <Insets left="300.0" />
-         </GridPane.margin>
-         <padding>
-            <Insets top="20.0" />
-         </padding>
-      </Label>
-      <Label fx:id="regPassErr" prefHeight="18.0" prefWidth="290.0" textFill="RED" GridPane.columnSpan="2" GridPane.rowIndex="2">
-         <GridPane.margin>
-            <Insets left="300.0" />
-         </GridPane.margin>
-      </Label>
-      <Label fx:id="regMailErr" prefHeight="18.0" prefWidth="285.0" textFill="RED" GridPane.columnSpan="2" GridPane.rowIndex="3">
-         <GridPane.margin>
-            <Insets left="300.0" />
-         </GridPane.margin>
-      </Label>
-      <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+      <HBox alignment="CENTER_LEFT" maxHeight="50.0" maxWidth="600.0" minHeight="50.0" minWidth="600.0" prefHeight="100.0" prefWidth="200.0" GridPane.columnSpan="2" GridPane.rowIndex="1">
          <children>
-            <Label fx:id="regCon" prefHeight="18.0" prefWidth="402.0" text="Contraseña:" textFill="#0067ff">
-               <font>
-                  <Font name="Arial" size="12.0" />
-               </font>
-               <VBox.margin>
-                  <Insets left="20.0" />
-               </VBox.margin>
-            </Label>
-            <PasswordField fx:id="regPass" prefHeight="26.0" prefWidth="522.0">
-               <VBox.margin>
-                  <Insets left="20.0" right="332.0" />
-               </VBox.margin>
-            </PasswordField>
+            <VBox maxWidth="300.0" minWidth="300.0" prefWidth="300.0">
+               <children>
+                  <Label prefHeight="18.0" prefWidth="89.0" text="Usuario:" textFill="#0067ff">
+                     <VBox.margin>
+                        <Insets left="20.0" top="10.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font name="Arial" size="12.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="RegUser" maxWidth="250.0" minWidth="250.0" prefHeight="26.0" prefWidth="248.0">
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </TextField>
+               </children>
+            </VBox>
+            <Label fx:id="regUserError" prefWidth="250.0" textFill="RED" />
          </children>
-      </VBox>
-      <Label fx:id="regUserError" prefHeight="18.0" prefWidth="280.0" textFill="RED" GridPane.columnSpan="2" GridPane.rowIndex="1">
-         <GridPane.margin>
-            <Insets left="300.0" />
-         </GridPane.margin>
-      </Label>
-      <VBox prefHeight="63.0" prefWidth="472.0" GridPane.rowIndex="1">
+      </HBox>
+      <HBox alignment="CENTER_LEFT" maxHeight="50.0" maxWidth="600.0" minHeight="50.0" minWidth="600.0" prefHeight="100.0" prefWidth="200.0" GridPane.columnSpan="2" GridPane.rowIndex="2">
          <children>
-            <Label prefHeight="18.0" prefWidth="89.0" text="Usuario:" textFill="#0067ff">
-               <VBox.margin>
-                  <Insets left="20.0" top="10.0" />
-               </VBox.margin>
-               <font>
-                  <Font name="Arial" size="12.0" />
-               </font>
-            </Label>
-            <TextField fx:id="RegUser" maxWidth="248.0" minWidth="248.0" prefHeight="26.0" prefWidth="248.0">
-               <VBox.margin>
-                  <Insets left="20.0" />
-               </VBox.margin>
-            </TextField>
+            <VBox maxWidth="300.0" minWidth="300.0" prefWidth="300.0">
+               <children>
+                  <Label fx:id="regCon" prefHeight="18.0" prefWidth="100.0" text="Contraseña:" textFill="#0067ff">
+                     <font>
+                        <Font name="Arial" size="12.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </Label>
+                  <PasswordField fx:id="regPass" maxWidth="250.0" minWidth="250.0" prefHeight="26.0" prefWidth="522.0">
+                     <VBox.margin>
+                        <Insets left="20.0" right="332.0" />
+                     </VBox.margin>
+                  </PasswordField>
+               </children>
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+            </VBox>
+            <Label fx:id="regPasswordErr" prefWidth="250.0" textFill="RED" />
          </children>
-      </VBox>
+      </HBox>
+      <HBox alignment="CENTER_LEFT" maxHeight="50.0" minHeight="50.0" prefHeight="50.0" prefWidth="200.0" GridPane.columnSpan="2" GridPane.rowIndex="3">
+         <children>
+            <VBox maxWidth="300.0" minWidth="300.0" prefHeight="200.0" prefWidth="300.0">
+               <children>
+                  <Label fx:id="regCorreo" prefHeight="18.0" prefWidth="337.0" text="E-Mail:" textFill="#0067ff">
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding>
+                     <font>
+                        <Font name="Arial" size="12.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="regMail" maxWidth="250.0" minWidth="250.0">
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </TextField>
+               </children>
+            </VBox>
+            <Label fx:id="regBirthError" prefWidth="250.0" textFill="RED" />
+         </children>
+      </HBox>
       <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnSpan="2" GridPane.rowIndex="4">
          <children>
             <Label maxHeight="30.0" prefHeight="30.0" prefWidth="310.0" text="Fecha de nacimiento:" textFill="#0067ff">
@@ -134,23 +146,6 @@
             <Insets bottom="10.0" left="120.0" />
          </GridPane.margin>
       </Button>
-      <VBox prefHeight="200.0" prefWidth="100.0" GridPane.rowIndex="3">
-         <children>
-            <Label fx:id="regCorreo" prefHeight="18.0" prefWidth="337.0" text="E-Mail:" textFill="#0067ff">
-               <padding>
-                  <Insets left="20.0" />
-               </padding>
-               <font>
-                  <Font name="Arial" size="12.0" />
-               </font>
-            </Label>
-            <TextField fx:id="regMail" maxWidth="248.0" minWidth="248.0">
-               <VBox.margin>
-                  <Insets left="20.0" />
-               </VBox.margin>
-            </TextField>
-         </children>
-      </VBox>
       <Button fx:id="regImButton" mnemonicParsing="false" prefHeight="44.0" prefWidth="52.0" GridPane.rowIndex="5">
          <GridPane.margin>
             <Insets left="20.0" top="10.0" />
