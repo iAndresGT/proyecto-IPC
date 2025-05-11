@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vistas.LoginController">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.InicioController">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -47,13 +47,13 @@
          <children>
             <HBox alignment="CENTER" prefHeight="358.0" prefWidth="600.0">
                <children>
-                  <Button fx:id="autButton" mnemonicParsing="false" prefHeight="238.0" prefWidth="232.0" text="AUTENTIFICARSE">
+                  <Button fx:id="autButton" mnemonicParsing="false" onAction="#autPage" prefHeight="238.0" prefWidth="232.0" text="AUTENTIFICARSE">
                      <font>
                         <Font name="System Bold" size="24.0" />
                      </font>
                   </Button>
                   <Label prefHeight="18.0" prefWidth="39.0" />
-                  <Button fx:id="regButton" mnemonicParsing="false" prefHeight="238.0" prefWidth="246.0" text="REGISTRARSE">
+                  <Button fx:id="regButton" mnemonicParsing="false" onAction="#regPage" prefHeight="238.0" prefWidth="246.0" text="REGISTRARSE">
                      <font>
                         <Font name="System Bold" size="24.0" />
                      </font>
