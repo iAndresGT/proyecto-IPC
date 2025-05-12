@@ -15,7 +15,6 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -39,26 +38,21 @@ public class LoginController implements Initializable {
     @FXML
     private TextField iniUser;
     @FXML
-    private Label regCon;
-    @FXML
-    private Button iniButton;
-    @FXML
     private Label iniErrorLabel;
     @FXML
     private PasswordField iniPass;
-    @FXML
-    private Button iniVolver;
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
+        usuario = null;
     }    
 
     @FXML
     private void autVolver(ActionEvent event) throws IOException {
-        cambiarVentana("/vistas/inicio.fxml", "Pantalla Inicio Nautica UPV", event);
+        cambiarVentana("/vistas/inicio.fxml", "Pantalla Inicio Nautica UPV", event, false);
     }
 
     @FXML
@@ -74,38 +68,39 @@ public class LoginController implements Initializable {
                 //TODO CORRECTO
                 System.out.println("Todo BIEN");
                 usuario = nav.authenticate(nickName, password);
-                cambiarVentana("/vistas/MenuUser.fxml", "Menú Usuario", event); //REALMENTE NO HACE FALTA :: Pero queda mas limpio? :)
-            } else {/*CONTRASEÑA INCORRECTA??*/
+                cambiarVentana("/vistas/MenuUser.fxml", "Menú Usuario", event, true); //REALMENTE NO HACE FALTA :: Pero queda mas limpio? :)
+            } else {/*CONTRASEÑA INCORRECTA*/
                 iniErrorLabel.setText("Error al Iniciar Sesión :(");
             }
-        } else {/*PERSONA NO REGISTARDA??*/
+        } else {/*PERSONA NO REGISTARDA*/
             iniErrorLabel.setText("Error al Iniciar Sesión :(");
         }
     } 
     
-    private void cambiarVentana(String ruta, String title, ActionEvent event) throws IOException {
+    private void cambiarVentana(String ruta, String title, ActionEvent event, boolean forward) throws IOException {
         Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                actualStage.close();
+        actualStage.close();
 
-                // 1- creación del grafo de escena a partir del fichero FXML
-                FXMLLoader loader = new  FXMLLoader(getClass().getResource(ruta));
-                Parent root = loader.load();
-                
-                
-                ///IMPORTANTE: INFORMAR AL CONTROLADOR MENU PRINCIPAL DEL USUARIO QUE ENTRA
-                MenuUserController menuUserController = loader.getController();
-                menuUserController.setUser(usuario);
-                
-                //======================================================================
-                // 2- creación de la escena con el nodo raiz del grafo de escena
-                Scene scene = new Scene(root);
-                //======================================================================
-                // 3- asiganación de la escena al Stage que recibe el metodo 
-                //     - configuracion del stage
-                //     - se muestra el stage de manera no modal mediante el metodo show()
-                Stage stage = new Stage();
-                stage.setTitle(title);
-                stage.setScene(scene);
-                stage.show();
+        // 1- creación del grafo de escena a partir del fichero FXML
+        FXMLLoader loader = new  FXMLLoader(getClass().getResource(ruta));
+        Parent root = loader.load();
+        
+        if(forward) {
+            ///IMPORTANTE: INFORMAR AL CONTROLADOR MENU PRINCIPAL DEL USUARIO QUE ENTRA
+            MenuUserController menuUserController = loader.getController();
+            menuUserController.setUser(usuario);
+        }
+              
+        //======================================================================
+        // 2- creación de la escena con el nodo raiz del grafo de escena
+        Scene scene = new Scene(root);
+        //======================================================================
+        // 3- asiganación de la escena al Stage que recibe el metodo 
+        //     - configuracion del stage
+        //     - se muestra el stage de manera no modal mediante el metodo show()
+        Stage stage = new Stage();
+        stage.setTitle(title);
+        stage.setScene(scene);
+        stage.show();
     }
 }

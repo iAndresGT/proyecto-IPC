@@ -14,7 +14,10 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.User;
 import model.Navigation;
@@ -27,19 +30,34 @@ import model.Navigation;
 public class MenuUserController implements Initializable {
 
     
-    private User currentUser;
+    private User currentUser = null;
+    @FXML
+    private ImageView imgUser;
+    @FXML
+    private Label nickNameText;
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
+        if(currentUser != null) {
+            refresh();
+        }
     }    
 
     public void setUser(User user) {
         this.currentUser = user;
         // Puedes usar currentUser ahora para mostrar datos en la vista
         System.out.println("Bienvenido " + currentUser.getNickName());
+        
+        refresh();
+    }
+    
+    public void refresh() {
+        /* ===== FOTO Y NICKNAME ===== */
+        imgUser.setImage(currentUser.getAvatar());
+        nickNameText.setText(currentUser.getNickName());
     }
     
     private void cambiarVentana(String ruta, String title, ActionEvent event) throws IOException {
@@ -69,6 +87,24 @@ public class MenuUserController implements Initializable {
         ///Ir a primera ventana
         cambiarVentana("/vistas/inicio.fxml", "Menú Inicio Nautica", event);
         
+    }
+
+    @FXML
+    private void modifyUser(ActionEvent event) throws IOException {
+        FXMLLoader miCargador = new FXMLLoader(getClass().getResource("/vistas/ModifyUser.fxml"));
+        Parent root = miCargador.load();
+        ModUserController miControlador = miCargador.getController();
+        
+        miControlador.initUser(currentUser);
+        
+        Scene scene = new Scene(root, 600, 500);
+        Stage stage = new Stage();
+        stage.setScene(scene);
+        stage.setTitle("Modificar de Perfil");
+        stage.initModality(Modality.APPLICATION_MODAL);
+        
+        stage.showAndWait();
+        refresh();
     }
 
  

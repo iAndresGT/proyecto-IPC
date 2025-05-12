@@ -64,7 +64,7 @@
             </HBox>
             <HBox alignment="CENTER" prefHeight="42.0" prefWidth="514.0">
                <children>
-                  <Label fx:id="regCon" prefHeight="22.0" prefWidth="87.0" text="Contraseña:">
+                  <Label prefHeight="22.0" prefWidth="87.0" text="Contraseña:">
                      <font>
                         <Font name="System Bold" size="15.0" />
                      </font>
@@ -76,7 +76,7 @@
             <VBox alignment="CENTER" prefHeight="148.0" prefWidth="534.0">
                <children>
                   <Label fx:id="iniErrorLabel" alignment="CENTER" prefHeight="18.0" prefWidth="196.0" textFill="RED" />
-                  <Button fx:id="iniButton" mnemonicParsing="false" onAction="#iniSesion" prefHeight="40.0" prefWidth="210.0" text="Iniciar sesión">
+                  <Button mnemonicParsing="false" onAction="#iniSesion" prefHeight="40.0" prefWidth="210.0" text="Iniciar sesión">
                      <font>
                         <Font name="Arial" size="15.0" />
                      </font>
@@ -84,7 +84,7 @@
                         <Insets top="15.0" />
                      </VBox.margin>
                   </Button>
-                  <Button fx:id="iniVolver" mnemonicParsing="false" onAction="#autVolver" prefHeight="14.0" prefWidth="89.0" text="Volver">
+                  <Button mnemonicParsing="false" onAction="#autVolver" prefHeight="14.0" prefWidth="89.0" text="Volver">
                      <VBox.margin>
                         <Insets top="15.0" />
                      </VBox.margin>

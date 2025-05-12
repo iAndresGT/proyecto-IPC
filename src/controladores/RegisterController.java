@@ -47,11 +47,11 @@ public class RegisterController implements Initializable {
     
     /* ===== VALIDATING BOOLS =====*/
     //properties to control valid fields values.
-    private BooleanProperty validNick;
-    private BooleanProperty validPassword;
-    private BooleanProperty validConfirm;
-    private BooleanProperty validEmail;
-    private BooleanProperty validBirth;
+    private boolean validNick = false;
+    private boolean validPassword = false;
+    private boolean validConfirm = false;
+    private boolean validEmail = false;
+    private boolean validBirth = false;
     
     @FXML
     private TextField regNick;
@@ -67,15 +67,6 @@ public class RegisterController implements Initializable {
     private DatePicker regBirth;
     @FXML
     private Label regBirthError;
-    
-    /* ===== LISTENERS ===== */
-    // listener to register on textProperty() or valueProperty()
-    private ChangeListener<String> listenerNick;
-    private ChangeListener<String> listenerPassword;
-    private ChangeListener<String> listenerConfirm;
-    private ChangeListener<String> listenerEmail;
-    private ChangeListener<LocalDate> listenerBirth;
-    
     @FXML
     private Label regEmailError;
     @FXML
@@ -90,31 +81,31 @@ public class RegisterController implements Initializable {
     
     private void checkNick() {
         boolean isValid = User.checkNickName(regNick.getText());
-        validNick.set(isValid);
+        validNick = isValid;
         showError(isValid, regNick, regNickError); //muestra o esconde el mensaje de error
     }
     
     private void checkPassword() {
         boolean isValid = User.checkPassword(regPass.getText());
-        validPassword.set(isValid);
+        validPassword = isValid;
         showError(isValid, regPass, regPasswordError); //muestra o esconde el mensaje de error
     }
     
     private void checkPasswordComp() {
         boolean isValid = regPass.getText().equals(regPassComp.getText());
-        validConfirm.set(isValid);
+        validConfirm = isValid;
         showError(isValid, regPassComp, regPasswordCompError); //muestra o esconde el mensaje de error
     }
     
     private void checkEmail() {
         boolean isValid = User.checkEmail(regEmail.getText());
-        validEmail.set(isValid);
+        validEmail = isValid;
         showError(isValid, regEmail, regEmailError); //muestra o esconde el mensaje de error
     }
     
     private void checkBirth() {
-        boolean isValid = regBirth.getValue() != null;
-        validBirth.set(isValid);
+        boolean isValid = regBirth.getValue() != null && regBirth.getValue().isBefore(LocalDate.now().minusYears(16));
+        validBirth = isValid;
         showError(isValid, regBirth, regBirthError); //muestra o esconde el mensaje de error
     }
     
@@ -128,79 +119,7 @@ public class RegisterController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
        
-        // ======= COMPROBAR NICK =======
-        validNick = new SimpleBooleanProperty(false);
-
-        //When the field loses focus, the field is validated. 
-        regNick.focusedProperty().addListener((obs, oldVal, newVal) -> {
-            if (!newVal) {
-                checkNick();
-                if (!validNick.get()) {
-                    //If it is not correct, a listener is added to the text or value 
-                    //so that the field is validated while it is being edited.
-                    if (listenerNick == null) {
-                        listenerNick = (a, b, c) -> checkNick();
-                        regNick.textProperty().addListener(listenerNick);
-                    }
-                }
-            }
-        });
-        
-        // ======= COMPROBAR PASSWORD =======
-        validPassword = new SimpleBooleanProperty(false);
-
-        //When the field loses focus, the field is validated. 
-        regPass.focusedProperty().addListener((obs, oldVal, newVal) -> {
-            if (!newVal) {
-                checkPassword();
-                if (!validPassword.get()) {
-                    //If it is not correct, a listener is added to the text or value 
-                    //so that the field is validated while it is being edited.
-                    if (listenerPassword == null) {
-                        listenerPassword = (a, b, c) -> checkPassword();
-                        regPass.textProperty().addListener(listenerPassword);
-                    }
-                }
-            }
-        });
-        
-        // ======= COMPROBAR MISMA PASSWORD =======
-        validConfirm = new SimpleBooleanProperty(false);
-
-        //When the field loses focus, the field is validated. 
-        regPassComp.focusedProperty().addListener((obs, oldVal, newVal) -> {
-            if (!newVal) {
-                checkPasswordComp();
-                if (!validConfirm.get()) {
-                    //If it is not correct, a listener is added to the text or value 
-                    //so that the field is validated while it is being edited.
-                    if (listenerConfirm == null) {
-                        listenerConfirm = (a, b, c) -> checkPasswordComp();
-                        regPassComp.textProperty().addListener(listenerConfirm);
-                    }
-                }
-            }
-        });
-        
-        // ======= COMPROBAR E-MAIL =======
-        validEmail = new SimpleBooleanProperty(false);
-
-        //When the field loses focus, the field is validated. 
-        regEmail.focusedProperty().addListener((obs, oldVal, newVal) -> {
-            if (!newVal) {
-                checkEmail();
-                if (!validEmail.get()) {
-                    //If it is not correct, a listener is added to the text or value 
-                    //so that the field is validated while it is being edited.
-                    if (listenerEmail == null) {
-                        listenerEmail = (a, b, c) -> checkEmail();
-                        regEmail.textProperty().addListener(listenerEmail);
-                    }
-                }
-            }
-        });
-        
-        // ======= COMPROBAR CUMPLE =======
+        // ======= LIMITAR CALENDARIO CUMPLE =======
         regBirth.setDayCellFactory((DatePicker picker) -> {
             return new DateCell() {
                 @Override
@@ -212,23 +131,6 @@ public class RegisterController implements Initializable {
             };
         });
         
-        validBirth = new SimpleBooleanProperty(false);
-
-        //When the field loses focus, the field is validated. 
-        regBirth.focusedProperty().addListener((obs, oldVal, newVal) -> {
-            if (!newVal) {
-                checkBirth();
-                if (!validBirth.get()) {
-                    //If it is not correct, a listener is added to the text or value 
-                    //so that the field is validated while it is being edited.
-                    if (listenerBirth == null) {
-                        listenerBirth = (a, b, c) -> checkBirth();
-                        regBirth.valueProperty().addListener(listenerBirth);
-                    }
-                }
-            }
-        });
-        
         /* ===== DEFAULT IMAGE ===== */
         Image imgDef = new Image("./resources/defaultAvatar.jpg");
         regAvatar.setImage(imgDef);
@@ -236,29 +138,15 @@ public class RegisterController implements Initializable {
     }    
 
     @FXML
-    private void regVolver(ActionEvent event) throws IOException {
-        Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        actualStage.close();
-        
-        // 1- creación del grafo de escena a partir del fichero FXML
-        FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/inicio.fxml"));
-        Parent root = loader.load();
-        //======================================================================
-        // 2- creación de la escena con el nodo raiz del grafo de escena
-        Scene scene = new Scene(root);
-        //======================================================================
-        // 3- asiganación de la escena al Stage que recibe el metodo 
-        //     - configuracion del stage
-        //     - se muestra el stage de manera no modal mediante el metodo show()
-        Stage stage = new Stage();
-        stage.setTitle("Pantalla Inicio Nautica UPV");
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    @FXML
     private void registrar(ActionEvent event) throws NavDAOException, IOException {
-        if(validNick.get() && validPassword.get() && validConfirm.get() && validEmail.get() && validBirth.get()) {
+        
+        /* ===== COMPROBACIONES ===== */
+        checkNick(); checkPassword(); 
+        checkPasswordComp(); 
+        checkEmail(); checkBirth();
+        /* ========================== */
+        
+        if(validNick && validPassword && validConfirm && validEmail && validBirth) {
             
             /*----- TODO CORRECTO -----*/
             Navigation navigation = Navigation.getInstance();
@@ -317,5 +205,28 @@ public class RegisterController implements Initializable {
             regAvatar.setImage(avatar);
         }
     }
+    
+    
+    @FXML
+    private void regVolver(ActionEvent event) throws IOException {
+        Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        actualStage.close();
+        
+        // 1- creación del grafo de escena a partir del fichero FXML
+        FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/inicio.fxml"));
+        Parent root = loader.load();
+        //======================================================================
+        // 2- creación de la escena con el nodo raiz del grafo de escena
+        Scene scene = new Scene(root);
+        //======================================================================
+        // 3- asiganación de la escena al Stage que recibe el metodo 
+        //     - configuracion del stage
+        //     - se muestra el stage de manera no modal mediante el metodo show()
+        Stage stage = new Stage();
+        stage.setTitle("Pantalla Inicio Nautica UPV");
+        stage.setScene(scene);
+        stage.show();
+    }
+
     
 }
