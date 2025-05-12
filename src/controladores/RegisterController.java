@@ -139,7 +139,7 @@ public class RegisterController implements Initializable {
                     //If it is not correct, a listener is added to the text or value 
                     //so that the field is validated while it is being edited.
                     if (listenerNick == null) {
-                        listenerEmail = (a, b, c) -> checkNick();
+                        listenerNick = (a, b, c) -> checkNick();
                         regNick.textProperty().addListener(listenerNick);
                     }
                 }
@@ -222,7 +222,7 @@ public class RegisterController implements Initializable {
                     //If it is not correct, a listener is added to the text or value 
                     //so that the field is validated while it is being edited.
                     if (listenerBirth == null) {
-                        listenerBirth = (a, b, c) -> checkEmail();
+                        listenerBirth = (a, b, c) -> checkBirth();
                         regBirth.valueProperty().addListener(listenerBirth);
                     }
                 }
@@ -259,6 +259,7 @@ public class RegisterController implements Initializable {
     @FXML
     private void registrar(ActionEvent event) throws NavDAOException, IOException {
         if(validNick.get() && validPassword.get() && validConfirm.get() && validEmail.get() && validBirth.get()) {
+            
             /*----- TODO CORRECTO -----*/
             Navigation navigation = Navigation.getInstance();
             String nickName = regNick.getText();
@@ -267,27 +268,35 @@ public class RegisterController implements Initializable {
             LocalDate birthdate = regBirth.getValue();
             Image avatar = regAvatar.getImage();
             
-            User result = navigation.registerUser(nickName, email, password, avatar, birthdate);
+            User usuario = navigation.registerUser(nickName, email, password, avatar, birthdate);
             
             /* ===== CAMBIO DE VENTANA ===== */
-            
-            Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            actualStage.close();
-
             // 1- creación del grafo de escena a partir del fichero FXML
             FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/MenuUser.fxml"));
             Parent root = loader.load();
+            
+            ///IMPORTANTE: INFORMAR AL CONTROLADOR MENU PRINCIPAL DEL USUARIO QUE ENTRA
+            MenuUserController menuUserController = loader.getController();
+            menuUserController.setUser(usuario);
+            
             //======================================================================
             // 2- creación de la escena con el nodo raiz del grafo de escena
+            
             Scene scene = new Scene(root);
+            
             //======================================================================
-            // 3- asiganación de la escena al Stage que recibe el metodo 
+            // 3- asignación de la escena al Stage que recibe el metodo 
             //     - configuracion del stage
             //     - se muestra el stage de manera no modal mediante el metodo show()
-            Stage stage = new Stage();
-            stage.setTitle("Menú Usuario");
-            stage.setScene(scene);
-            stage.show();
+            
+            Stage newStage = new Stage();
+            newStage.setTitle("Menú Usuario");
+            newStage.setScene(scene);
+            newStage.show();
+            
+            // Cierra la ventana actual después de abrir la nueva
+            Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            actualStage.close();
         }
     }
 

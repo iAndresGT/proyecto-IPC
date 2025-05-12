@@ -75,7 +75,7 @@ public class InicioController implements Initializable {
         //     - configuracion del stage
         //     - se muestra el stage de manera no modal mediante el metodo show()
         Stage stage = new Stage();
-        stage.setTitle("Registrase Nautica UPV");
+        stage.setTitle("Registrarse Nautica UPV");
         stage.setScene(scene);
         stage.show();
     }

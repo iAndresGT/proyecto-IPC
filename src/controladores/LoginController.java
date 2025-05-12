@@ -24,6 +24,7 @@ import model.NavDAOException;
 
 /* ===== Clases Librerias IPC ===== */
 import model.Navigation;
+import model.User;
 /**
  * FXML Controller class
  *
@@ -31,7 +32,10 @@ import model.Navigation;
  */
 public class LoginController implements Initializable {
 
-
+    ///Para mandar al menú inicio
+    private User usuario;
+    
+    ///FXML
     @FXML
     private TextField iniUser;
     @FXML
@@ -63,10 +67,13 @@ public class LoginController implements Initializable {
         String password = iniPass.getText();
         
         Navigation nav = Navigation.getInstance();
+        
+        
         if(nav.exitsNickName(nickName)) {
             if(nav.authenticate(nickName, password) != null) {
                 //TODO CORRECTO
                 System.out.println("Todo BIEN");
+                usuario = nav.authenticate(nickName, password);
                 cambiarVentana("/vistas/MenuUser.fxml", "Menú Usuario", event); //REALMENTE NO HACE FALTA :: Pero queda mas limpio? :)
             } else {/*CONTRASEÑA INCORRECTA??*/
                 iniErrorLabel.setText("Error al Iniciar Sesión :(");
@@ -83,6 +90,12 @@ public class LoginController implements Initializable {
                 // 1- creación del grafo de escena a partir del fichero FXML
                 FXMLLoader loader = new  FXMLLoader(getClass().getResource(ruta));
                 Parent root = loader.load();
+                
+                
+                ///IMPORTANTE: INFORMAR AL CONTROLADOR MENU PRINCIPAL DEL USUARIO QUE ENTRA
+                MenuUserController menuUserController = loader.getController();
+                menuUserController.setUser(usuario);
+                
                 //======================================================================
                 // 2- creación de la escena con el nodo raiz del grafo de escena
                 Scene scene = new Scene(root);
