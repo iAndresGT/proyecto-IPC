@@ -65,8 +65,10 @@ public class MenuUserController implements Initializable {
     @FXML
     private void cerrarSesion(ActionEvent event) throws IOException {
         System.out.println("Quiero SALIR");
+        currentUser = null;
         ///Ir a primera ventana
         cambiarVentana("/vistas/inicio.fxml", "Menú Inicio Nautica", event);
+        
     }
 
  

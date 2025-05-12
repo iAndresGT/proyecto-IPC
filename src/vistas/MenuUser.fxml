@@ -70,7 +70,7 @@
               <items>
                 <MenuItem mnemonicParsing="false" text="Problema Aleatorio">
                      <graphic>
-                        <ImageView fitHeight="75.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="75.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../resources/aleatorio.png" />
                            </image>
