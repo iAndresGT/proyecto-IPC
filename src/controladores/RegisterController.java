@@ -4,9 +4,15 @@
  */
 package controladores;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ChangeListener;
@@ -18,12 +24,17 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.stage.Window;
+import model.NavDAOException;
 import model.Navigation;
 import model.User;
 
@@ -51,23 +62,11 @@ public class RegisterController implements Initializable {
     @FXML
     private TextField regEmail;
     @FXML
-    private ImageView regAvatar;
-    @FXML
-    private Label regCon;
-    @FXML
     private PasswordField regPass;
-    @FXML
-    private Label regCorreo;
     @FXML
     private DatePicker regBirth;
     @FXML
     private Label regBirthError;
-    @FXML
-    private Button regButton;
-    @FXML
-    private Button volverButton;
-    @FXML
-    private Button regImButton;
     
     /* ===== LISTENERS ===== */
     // listener to register on textProperty() or valueProperty()
@@ -75,10 +74,18 @@ public class RegisterController implements Initializable {
     private ChangeListener<String> listenerPassword;
     private ChangeListener<String> listenerConfirm;
     private ChangeListener<String> listenerEmail;
-    private ChangeListener<String> listenerBirth;
+    private ChangeListener<LocalDate> listenerBirth;
     
     @FXML
     private Label regEmailError;
+    @FXML
+    private PasswordField regPassComp;
+    @FXML
+    private Label regPasswordCompError;
+    @FXML
+    private Button regImButton;
+    @FXML
+    private ImageView regAvatar;
     
     
     private void checkNick() {
@@ -93,16 +100,20 @@ public class RegisterController implements Initializable {
         showError(isValid, regPass, regPasswordError); //muestra o esconde el mensaje de error
     }
     
+    private void checkPasswordComp() {
+        boolean isValid = regPass.getText().equals(regPassComp.getText());
+        validConfirm.set(isValid);
+        showError(isValid, regPassComp, regPasswordCompError); //muestra o esconde el mensaje de error
+    }
+    
     private void checkEmail() {
         boolean isValid = User.checkEmail(regEmail.getText());
         validEmail.set(isValid);
         showError(isValid, regEmail, regEmailError); //muestra o esconde el mensaje de error
     }
     
-    private void checkBirth() { // FALTA POR HACER (comparar con el dia de hoy de hace 16 anyos?)
-        boolean isValid = false;
-        regBirth.equals(null);
-        regBirth.getValue();
+    private void checkBirth() {
+        boolean isValid = regBirth.getValue() != null;
         validBirth.set(isValid);
         showError(isValid, regBirth, regBirthError); //muestra o esconde el mensaje de error
     }
@@ -136,7 +147,7 @@ public class RegisterController implements Initializable {
         });
         
         // ======= COMPROBAR PASSWORD =======
-        validPassword= new SimpleBooleanProperty(false);
+        validPassword = new SimpleBooleanProperty(false);
 
         //When the field loses focus, the field is validated. 
         regPass.focusedProperty().addListener((obs, oldVal, newVal) -> {
@@ -148,6 +159,24 @@ public class RegisterController implements Initializable {
                     if (listenerPassword == null) {
                         listenerPassword = (a, b, c) -> checkPassword();
                         regPass.textProperty().addListener(listenerPassword);
+                    }
+                }
+            }
+        });
+        
+        // ======= COMPROBAR MISMA PASSWORD =======
+        validConfirm = new SimpleBooleanProperty(false);
+
+        //When the field loses focus, the field is validated. 
+        regPassComp.focusedProperty().addListener((obs, oldVal, newVal) -> {
+            if (!newVal) {
+                checkPasswordComp();
+                if (!validConfirm.get()) {
+                    //If it is not correct, a listener is added to the text or value 
+                    //so that the field is validated while it is being edited.
+                    if (listenerConfirm == null) {
+                        listenerConfirm = (a, b, c) -> checkPasswordComp();
+                        regPassComp.textProperty().addListener(listenerConfirm);
                     }
                 }
             }
@@ -172,28 +201,39 @@ public class RegisterController implements Initializable {
         });
         
         // ======= COMPROBAR CUMPLE =======
+        regBirth.setDayCellFactory((DatePicker picker) -> {
+            return new DateCell() {
+                @Override
+                public void updateItem(LocalDate date, boolean empty) {
+                    super.updateItem(date, empty);
+                    LocalDate limit = LocalDate.now().minusYears(16);
+                    setDisable(empty || date.compareTo(limit) > 0);
+                }
+            };
+        });
+        
         validBirth = new SimpleBooleanProperty(false);
 
         //When the field loses focus, the field is validated. 
         regBirth.focusedProperty().addListener((obs, oldVal, newVal) -> {
             if (!newVal) {
-                checkBirth(); // Falta esto
+                checkBirth();
                 if (!validBirth.get()) {
                     //If it is not correct, a listener is added to the text or value 
                     //so that the field is validated while it is being edited.
                     if (listenerBirth == null) {
                         listenerBirth = (a, b, c) -> checkEmail();
-                        //regBirth.textProperty().addListener(listenerBirth); ESTO NO VA :: probablemente declaracion listener (no es String)
+                        regBirth.valueProperty().addListener(listenerBirth);
                     }
                 }
             }
         });
-    }    
-
-    @FXML
-    private void regConfirm(ActionEvent event) {
         
-    }
+        /* ===== DEFAULT IMAGE ===== */
+        Image imgDef = new Image("./resources/defaultAvatar.jpg");
+        regAvatar.setImage(imgDef);
+        
+    }    
 
     @FXML
     private void regVolver(ActionEvent event) throws IOException {
@@ -214,6 +254,59 @@ public class RegisterController implements Initializable {
         stage.setTitle("Pantalla Inicio Nautica UPV");
         stage.setScene(scene);
         stage.show();
+    }
+
+    @FXML
+    private void registrar(ActionEvent event) throws NavDAOException, IOException {
+        if(validNick.get() && validPassword.get() && validConfirm.get() && validEmail.get() && validBirth.get()) {
+            /*----- TODO CORRECTO -----*/
+            Navigation navigation = Navigation.getInstance();
+            String nickName = regNick.getText();
+            String email = regEmail.getText();
+            String password = regPass.getText();
+            LocalDate birthdate = regBirth.getValue();
+            Image avatar = regAvatar.getImage();
+            
+            User result = navigation.registerUser(nickName, email, password, avatar, birthdate);
+            
+            /* ===== CAMBIO DE VENTANA ===== */
+            
+            Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            actualStage.close();
+
+            // 1- creación del grafo de escena a partir del fichero FXML
+            FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/MenuUser.fxml"));
+            Parent root = loader.load();
+            //======================================================================
+            // 2- creación de la escena con el nodo raiz del grafo de escena
+            Scene scene = new Scene(root);
+            //======================================================================
+            // 3- asiganación de la escena al Stage que recibe el metodo 
+            //     - configuracion del stage
+            //     - se muestra el stage de manera no modal mediante el metodo show()
+            Stage stage = new Stage();
+            stage.setTitle("Menú Usuario");
+            stage.setScene(scene);
+            stage.show();
+        }
+    }
+
+    @FXML
+    private void selectAvatar(ActionEvent event) throws FileNotFoundException {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Seleccionar una imagen");
+        
+        fileChooser.getExtensionFilters().addAll(
+            new FileChooser.ExtensionFilter("Imágenes", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp")
+        );
+        
+        Window stage = ((Node) event.getSource()).getScene().getWindow();
+        File arch = fileChooser.showOpenDialog(stage);
+        if(arch != null) {
+            String ruta = arch.getAbsolutePath();
+            Image avatar = new Image(new FileInputStream(ruta));
+            regAvatar.setImage(avatar);
+        }
     }
     
 }
