@@ -79,5 +79,4 @@ public class InicioController implements Initializable {
         stage.setScene(scene);
         stage.show();
     }
-    
 }

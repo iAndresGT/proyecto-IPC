@@ -64,7 +64,6 @@ public class ModUserController implements Initializable {
     private ImageView modAvatar;
     
     private User currentUser = null;
-    private boolean pulsadoOk = false;
     
     /* ===== VALIDATING BOOLS =====*/
     //properties to control valid fields values.

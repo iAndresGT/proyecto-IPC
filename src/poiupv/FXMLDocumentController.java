@@ -21,6 +21,7 @@ import javafx.geometry.Point2D;
 import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Dialog;
@@ -35,6 +36,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -55,7 +57,6 @@ public class FXMLDocumentController implements Initializable {
     // el escalado se realiza sobre este nodo, al escalar el Group no mueve sus nodos
     private Group zoomGroup;
 
-    @FXML
     private ListView<Poi> map_listview;
     @FXML
     private ScrollPane map_scrollpane;
@@ -66,9 +67,7 @@ public class FXMLDocumentController implements Initializable {
     @FXML
     private MenuItem pin_info;
     @FXML
-    private SplitPane splitPane;
-    @FXML
-    private Label mousePosition;
+    private StackPane mesa;
     
     //======== Probando Hallo :D =========
  
@@ -103,7 +102,6 @@ public class FXMLDocumentController implements Initializable {
         map_scrollpane.setVvalue(scrollV);
     }
 
-    @FXML
     void listClicked(MouseEvent event) {
         Poi itemSelected = map_listview.getSelectionModel().getSelectedItem();
 
@@ -138,7 +136,7 @@ public class FXMLDocumentController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
-        initData();
+        //initData();
         //==========================================================
         // inicializamos el slider y enlazamos con el zoom
         zoom_slider.setMin(0.5);
@@ -154,14 +152,31 @@ public class FXMLDocumentController implements Initializable {
         contentGroup.getChildren().add(zoomGroup);
         zoomGroup.getChildren().add(map_scrollpane.getContent());
         map_scrollpane.setContent(contentGroup);
-
+        
+        Button protractor = new Button();
+        protractor.getStyleClass().add("transportador");
+        mesa.getChildren().add(protractor);
+        
+        final double[] offsetX = new double[1];
+        final double[] offsetY = new double[1];
+        
+        protractor.setOnMousePressed(event -> {
+            offsetX[0] = event.getSceneX() - protractor.getTranslateX();
+            offsetY[0] = event.getSceneY() - protractor.getTranslateY();     
+       });
+        
+        protractor.setOnMouseDragged(event -> {
+            protractor.setTranslateX(event.getSceneX() - offsetX[0]);
+            protractor.setTranslateY(event.getSceneY() - offsetY[0]);
+        });
     }
 
+    /*
     @FXML
     private void showPosition(MouseEvent event) {
         mousePosition.setText("sceneX: " + (int) event.getSceneX() + ", sceneY: " + (int) event.getSceneY() + "\n"
                 + "         X: " + (int) event.getX() + ",          Y: " + (int) event.getY());
-    }
+    }*/
 
     private void closeApp(ActionEvent event) {
         ((Stage) zoom_slider.getScene().getWindow()).close();
@@ -218,6 +233,10 @@ public class FXMLDocumentController implements Initializable {
                 map_listview.getItems().add(poi);
             }
         }
+    }
+
+    @FXML
+    private void showPosition(MouseEvent event) {
     }
 
 
