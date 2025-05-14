@@ -6,6 +6,7 @@ package controladores;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -15,12 +16,15 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import model.NavDAOException;
 import model.User;
 import model.Navigation;
+import model.Problem;
 
 /**
  * FXML Controller class
@@ -35,6 +39,8 @@ public class MenuUserController implements Initializable {
     private ImageView imgUser;
     @FXML
     private Label nickNameText;
+    @FXML
+    private MenuItem realizarProblemaButton;
     /**
      * Initializes the controller class.
      */
@@ -60,16 +66,20 @@ public class MenuUserController implements Initializable {
         nickNameText.setText(currentUser.getNickName());
     }
     
-    private void cambiarVentana(String ruta, String title, ActionEvent event) throws IOException {
-            Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            actualStage.close();
+    private void cambiarVentana(String ruta, String title, ActionEvent event, Problem p) throws IOException {
 
+            imgUser.getScene().getWindow().hide();
+        
             // 1- creación del grafo de escena a partir del fichero FXML
             FXMLLoader loader = new  FXMLLoader(getClass().getResource(ruta));
             Parent root = loader.load();
             //======================================================================
             // 2- creación de la escena con el nodo raiz del grafo de escena
             Scene scene = new Scene(root);
+            if(p != null) {
+                ProblemsController problemsController = loader.getController();
+                problemsController.display(p);
+            }
             //======================================================================
             // 3- asiganación de la escena al Stage que recibe el metodo 
             //     - configuracion del stage
@@ -85,7 +95,7 @@ public class MenuUserController implements Initializable {
         System.out.println("Quiero SALIR");
         currentUser = null;
         ///Ir a primera ventana
-        cambiarVentana("/vistas/inicio.fxml", "Menú Inicio Nautica", event);
+        cambiarVentana("/vistas/inicio.fxml", "Menú Inicio Nautica", event, null);
         
     }
 
@@ -105,6 +115,19 @@ public class MenuUserController implements Initializable {
         
         stage.showAndWait();
         refresh();
+    }
+
+    @FXML
+    private void displayRandomProblem(ActionEvent event) throws NavDAOException, IOException {
+        Navigation navigation = Navigation.getInstance();
+        List<Problem> l = navigation.getProblems();
+        int x = (int) (Math.floor(Math.random()*l.size()+1)); 
+        Problem p = l.get(x);
+        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p);
+    }
+
+    @FXML
+    private void displayProblemList(ActionEvent event) {
     }
 
  

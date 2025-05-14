@@ -84,7 +84,7 @@
          <children>
             <MenuButton alignment="CENTER" minHeight="150.0" minWidth="250.0" mnemonicParsing="false" prefHeight="150.0" prefWidth="250.0" text="Realizar un Problema" textAlignment="CENTER">
               <items>
-                <MenuItem mnemonicParsing="false" text="Problema Aleatorio">
+                <MenuItem fx:id="realizarProblemaButton" mnemonicParsing="false" onAction="#displayRandomProblem" text="Problema Aleatorio">
                      <graphic>
                         <ImageView fitHeight="75.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                            <image>
@@ -93,7 +93,7 @@
                         </ImageView>
                      </graphic>
                   </MenuItem>
-                <MenuItem mnemonicParsing="false" text="Mostrar lista de Problemas" />
+                <MenuItem mnemonicParsing="false" onAction="#displayProblemList" text="Mostrar lista de Problemas" />
               </items>
                <HBox.margin>
                   <Insets bottom="60.0" right="20.0" />
