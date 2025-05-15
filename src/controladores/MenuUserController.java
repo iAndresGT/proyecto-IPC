@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -25,6 +27,7 @@ import model.NavDAOException;
 import model.User;
 import model.Navigation;
 import model.Problem;
+import model.Session;
 
 /**
  * FXML Controller class
@@ -35,6 +38,8 @@ public class MenuUserController implements Initializable {
 
     
     private User currentUser = null;
+    private Session currentSession;
+    
     @FXML
     private ImageView imgUser;
     @FXML
@@ -46,10 +51,7 @@ public class MenuUserController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-        if(currentUser != null) {
-            refresh();
-        }
+        
     }    
 
     public void setUser(User user) {
