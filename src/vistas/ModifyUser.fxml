@@ -182,7 +182,7 @@
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="7">
                <children>
-                  <Button fx:id="modImButton" mnemonicParsing="false" onAction="#selectAvatar" prefHeight="44.0" prefWidth="52.0">
+                  <Button mnemonicParsing="false" onAction="#selectAvatar" prefHeight="44.0" prefWidth="52.0">
                      <graphic>
                         <ImageView fx:id="modAvatar" fitHeight="46.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true" />
                      </graphic>
@@ -197,12 +197,12 @@
                   <Insets left="20.0" />
                </padding>
             </HBox>
-            <Button mnemonicParsing="false" onAction="#modificar" prefHeight="40.0" prefWidth="88.0" text="Modificar" GridPane.columnIndex="1" GridPane.rowIndex="8">
+            <Button mnemonicParsing="false" onAction="#modificar" prefHeight="40.0" prefWidth="88.0" text="Aceptar" GridPane.columnIndex="1" GridPane.rowIndex="8">
                <GridPane.margin>
                   <Insets bottom="10.0" left="20.0" />
                </GridPane.margin>
             </Button>
-            <Button mnemonicParsing="false" onAction="#volver" prefHeight="38.0" prefWidth="86.0" text="Volver" GridPane.columnIndex="1" GridPane.rowIndex="8">
+            <Button mnemonicParsing="false" onAction="#volver" prefHeight="38.0" prefWidth="86.0" text="Cancelar" GridPane.columnIndex="1" GridPane.rowIndex="8">
                <GridPane.margin>
                   <Insets bottom="10.0" left="120.0" />
                </GridPane.margin>

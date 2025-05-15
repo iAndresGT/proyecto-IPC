@@ -40,8 +40,7 @@ public class InicioController implements Initializable {
 
     @FXML
     private void autPage(ActionEvent event) throws IOException{
-        Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        actualStage.close();
+        autButton.getScene().getWindow().hide();
         
         // 1- creación del grafo de escena a partir del fichero FXML
         FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/login.fxml"));
@@ -61,8 +60,7 @@ public class InicioController implements Initializable {
 
     @FXML
     private void regPage(ActionEvent event) throws IOException{
-        Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        actualStage.close();
+        regButton.getScene().getWindow().hide();
         
         // 1- creación del grafo de escena a partir del fichero FXML
         FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/register.fxml"));

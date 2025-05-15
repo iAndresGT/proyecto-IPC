@@ -7,17 +7,13 @@ package controladores;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.DateCell;
 import javafx.scene.control.DatePicker;
@@ -27,10 +23,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
-import javafx.stage.Stage;
 import javafx.stage.Window;
 import model.NavDAOException;
-import model.Navigation;
 import model.User;
 
 /**
@@ -58,8 +52,6 @@ public class ModUserController implements Initializable {
     private DatePicker modBirth;
     @FXML
     private Label regBirthError;
-    @FXML
-    private Button modImButton;
     @FXML
     private ImageView modAvatar;
     

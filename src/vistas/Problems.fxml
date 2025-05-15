@@ -14,17 +14,20 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.ProblemsController">
+<BorderPane prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.ProblemsController">
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="72.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
-            <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fx:id="imgUser" fitHeight="70.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
                <HBox.margin>
                   <Insets left="25.0" />
                </HBox.margin>
             </ImageView>
             <Label prefWidth="15.0" />
-            <Label fx:id="nickLabel" />
+            <Label fx:id="nickLabel" text="NickName">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font></Label>
          </children>
       </HBox>
    </top>
@@ -38,18 +41,15 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <VBox alignment="CENTER" prefHeight="230.0" prefWidth="600.0">
+            <VBox alignment="CENTER" prefHeight="230.0" prefWidth="600.0" GridPane.vgrow="ALWAYS">
                <children>
-                  <Label fx:id="problemLabel" maxWidth="600.0" prefWidth="600.0" text="Pregunta" wrapText="true">
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin>
-                     <padding>
-                        <Insets left="50.0" right="50.0" />
-                     </padding>
+                  <Label fx:id="problemLabel" minWidth="0.0" prefWidth="9999.0" text="Pregunta" wrapText="true" VBox.vgrow="ALWAYS">
                      <font>
-                        <Font name="System Bold" size="15.0" />
+                        <Font name="System Bold" size="13.0" />
                      </font>
+                     <VBox.margin>
+                        <Insets left="50.0" right="50.0" />
+                     </VBox.margin>
                   </Label>
                   <Label prefHeight="15.0" />
                   <VBox prefHeight="200.0" prefWidth="100.0">
@@ -78,7 +78,8 @@
    <bottom>
       <HBox alignment="CENTER_RIGHT" prefHeight="67.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
-            <HBox alignment="CENTER_LEFT" prefHeight="86.0" prefWidth="407.0">
+            <Button mnemonicParsing="false" onAction="#newRandomProblem" text="New Problem" />
+            <HBox alignment="CENTER_LEFT" prefHeight="67.0" prefWidth="417.0">
                <children>
                   <Button mnemonicParsing="false" onAction="#showMap" prefHeight="32.0" prefWidth="82.0" text="Mapa">
                      <font>
@@ -93,14 +94,23 @@
                   <Insets />
                </HBox.margin>
             </HBox>
-            <Button mnemonicParsing="false" onAction="#check" text="Comprobar">
-               <font>
-                  <Font name="System Bold" size="15.0" />
-               </font>
-               <HBox.margin>
-                  <Insets right="71.0" />
-               </HBox.margin>
-            </Button>
+            <VBox prefHeight="67.0" prefWidth="162.0">
+               <children>
+                  <Label fx:id="noAnswerErr" text="Debes seleccionar una respuesta" textFill="#ef1818" visible="false">
+                     <VBox.margin>
+                        <Insets left="-215.0" top="-5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Button mnemonicParsing="false" onAction="#check" text="Comprobar">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="5.0" />
+                     </VBox.margin>
+                  </Button>
+               </children>
+            </VBox>
          </children>
       </HBox>
    </bottom>

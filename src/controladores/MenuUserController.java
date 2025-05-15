@@ -8,19 +8,15 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.NavDAOException;
@@ -80,7 +76,7 @@ public class MenuUserController implements Initializable {
             Scene scene = new Scene(root);
             if(p != null) {
                 ProblemsController problemsController = loader.getController();
-                problemsController.display(p);
+                problemsController.display(p, currentUser);
             }
             //======================================================================
             // 3- asiganación de la escena al Stage que recibe el metodo 

@@ -4,8 +4,7 @@
  */
 package controladores;
 
-import java.awt.Color;
-import java.awt.Paint;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -13,13 +12,23 @@ import java.util.List;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
-import javafx.scene.text.Text;
+import javafx.scene.image.ImageView;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import model.Answer;
+import model.NavDAOException;
+import model.Navigation;
 import model.Problem;
+import model.User;
+import poiupv.FXMLDocumentController;
 
 /**
  * FXML Controller class
@@ -46,6 +55,11 @@ public class ProblemsController implements Initializable {
     private List<Answer> answers;
     private Problem problem = null;
     private ArrayList<Answer> shuffled; // Respuestas ordenadas de forma Aleatoria
+    
+    @FXML
+    private Label noAnswerErr;
+    @FXML
+    private ImageView imgUser;
 
     /**
      * Initializes the controller class.
@@ -53,12 +67,17 @@ public class ProblemsController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
-        if(problem != null) {
-            display(problem);
-        }
     }    
     
-    public void display(Problem p) {
+    public void display(Problem p, User u) {
+        /* ===== DISPLAY USER ===== */
+        nickLabel.setText(u.getNickName());
+        imgUser.setImage(u.getAvatar());
+        
+        display(p);
+    }
+    
+    protected void display(Problem p) {
         problem = p;
         problemLabel.setText(p.getText());
         answers = p.getAnswers();
@@ -70,17 +89,39 @@ public class ProblemsController implements Initializable {
         answer2.setText(shuffled.get(1).getText());
         answer3.setText(shuffled.get(2).getText());
         answer4.setText(shuffled.get(3).getText());
+        
+        /* ===== RESETEAR LOS FORMATOS ===== */
+        for (Toggle toggle : AnswerGroup.getToggles()) {
+            RadioButton rb = (RadioButton) toggle;
+            rb.setMouseTransparent(false); // permite clics
+            rb.setFocusTraversable(true); // permite que se seleccione con tabulador
+            rb.setStyle("-fx-background-color: white;");
+        }
+        
+        AnswerGroup.selectToggle(null);
+        
     }
 
     @FXML
-    private void showMap(ActionEvent event) {
+    private void showMap(ActionEvent event) throws IOException {
+        FXMLLoader miCargador = new FXMLLoader(getClass().getResource("/poiupv/FXMLDocument.fxml"));
+        Parent root = miCargador.load();
+        FXMLDocumentController miControlador = miCargador.getController();
         
+        Scene scene = new Scene(root, 600, 500);
+        Stage stage = new Stage();
+        stage.setScene(scene);
+        stage.setTitle("Mapa Mar");
+        stage.initModality(Modality.WINDOW_MODAL);
+        
+        stage.showAndWait();
     }
 
     @FXML
     private void check(ActionEvent event) {
         RadioButton item = (RadioButton) AnswerGroup.getSelectedToggle();
         if(item != null) {
+            noAnswerErr.setVisible(false);
             String tag = item.getId();
             boolean correct = false;
             switch (tag) {
@@ -99,6 +140,7 @@ public class ProblemsController implements Initializable {
             }
             
             /* ====== HACER MAS BONITO ======= :)*/
+            
             if(correct) {item.setStyle("-fx-background-color: green;"); }
             else {
                 item.setStyle("-fx-background-color: red;");
@@ -121,6 +163,22 @@ public class ProblemsController implements Initializable {
                 }
             }
             
-        }
+            /* ===== DISABLE OPTIONS ===== [CHAT-GPT]*/
+            for (Toggle toggle : AnswerGroup.getToggles()) {
+                ((RadioButton) toggle).setMouseTransparent(true); // no permite clics
+                ((RadioButton) toggle).setFocusTraversable(false); // evita que se seleccione con tabulador
+            }
+            /* =========================== [CHAT-GPT]*/
+            
+        } else {noAnswerErr.setVisible(true);}
+    }
+
+    @FXML
+    private void newRandomProblem(ActionEvent event) throws NavDAOException {
+        Navigation navigation = Navigation.getInstance();
+        List<Problem> l = navigation.getProblems();
+        int x = (int) (Math.floor(Math.random()*l.size()+1)); 
+        Problem p = l.get(x);
+        display(p);
     }
 }

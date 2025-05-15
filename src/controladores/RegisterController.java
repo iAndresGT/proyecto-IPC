@@ -183,8 +183,7 @@ public class RegisterController implements Initializable {
             newStage.show();
             
             // Cierra la ventana actual después de abrir la nueva
-            Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            actualStage.close();
+            regNick.getScene().getWindow().hide();
         }
     }
 
@@ -209,8 +208,7 @@ public class RegisterController implements Initializable {
     
     @FXML
     private void regVolver(ActionEvent event) throws IOException {
-        Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        actualStage.close();
+        regNick.getScene().getWindow().hide();
         
         // 1- creación del grafo de escena a partir del fichero FXML
         FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/inicio.fxml"));

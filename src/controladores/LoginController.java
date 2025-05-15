@@ -78,8 +78,7 @@ public class LoginController implements Initializable {
     } 
     
     private void cambiarVentana(String ruta, String title, ActionEvent event, boolean forward) throws IOException {
-        Stage actualStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        actualStage.close();
+        iniUser.getScene().getWindow().hide();
 
         // 1- creación del grafo de escena a partir del fichero FXML
         FXMLLoader loader = new  FXMLLoader(getClass().getResource(ruta));
