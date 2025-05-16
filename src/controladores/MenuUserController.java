@@ -64,7 +64,7 @@ public class MenuUserController implements Initializable {
         nickNameText.setText(currentUser.getNickName());
     }
     
-    private void cambiarVentana(String ruta, String title, ActionEvent event, Problem p) throws IOException {
+    private void cambiarVentana(String ruta, String title, ActionEvent event, Problem p, boolean ale) throws IOException {
 
             imgUser.getScene().getWindow().hide();
         
@@ -76,7 +76,7 @@ public class MenuUserController implements Initializable {
             Scene scene = new Scene(root);
             if(p != null) {
                 ProblemsController problemsController = loader.getController();
-                problemsController.display(p, currentUser);
+                problemsController.display(p, currentUser, ale);
             }
             //======================================================================
             // 3- asiganación de la escena al Stage que recibe el metodo 
@@ -93,7 +93,7 @@ public class MenuUserController implements Initializable {
         System.out.println("Quiero SALIR");
         currentUser = null;
         ///Ir a primera ventana
-        cambiarVentana("/vistas/inicio.fxml", "Menú Inicio Nautica", event, null);
+        cambiarVentana("/vistas/inicio.fxml", "Menú Inicio Nautica", event, null, false);
         
     }
 
@@ -121,11 +121,38 @@ public class MenuUserController implements Initializable {
         List<Problem> l = navigation.getProblems();
         int x = (int) (Math.floor(Math.random()*l.size())); 
         Problem p = l.get(x);
-        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p);
+        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p, true);
     }
 
     @FXML
     private void displayProblemList(ActionEvent event) {
+        
+    }
+
+    @FXML
+    private void displayOrderProblem(ActionEvent event) throws NavDAOException, IOException {
+        Navigation navigation = Navigation.getInstance();
+        List<Problem> l = navigation.getProblems();
+        Problem p = l.get(0);
+        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p, false);
+    }
+
+    @FXML
+    private void resultados(ActionEvent event) throws IOException {
+        FXMLLoader miCargador = new FXMLLoader(getClass().getResource("/vistas/StatUser.fxml"));
+        Parent root = miCargador.load();
+        ModUserController miControlador = miCargador.getController();
+        
+        miControlador.initUser(currentUser);
+        
+        Scene scene = new Scene(root, 950, 700);
+        Stage stage = new Stage();
+        stage.setScene(scene);
+        stage.setTitle("Modificar de Perfil");
+        stage.initModality(Modality.APPLICATION_MODAL);
+        
+        stage.showAndWait();
+        refresh();
     }
 
  

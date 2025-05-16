@@ -25,9 +25,7 @@ import javafx.stage.Stage;
  */
 public class InicioController implements Initializable {
 
-    @FXML
     private Button autButton;
-    @FXML
     private Button regButton;
 
     /**
@@ -38,7 +36,6 @@ public class InicioController implements Initializable {
         // TODO
     }    
 
-    @FXML
     private void autPage(ActionEvent event) throws IOException{
         autButton.getScene().getWindow().hide();
         
@@ -58,7 +55,6 @@ public class InicioController implements Initializable {
         stage.show();
     }
 
-    @FXML
     private void regPage(ActionEvent event) throws IOException{
         
         

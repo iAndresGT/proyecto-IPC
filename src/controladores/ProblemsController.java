@@ -6,6 +6,7 @@ package controladores;
 
 import java.io.IOException;
 import java.net.URL;
+import static java.time.zone.ZoneRulesProvider.refresh;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -60,6 +61,9 @@ public class ProblemsController implements Initializable {
     private Label noAnswerErr;
     @FXML
     private ImageView imgUser;
+    
+    private boolean aleatorio;
+    private int i = 1;
 
     /**
      * Initializes the controller class.
@@ -69,11 +73,11 @@ public class ProblemsController implements Initializable {
         // TODO
     }    
     
-    public void display(Problem p, User u) {
+    public void display(Problem p, User u, boolean ale) {
         /* ===== DISPLAY USER ===== */
         nickLabel.setText(u.getNickName());
         imgUser.setImage(u.getAvatar());
-        
+        aleatorio = ale;
         display(p);
     }
     
@@ -175,15 +179,43 @@ public class ProblemsController implements Initializable {
 
     @FXML
     private void newRandomProblem(ActionEvent event) throws NavDAOException {
+        if(aleatorio = true){
         Navigation navigation = Navigation.getInstance();
         List<Problem> l = navigation.getProblems();
         int x = (int) (Math.floor(Math.random()*l.size())); 
         Problem p = l.get(x);
         display(p);
+        }
+        else{
+            Navigation navigation = Navigation.getInstance();
+            List<Problem> l = navigation.getProblems();
+            Problem p = l.get(i);
+            i++;
+            display(p);
+        }
     }
 
     @FXML
-    private void volverHome(ActionEvent event) {
+    
+    
+    private void volverHome(ActionEvent event) throws IOException {
         ///HACER, ES PARA VOLVER AL MENÚ PRINCIPAL
+        FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/MenuUser.fxml"));
+        Parent root = loader.load();
+        
+        nickLabel.getScene().getWindow().hide();
+              
+        //======================================================================
+        // 2- creación de la escena con el nodo raiz del grafo de escena
+        Scene scene = new Scene(root);
+        //======================================================================
+        // 3- asiganación de la escena al Stage que recibe el metodo 
+        //     - configuracion del stage
+        //     - se muestra el stage de manera no modal mediante el metodo show()
+        Stage stage = new Stage();
+        stage.setTitle("Menu");
+        stage.setScene(scene);
+        stage.show();
+        refresh();
     }
 }

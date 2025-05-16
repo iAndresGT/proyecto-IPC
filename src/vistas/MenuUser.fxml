@@ -99,6 +99,7 @@
                      </graphic>
                   </MenuItem>
                 <MenuItem mnemonicParsing="false" onAction="#displayProblemList" text="Mostrar lista de Problemas" />
+                  <MenuItem mnemonicParsing="false" onAction="#displayOrderProblem" text="Problemas en orden" />
               </items>
                <HBox.margin>
                   <Insets bottom="60.0" right="20.0" />
@@ -107,7 +108,7 @@
                   <Font name="System Bold" size="18.0" />
                </font>
             </MenuButton>
-            <Button minHeight="150.0" minWidth="250.0" mnemonicParsing="false" prefHeight="150.0" prefWidth="250.0" text="Mostrar Resultados">
+            <Button minHeight="150.0" minWidth="250.0" mnemonicParsing="false" onAction="#resultados" prefHeight="150.0" prefWidth="250.0" text="Mostrar Resultados">
                <HBox.margin>
                   <Insets bottom="60.0" />
                </HBox.margin>
