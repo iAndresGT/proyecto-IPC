@@ -60,7 +60,7 @@ public class InicioController implements Initializable {
 
     @FXML
     private void regPage(ActionEvent event) throws IOException{
-        regButton.getScene().getWindow().hide();
+        
         
         // 1- creación del grafo de escena a partir del fichero FXML
         FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/register.fxml"));
@@ -76,5 +76,6 @@ public class InicioController implements Initializable {
         stage.setTitle("Registrarse Nautica UPV");
         stage.setScene(scene);
         stage.show();
+        regButton.getScene().getWindow().hide();
     }
 }

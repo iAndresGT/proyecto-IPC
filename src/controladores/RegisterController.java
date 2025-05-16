@@ -213,7 +213,7 @@ public class RegisterController implements Initializable {
         regNick.getScene().getWindow().hide();
         
         // 1- creación del grafo de escena a partir del fichero FXML
-        FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/inicio.fxml"));
+        FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/login.fxml"));
         Parent root = loader.load();
         //======================================================================
         // 2- creación de la escena con el nodo raiz del grafo de escena

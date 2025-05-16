@@ -50,10 +50,6 @@ public class LoginController implements Initializable {
         usuario = null;
     }    
 
-    @FXML
-    private void autVolver(ActionEvent event) throws IOException {
-        cambiarVentana("/vistas/inicio.fxml", "Pantalla Inicio Nautica UPV", event, false);
-    }
 
     @FXML
     private void iniSesion(ActionEvent event) throws NavDAOException, IOException {
@@ -101,5 +97,10 @@ public class LoginController implements Initializable {
         stage.setTitle(title);
         stage.setScene(scene);
         stage.show();
+    }
+
+    @FXML
+    private void autRegistrar(ActionEvent event) throws IOException {
+         cambiarVentana("/vistas/register.fxml", "Registrar Nuevo Usuario", event, false);
     }
 }

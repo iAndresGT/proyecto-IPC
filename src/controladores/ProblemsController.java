@@ -181,4 +181,9 @@ public class ProblemsController implements Initializable {
         Problem p = l.get(x);
         display(p);
     }
+
+    @FXML
+    private void volverHome(ActionEvent event) {
+        ///HACER, ES PARA VOLVER AL MENÚ PRINCIPAL
+    }
 }

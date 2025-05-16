@@ -89,6 +89,7 @@
                         <Insets left="71.0" />
                      </HBox.margin>
                   </Button>
+                  <Button mnemonicParsing="false" onAction="#volverHome" text="Volver" />
                </children>
                <HBox.margin>
                   <Insets />
