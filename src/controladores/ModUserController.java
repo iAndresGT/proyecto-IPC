@@ -96,6 +96,7 @@ public class ModUserController implements Initializable {
 
     @FXML
     private void selectAvatar(ActionEvent event) throws FileNotFoundException {
+        /* ===== CHAT-GPT ===== */
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Seleccionar una imagen");
         
@@ -110,6 +111,7 @@ public class ModUserController implements Initializable {
             Image avatar = new Image(new FileInputStream(ruta));
             modAvatar.setImage(avatar);
         }
+        /* ==================== */
     }
     
     private void checkPassword() {

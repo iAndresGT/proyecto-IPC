@@ -189,6 +189,7 @@ public class RegisterController implements Initializable {
 
     @FXML
     private void selectAvatar(ActionEvent event) throws FileNotFoundException {
+        /* ===== CHAT-GPT ===== */
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Seleccionar una imagen");
         
@@ -203,6 +204,7 @@ public class RegisterController implements Initializable {
             Image avatar = new Image(new FileInputStream(ruta));
             regAvatar.setImage(avatar);
         }
+        /* ==================== */
     }
     
     

@@ -177,7 +177,7 @@ public class ProblemsController implements Initializable {
     private void newRandomProblem(ActionEvent event) throws NavDAOException {
         Navigation navigation = Navigation.getInstance();
         List<Problem> l = navigation.getProblems();
-        int x = (int) (Math.floor(Math.random()*l.size()+1)); 
+        int x = (int) (Math.floor(Math.random()*l.size())); 
         Problem p = l.get(x);
         display(p);
     }

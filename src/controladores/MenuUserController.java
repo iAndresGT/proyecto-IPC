@@ -119,7 +119,7 @@ public class MenuUserController implements Initializable {
     private void displayRandomProblem(ActionEvent event) throws NavDAOException, IOException {
         Navigation navigation = Navigation.getInstance();
         List<Problem> l = navigation.getProblems();
-        int x = (int) (Math.floor(Math.random()*l.size()+1)); 
+        int x = (int) (Math.floor(Math.random()*l.size())); 
         Problem p = l.get(x);
         cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p);
     }
