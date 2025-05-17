@@ -76,7 +76,7 @@ public class ProblemsController implements Initializable {
         // TODO
     }    
     
-    public void display(Problem p, User u, boolean ale, int h, int f) {
+    public void display(Problem p, User u, boolean ale, int h, int f, int numP) {
         /* ===== INIT SESION ===== */
         hits = h;
         faults = f;
@@ -87,11 +87,11 @@ public class ProblemsController implements Initializable {
         nickLabel.setText(u.getNickName());
         imgUser.setImage(u.getAvatar());
         aleatorio = ale;
-        display(p);
+        display(p, numP);
     }
     
-    protected void display(Problem p) {
-        problemLabel.setText(p.getText());
+    protected void display(Problem p, int numP) {
+        problemLabel.setText(numP + ": " + p.getText());
         answers = p.getAnswers();
         
         shuffled = new ArrayList<>(answers);
@@ -102,12 +102,19 @@ public class ProblemsController implements Initializable {
         answer3.setText(shuffled.get(2).getText());
         answer4.setText(shuffled.get(3).getText());
         
+        //Resetear los colores
+        answer1.setStyle("-fx-text-fill: black;");
+        answer2.setStyle("-fx-text-fill: black;");
+        answer3.setStyle("-fx-text-fill: black;");
+        answer4.setStyle("-fx-text-fill: black;");
+        
+        
         /* ===== RESETEAR LOS FORMATOS ===== */
         for (Toggle toggle : AnswerGroup.getToggles()) {
             RadioButton rb = (RadioButton) toggle;
             rb.setMouseTransparent(false); // permite clics
             rb.setFocusTraversable(true); // permite que se seleccione con tabulador
-            rb.setStyle("-fx-background-color: white;");
+            //rb.setStyle("-fx-background-color: white;"); ///Sobra de momento
         }
         
         AnswerGroup.selectToggle(null);
@@ -153,25 +160,25 @@ public class ProblemsController implements Initializable {
             
             /* ====== HACER MAS BONITO ======= :)*/
             
-            if(correct) {item.setStyle("-fx-background-color: green;"); hits++;}
+            if(correct) {item.setStyle("-fx-text-fill: green;"); hits++;}
             else {
-                item.setStyle("-fx-background-color: red;");
+                item.setStyle("-fx-text-fill: red;");
                 faults++;
                 int i = 0;
                 while(!shuffled.get(i).getValidity()) {i++;}
                 
                 switch (i) {
                     case 0: 
-                        answer1.setStyle("-fx-background-color: green;");
+                        answer1.setStyle("-fx-text-fill: green;");
                         break;
                     case 1:
-                        answer2.setStyle("-fx-background-color: green;");
+                        answer2.setStyle("-fx-text-fill: green;");
                         break;
                     case 2:
-                        answer3.setStyle("-fx-background-color: green;");
+                        answer3.setStyle("-fx-text-fill: green;");
                         break;
                     case 3:
-                        answer4.setStyle("-fx-background-color: green;");
+                        answer4.setStyle("-fx-text-fill: green;");
                         break;
                 }
             }
@@ -194,13 +201,13 @@ public class ProblemsController implements Initializable {
         List<Problem> l = navigation.getProblems();
         int x = (int) (Math.floor(Math.random()*l.size())); 
         Problem p = l.get(x);
-        display(p);
+        display(p, x);
         } else {
             Navigation navigation = Navigation.getInstance();
             List<Problem> l = navigation.getProblems();
             Problem p = l.get(i);
             i++;
-            display(p);
+            display(p, i); //---- DA ERROR CUANDO i > 18 pq solo hay 18 problemas
         }
     }
 

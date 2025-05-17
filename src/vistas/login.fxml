@@ -11,6 +11,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -70,12 +71,29 @@
                      </font>
                   </Label>
                   <Label prefHeight="18.0" prefWidth="38.0" />
-                  <PasswordField fx:id="iniPass" maxWidth="275.0" minWidth="275.0" />
+                  <StackPane>
+                     <children>
+                        <PasswordField fx:id="iniPass" maxWidth="275.0" minWidth="275.0" />
+                        <TextField fx:id="iniPasswordVer" maxWidth="275.0" minWidth="275.0" visible="false" />
+                        <Button mnemonicParsing="false" onAction="#verPasswordLogin" style="-fx-background-color: transparent;" StackPane.alignment="CENTER_RIGHT">
+                           <graphic>
+                              <ImageView fitHeight="150.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../resources/ojo.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </StackPane>
                </children>
             </HBox>
             <VBox alignment="CENTER" prefHeight="148.0" prefWidth="534.0">
                <children>
-                  <Label fx:id="iniErrorLabel" alignment="CENTER" prefHeight="18.0" prefWidth="196.0" textFill="RED" />
+                  <Label fx:id="iniErrorLabel" alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="350.0" textFill="RED">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Label>
                   <Button mnemonicParsing="false" onAction="#iniSesion" prefHeight="40.0" prefWidth="210.0" text="Iniciar sesión" textFill="#000aff">
                      <font>
                         <Font name="Arial Bold" size="15.0" />

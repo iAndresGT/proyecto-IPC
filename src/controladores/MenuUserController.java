@@ -56,7 +56,7 @@ public class MenuUserController implements Initializable {
         this.currentUser = user;
         // Puedes usar currentUser ahora para mostrar datos en la vista
         System.out.println("Bienvenido " + currentUser.getNickName());
-        
+        setHitsAndFaults(0,0);
         refresh();
     }
     
@@ -66,7 +66,7 @@ public class MenuUserController implements Initializable {
         nickNameText.setText(currentUser.getNickName());
     }
     
-    private void cambiarVentana(String ruta, String title, ActionEvent event, Problem p, boolean ale) throws IOException {
+    private void cambiarVentana(String ruta, String title, ActionEvent event, Problem p, boolean ale, int numP) throws IOException {
 
             // 1- creación del grafo de escena a partir del fichero FXML
             FXMLLoader loader = new  FXMLLoader(getClass().getResource(ruta));
@@ -76,7 +76,7 @@ public class MenuUserController implements Initializable {
             Scene scene = new Scene(root);
             if(p != null) {
                 ProblemsController problemsController = loader.getController();
-                problemsController.display(p, currentUser, ale, hits, faults);
+                problemsController.display(p, currentUser, ale, hits, faults, numP);
             }
             //======================================================================
             // 3- asiganación de la escena al Stage que recibe el metodo 
@@ -97,7 +97,7 @@ public class MenuUserController implements Initializable {
         if(hits != 0 || faults != 0) {currentUser.addSession(hits, faults);} // AÑADIR LA SESION
         currentUser = null; // Quitar usuario
         ///Ir a primera ventana
-        cambiarVentana("/vistas/login.fxml", "Menú Inicio Nautica", event, null, false);
+        cambiarVentana("/vistas/login.fxml", "Menú Inicio Nautica", event, null, false, -1);
         
     }
 
@@ -125,7 +125,7 @@ public class MenuUserController implements Initializable {
         List<Problem> l = navigation.getProblems();
         int x = (int) (Math.floor(Math.random()*l.size())); 
         Problem p = l.get(x);
-        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p, true);
+        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p, true, x);
     }
 
     @FXML
@@ -138,7 +138,7 @@ public class MenuUserController implements Initializable {
         Navigation navigation = Navigation.getInstance();
         List<Problem> l = navigation.getProblems();
         Problem p = l.get(0);
-        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p, false);
+        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p, false , 1);
     }
 
     @FXML

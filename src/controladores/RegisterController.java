@@ -37,6 +37,7 @@ import javafx.stage.Window;
 import model.NavDAOException;
 import model.Navigation;
 import model.User;
+import modelos.SessionContext;
 
 /**
  * FXML Controller class
@@ -77,11 +78,26 @@ public class RegisterController implements Initializable {
     private Button regImButton;
     @FXML
     private ImageView regAvatar;
+    @FXML
+    private Label regPasswordError2;
+    @FXML
+    private TextField visiblePassword;
+    @FXML
+    private TextField visiblePasswordComp;
     
     
-    private void checkNick() {
+    private void checkNick() throws NavDAOException {
         boolean isValid = User.checkNickName(regNick.getText());
+        if(!isValid){
+            regNickError.setText("Usuario incorrecto (introduzca 6-15 caracteres)");
+        }
+        Navigation nav = Navigation.getInstance();
+        if(nav.exitsNickName(regNick.getText())){
+            isValid = false;
+            regNickError.setText("Este usuario ya está siendo utilizado");
+        }
         validNick = isValid;
+        
         showError(isValid, regNick, regNickError); //muestra o esconde el mensaje de error
     }
     
@@ -89,6 +105,7 @@ public class RegisterController implements Initializable {
         boolean isValid = User.checkPassword(regPass.getText());
         validPassword = isValid;
         showError(isValid, regPass, regPasswordError); //muestra o esconde el mensaje de error
+        showError(isValid, regPass, regPasswordError2); //muestra o esconde el mensaje de error
     }
     
     private void checkPasswordComp() {
@@ -167,6 +184,8 @@ public class RegisterController implements Initializable {
             MenuUserController menuUserController = loader.getController();
             menuUserController.setUser(usuario);
             
+            //INFORMAR QUE SE HA INICIADO SESION
+            SessionContext.setSesionIniciada(true);
             //======================================================================
             // 2- creación de la escena con el nodo raiz del grafo de escena
             
@@ -226,6 +245,46 @@ public class RegisterController implements Initializable {
         stage.setTitle("Pantalla Inicio Nautica UPV");
         stage.setScene(scene);
         stage.show();
+    }
+
+    @FXML
+    private void cambiarVisiblePass(ActionEvent event) {
+        boolean isVisible = visiblePassword.isVisible();
+        if (isVisible) {
+            // Volver al PasswordField
+            visiblePassword.setVisible(false);
+            visiblePassword.setManaged(false);
+            regPass.setText(visiblePassword.getText());
+            regPass.setVisible(true);
+            regPass.setManaged(true);
+        } else {
+            // Mostrar el texto
+            regPass.setVisible(false);
+            regPass.setManaged(false);
+            visiblePassword.setText(regPass.getText());
+            visiblePassword.setVisible(true);
+            visiblePassword.setManaged(true);
+        }
+    }
+
+    @FXML
+    private void cambiarVisiblePass2(ActionEvent event) {
+         boolean isVisible = visiblePasswordComp.isVisible();
+        if (isVisible) {
+            // Volver al PasswordField
+            visiblePasswordComp.setVisible(false);
+            visiblePasswordComp.setManaged(false);
+            regPassComp.setText(visiblePasswordComp.getText());
+            regPassComp.setVisible(true);
+            regPassComp.setManaged(true);
+        } else {
+            // Mostrar el texto
+            regPassComp.setVisible(false);
+            regPassComp.setManaged(false);
+            visiblePasswordComp.setText(regPassComp.getText());
+            visiblePasswordComp.setVisible(true);
+            visiblePasswordComp.setManaged(true);
+        }
     }
 
     

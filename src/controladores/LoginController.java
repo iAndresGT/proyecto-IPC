@@ -24,6 +24,7 @@ import model.NavDAOException;
 /* ===== Clases Librerias IPC ===== */
 import model.Navigation;
 import model.User;
+import modelos.SessionContext;
 /**
  * FXML Controller class
  *
@@ -41,6 +42,8 @@ public class LoginController implements Initializable {
     private Label iniErrorLabel;
     @FXML
     private PasswordField iniPass;
+    @FXML
+    private TextField iniPasswordVer;
     /**
      * Initializes the controller class.
      */
@@ -64,12 +67,13 @@ public class LoginController implements Initializable {
                 //TODO CORRECTO
                 System.out.println("Todo BIEN");
                 usuario = nav.authenticate(nickName, password);
+                SessionContext.setSesionIniciada(true);
                 cambiarVentana("/vistas/MenuUser.fxml", "Menú Usuario", event, true); //REALMENTE NO HACE FALTA :: Pero queda mas limpio? :)
             } else {/*CONTRASEÑA INCORRECTA*/
-                iniErrorLabel.setText("Error al Iniciar Sesión :(");
+                iniErrorLabel.setText("Contraseña incorrecta, por favor, inténtelo de nuevo");
             }
-        } else {/*PERSONA NO REGISTARDA*/
-            iniErrorLabel.setText("Error al Iniciar Sesión :(");
+        } else {/*PERSONA NO REGISTRADA*/
+            iniErrorLabel.setText("Error: el usuario no existe");
         }
     } 
     
@@ -92,16 +96,37 @@ public class LoginController implements Initializable {
         // 3- asiganación de la escena al Stage que recibe el metodo 
         //     - configuracion del stage
         //     - se muestra el stage de manera no modal mediante el metodo show()
-        Stage stage = new Stage();
+        //Stage stage = new Stage(); ///SE ABRE UN NUEVO STAGE, NO LO QUEREMOS ESTO (CREO)
+        Stage stage = (Stage) iniUser.getScene().getWindow();
         stage.setTitle(title);
         stage.setScene(scene);
         stage.show();
         
-        iniUser.getScene().getWindow().hide();
+        //iniUser.getScene().getWindow().hide(); //SOLO SI QUEREMOS QUITAR ESTA PESTAÑA
     }
 
     @FXML
     private void autRegistrar(ActionEvent event) throws IOException {
          cambiarVentana("/vistas/register.fxml", "Registrar Nuevo Usuario", event, false);
+    }
+
+    @FXML
+    private void verPasswordLogin(ActionEvent event) {
+        boolean isVisible = iniPasswordVer.isVisible();
+        if (isVisible) {
+            // Volver al PasswordField
+            iniPasswordVer.setVisible(false);
+            iniPasswordVer.setManaged(false);
+            iniPass.setText(iniPasswordVer.getText());
+            iniPass.setVisible(true);
+            iniPass.setManaged(true);
+        } else {
+            // Mostrar el texto
+            iniPass.setVisible(false);
+            iniPass.setManaged(false);
+            iniPasswordVer.setText(iniPass.getText());
+            iniPasswordVer.setVisible(true);
+            iniPasswordVer.setManaged(true);
+        }
     }
 }

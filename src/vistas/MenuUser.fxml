@@ -98,7 +98,7 @@
                         </ImageView>
                      </graphic>
                   </MenuItem>
-                <MenuItem mnemonicParsing="false" onAction="#displayProblemList" text="Mostrar lista de Problemas" />
+                <MenuItem mnemonicParsing="false" onAction="#displayProblemList" text="Elegir Problema" />
                   <MenuItem mnemonicParsing="false" onAction="#displayOrderProblem" text="Problemas en orden" />
               </items>
                <HBox.margin>

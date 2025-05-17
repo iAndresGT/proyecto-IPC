@@ -6,6 +6,7 @@ package controladores;
 
 import java.net.URL;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -74,12 +75,17 @@ public class StatUserController implements Initializable {
         // initialize tableColumn   setCellValueFactory()
         //nombreColumn.setCellValueFactory(new PropertyValueFactory<Persona, String>("nombre"));
         dateColumn.setCellValueFactory((sessionFila) -> { // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!! CAMBIAR FORMATO DE STRING !!!!!!!!!!!!!!!!!!
+            // !!!!!!!!!!!!!!! HECHO !!!!!!!!!!!!!!!! :DDD
+            
             Session s = sessionFila.getValue();
             /*
                 LocalDateTime t --> Obtener dia/hora/mes y año y mostralo bonito
                 String res = dia + "/" + mes + "/" año + " " + hora 
             */
-            return new SimpleStringProperty(s.getTimeStamp().toString());
+            // Formato: día, mes, año, HH:MM
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy, HH:mm");
+            String fechaBonita = s.getTimeStamp().format(formatter);
+            return new SimpleStringProperty(fechaBonita);
         });
         numPregColumn.setCellValueFactory((sessionFila) -> {
             Session s = sessionFila.getValue();

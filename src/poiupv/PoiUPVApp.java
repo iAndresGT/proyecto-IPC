@@ -14,6 +14,10 @@ import javafx.stage.Stage;
 
 /* ====== IMPORTAR EL CONTROLADOR INICIO ====== */
 import controladores.InicioController;
+import java.util.Optional;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import modelos.SessionContext;
 /* ============================================ */
 /**
  *
@@ -44,6 +48,34 @@ public class PoiUPVApp extends Application {
         //     - se muestra el stage de manera no modal mediante el metodo show()
         stage.setTitle("Pantalla Inicio Nautica UPV");
         stage.setScene(scene);
+        
+        
+        //------------ IMPORTANTE (Andrés) ----------- /////
+        // PARA QUE ESTO FUNCIONE EN TODAS LAS PESTAÑAS, ES NECESARIO QUE SE MANTENGA LA MISMA VENTANA
+        // TODO EL RATO. SI NO SE MANTIENE LA VENTANA, ESTO DEJA DE APLICARSE, Y HABRÍA QUE PONER ESTE
+        // CÓDIGO EN EL CONTROLADOR QUE ESTÁ EN OTRA VENTANA (otro Stage) PARA QUE SALGA EL DIÁLOGO
+        // No sé si es lo que queremos pero yo lo dejo aquí por si queréis ver cómo va
+        // Ahora mismo solo funciona en la primera pestaña, y si inicias sesión y le das a cerrar
+        //Si cambias a otro lado y vuelves ya no
+        
+        ///Avisar si quiere cerrar sesión
+        stage.setOnCloseRequest(event -> {
+            Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+            alerta.setTitle("Confirmar salida");
+            alerta.setHeaderText("¿Salir de la aplicación?");
+            alerta.setContentText("¿Seguro que deseas cerrar?");
+
+            Optional<ButtonType> result = alerta.showAndWait();
+            if (result.isEmpty() || result.get() != ButtonType.OK) {
+                event.consume();
+            } else {
+                if (SessionContext.isSesionIniciada()) {
+                    SessionContext.guardarDatosSesion();
+                }
+            }
+        });
+        
+        
         stage.show();
     }
 
