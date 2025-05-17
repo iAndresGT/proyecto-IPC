@@ -33,8 +33,9 @@ import model.Session;
 public class MenuUserController implements Initializable {
 
     
-    private User currentUser = null;
-    private Session currentSession;
+    private User currentUser;
+    //private Session currentSession;
+    private int hits, faults;
     
     @FXML
     private ImageView imgUser;
@@ -42,6 +43,7 @@ public class MenuUserController implements Initializable {
     private Label nickNameText;
     @FXML
     private MenuItem realizarProblemaButton;
+    
     /**
      * Initializes the controller class.
      */
@@ -66,8 +68,6 @@ public class MenuUserController implements Initializable {
     
     private void cambiarVentana(String ruta, String title, ActionEvent event, Problem p, boolean ale) throws IOException {
 
-            imgUser.getScene().getWindow().hide();
-        
             // 1- creación del grafo de escena a partir del fichero FXML
             FXMLLoader loader = new  FXMLLoader(getClass().getResource(ruta));
             Parent root = loader.load();
@@ -76,7 +76,7 @@ public class MenuUserController implements Initializable {
             Scene scene = new Scene(root);
             if(p != null) {
                 ProblemsController problemsController = loader.getController();
-                problemsController.display(p, currentUser, ale);
+                problemsController.display(p, currentUser, ale, hits, faults);
             }
             //======================================================================
             // 3- asiganación de la escena al Stage que recibe el metodo 
@@ -86,14 +86,18 @@ public class MenuUserController implements Initializable {
             stage.setTitle(title);
             stage.setScene(scene);
             stage.show();
+            
+            imgUser.getScene().getWindow().hide();
     }
 
     @FXML
     private void cerrarSesion(ActionEvent event) throws IOException {
         System.out.println("Quiero SALIR");
-        currentUser = null;
+        /* ===== GUARDAR SESION ===== */
+        if(hits != 0 || faults != 0) {currentUser.addSession(hits, faults);} // AÑADIR LA SESION
+        currentUser = null; // Quitar usuario
         ///Ir a primera ventana
-        cambiarVentana("/vistas/inicio.fxml", "Menú Inicio Nautica", event, null, false);
+        cambiarVentana("/vistas/login.fxml", "Menú Inicio Nautica", event, null, false);
         
     }
 
@@ -139,21 +143,22 @@ public class MenuUserController implements Initializable {
 
     @FXML
     private void resultados(ActionEvent event) throws IOException {
-        FXMLLoader miCargador = new FXMLLoader(getClass().getResource("/vistas/StatUser.fxml"));
+        FXMLLoader miCargador = new FXMLLoader(getClass().getResource("/vistas/StatsUser.fxml"));
         Parent root = miCargador.load();
-        ModUserController miControlador = miCargador.getController();
+        StatUserController miControlador = miCargador.getController();
         
-        miControlador.initUser(currentUser);
+        miControlador.display(currentUser);
         
         Scene scene = new Scene(root, 950, 700);
         Stage stage = new Stage();
         stage.setScene(scene);
-        stage.setTitle("Modificar de Perfil");
+        stage.setTitle("Resultados de " + currentUser.getNickName());
         stage.initModality(Modality.APPLICATION_MODAL);
         
         stage.showAndWait();
         refresh();
     }
-
+    
+    public void setHitsAndFaults(int h, int f) { hits = h; faults = f;}
  
 }

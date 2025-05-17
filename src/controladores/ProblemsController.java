@@ -28,6 +28,7 @@ import model.Answer;
 import model.NavDAOException;
 import model.Navigation;
 import model.Problem;
+import model.Session;
 import model.User;
 import poiupv.FXMLDocumentController;
 
@@ -54,7 +55,6 @@ public class ProblemsController implements Initializable {
     private RadioButton answer4;
     
     private List<Answer> answers;
-    private Problem problem = null;
     private ArrayList<Answer> shuffled; // Respuestas ordenadas de forma Aleatoria
     
     @FXML
@@ -64,6 +64,9 @@ public class ProblemsController implements Initializable {
     
     private boolean aleatorio;
     private int i = 1;
+    private User currentUser;
+    private int hits;
+    private int faults;
 
     /**
      * Initializes the controller class.
@@ -73,8 +76,14 @@ public class ProblemsController implements Initializable {
         // TODO
     }    
     
-    public void display(Problem p, User u, boolean ale) {
+    public void display(Problem p, User u, boolean ale, int h, int f) {
+        /* ===== INIT SESION ===== */
+        hits = h;
+        faults = f;
+        /* ======================= */
+        
         /* ===== DISPLAY USER ===== */
+        currentUser = u;
         nickLabel.setText(u.getNickName());
         imgUser.setImage(u.getAvatar());
         aleatorio = ale;
@@ -82,7 +91,6 @@ public class ProblemsController implements Initializable {
     }
     
     protected void display(Problem p) {
-        problem = p;
         problemLabel.setText(p.getText());
         answers = p.getAnswers();
         
@@ -145,9 +153,10 @@ public class ProblemsController implements Initializable {
             
             /* ====== HACER MAS BONITO ======= :)*/
             
-            if(correct) {item.setStyle("-fx-background-color: green;"); }
+            if(correct) {item.setStyle("-fx-background-color: green;"); hits++;}
             else {
                 item.setStyle("-fx-background-color: red;");
+                faults++;
                 int i = 0;
                 while(!shuffled.get(i).getValidity()) {i++;}
                 
@@ -179,14 +188,14 @@ public class ProblemsController implements Initializable {
 
     @FXML
     private void newRandomProblem(ActionEvent event) throws NavDAOException {
-        if(aleatorio = true){
+        
+        if(aleatorio){
         Navigation navigation = Navigation.getInstance();
         List<Problem> l = navigation.getProblems();
         int x = (int) (Math.floor(Math.random()*l.size())); 
         Problem p = l.get(x);
         display(p);
-        }
-        else{
+        } else {
             Navigation navigation = Navigation.getInstance();
             List<Problem> l = navigation.getProblems();
             Problem p = l.get(i);
@@ -202,9 +211,6 @@ public class ProblemsController implements Initializable {
         ///HACER, ES PARA VOLVER AL MENÚ PRINCIPAL
         FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/MenuUser.fxml"));
         Parent root = loader.load();
-        
-        nickLabel.getScene().getWindow().hide();
-              
         //======================================================================
         // 2- creación de la escena con el nodo raiz del grafo de escena
         Scene scene = new Scene(root);
@@ -216,6 +222,11 @@ public class ProblemsController implements Initializable {
         stage.setTitle("Menu");
         stage.setScene(scene);
         stage.show();
-        refresh();
+                
+        MenuUserController miController = loader.getController();
+        miController.setUser(currentUser);
+        miController.setHitsAndFaults(hits, faults);
+        
+        nickLabel.getScene().getWindow().hide();
     }
 }

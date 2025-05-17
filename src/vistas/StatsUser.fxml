@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vistas.StatsUserController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.StatUserController">
    <children>
       <GridPane minHeight="400.0" minWidth="600.0" prefHeight="700.0" prefWidth="950.0">
          <columnConstraints>
@@ -28,12 +28,23 @@
          <children>
             <HBox alignment="CENTER" prefHeight="112.0" prefWidth="602.0" style="-fx-background-color: #0685BC;" GridPane.columnSpan="2">
                <children>
+                  <ImageView fx:id="imgUser" fitHeight="69.0" fitWidth="69.0" pickOnBounds="true" preserveRatio="true">
+                     <HBox.margin>
+                        <Insets left="-200.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label prefHeight="18.0" prefWidth="15.0" text=":)" visible="false" />
+                  <Label fx:id="nickLabel" text="NickName">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
                   <ImageView fitHeight="81.0" fitWidth="111.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../resources/logo.png" />
+                        <Image url="@../resources/UPV_Logo.png" />
                      </image>
                      <HBox.margin>
-                        <Insets />
+                        <Insets left="80.0" />
                      </HBox.margin>
                   </ImageView>
                   <Label prefHeight="18.0" prefWidth="38.0" />
@@ -47,16 +58,6 @@
                   </Label>
                </children>
             </HBox>
-            <ImageView fx:id="imgUserlabe" fitHeight="30.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-               <GridPane.margin>
-                  <Insets left="20.0" />
-               </GridPane.margin>
-            </ImageView>
-            <Label fx:id="nickNameText" prefHeight="18.0" prefWidth="49.0" text="Label">
-               <GridPane.margin>
-                  <Insets left="50.0" />
-               </GridPane.margin>
-            </Label>
             <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnSpan="2" GridPane.rowIndex="1">
                <children>
                   <Label text="Elige una fecha: ">
@@ -69,12 +70,12 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </DatePicker>
-                  <TableView maxWidth="600.0" minWidth="600.0" prefHeight="462.0" prefWidth="600.0">
+                  <TableView fx:id="sessionTableV" maxWidth="600.0" minWidth="600.0" prefHeight="462.0" prefWidth="600.0">
                      <columns>
-                        <TableColumn prefWidth="300.0" text="Fecha" />
-                        <TableColumn prefWidth="100.0" text="Nº Preguntas" />
-                        <TableColumn prefWidth="100.0" text="Aciertos" />
-                        <TableColumn prefWidth="100.0" text="Fallos" />
+                        <TableColumn fx:id="dateColumn" prefWidth="300.0" text="Fecha" />
+                        <TableColumn fx:id="numPregColumn" prefWidth="100.0" text="Nº Preguntas" />
+                        <TableColumn fx:id="hitsColumn" prefWidth="100.0" text="Aciertos" />
+                        <TableColumn fx:id="faultsColumn" prefWidth="100.0" text="Fallos" />
                      </columns>
                      <VBox.margin>
                         <Insets top="30.0" />
