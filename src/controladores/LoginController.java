@@ -56,6 +56,16 @@ public class LoginController implements Initializable {
 
     @FXML
     private void iniSesion(ActionEvent event) throws NavDAOException, IOException {
+        
+        if(iniPasswordVer.isVisible()) {
+            // Volver al PasswordField
+            iniPasswordVer.setVisible(false);
+            iniPasswordVer.setManaged(false);
+            iniPass.setText(iniPasswordVer.getText());
+            iniPass.setVisible(true);
+            iniPass.setManaged(true);
+        }
+        
         String nickName = iniUser.getText();
         String password = iniPass.getText();
         
@@ -67,7 +77,7 @@ public class LoginController implements Initializable {
                 //TODO CORRECTO
                 System.out.println("Todo BIEN");
                 usuario = nav.authenticate(nickName, password);
-                SessionContext.setSesionIniciada(true);
+                SessionContext.setUser(usuario);
                 cambiarVentana("/vistas/MenuUser.fxml", "Menú Usuario", event, true); //REALMENTE NO HACE FALTA :: Pero queda mas limpio? :)
             } else {/*CONTRASEÑA INCORRECTA*/
                 iniErrorLabel.setText("Contraseña incorrecta, por favor, inténtelo de nuevo");
@@ -81,14 +91,12 @@ public class LoginController implements Initializable {
 
         // 1- creación del grafo de escena a partir del fichero FXML
         FXMLLoader loader = new  FXMLLoader(getClass().getResource(ruta));
-        Parent root = loader.load();
+        Parent root = loader.load(); 
         
-        if(forward) {
-            ///IMPORTANTE: INFORMAR AL CONTROLADOR MENU PRINCIPAL DEL USUARIO QUE ENTRA
-            MenuUserController menuUserController = loader.getController();
-            menuUserController.setUser(usuario);
+        if(forward) { // ---- Si se cierra sesion no vuelve a ejecutar inizialice ----
+            MenuUserController micontroller = loader.getController();
+            micontroller.iniMenu();
         }
-              
         //======================================================================
         // 2- creación de la escena con el nodo raiz del grafo de escena
         Scene scene = new Scene(root);
@@ -107,7 +115,7 @@ public class LoginController implements Initializable {
 
     @FXML
     private void autRegistrar(ActionEvent event) throws IOException {
-         cambiarVentana("/vistas/register.fxml", "Registrar Nuevo Usuario", event, false);
+        cambiarVentana("/vistas/register.fxml", "Registrar Nuevo Usuario", event, false);
     }
 
     @FXML

@@ -157,6 +157,24 @@ public class RegisterController implements Initializable {
     @FXML
     private void registrar(ActionEvent event) throws NavDAOException, IOException {
         
+        if(visiblePassword.isVisible()) {
+            // Volver al PasswordField
+            visiblePasswordComp.setVisible(false);
+            visiblePasswordComp.setManaged(false);
+            regPassComp.setText(visiblePasswordComp.getText());
+            regPassComp.setVisible(true);
+            regPassComp.setManaged(true);
+        }
+        
+        if(visiblePasswordComp.isVisible()) {
+            // Volver al PasswordField
+            visiblePasswordComp.setVisible(false);
+            visiblePasswordComp.setManaged(false);
+            regPassComp.setText(visiblePasswordComp.getText());
+            regPassComp.setVisible(true);
+            regPassComp.setManaged(true);
+        }
+        
         /* ===== COMPROBACIONES ===== */
         checkNick(); checkPassword(); 
         checkPasswordComp(); 
@@ -179,13 +197,11 @@ public class RegisterController implements Initializable {
             // 1- creación del grafo de escena a partir del fichero FXML
             FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/MenuUser.fxml"));
             Parent root = loader.load();
-            
-            ///IMPORTANTE: INFORMAR AL CONTROLADOR MENU PRINCIPAL DEL USUARIO QUE ENTRA
-            MenuUserController menuUserController = loader.getController();
-            menuUserController.setUser(usuario);
-            
-            //INFORMAR QUE SE HA INICIADO SESION
-            SessionContext.setSesionIniciada(true);
+            // ---- Si se cierra sesion no vuelve a ejecutar inizialice ----
+            MenuUserController micontroller = loader.getController();
+            micontroller.iniMenu();
+            //INFORMAR DEL USUARIO QUE INICIA SESION
+            SessionContext.setUser(usuario);
             //======================================================================
             // 2- creación de la escena con el nodo raiz del grafo de escena
             

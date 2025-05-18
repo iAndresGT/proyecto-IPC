@@ -30,6 +30,7 @@ import model.Navigation;
 import model.Problem;
 import model.Session;
 import model.User;
+import modelos.SessionContext;
 import poiupv.FXMLDocumentController;
 
 /**
@@ -74,20 +75,21 @@ public class ProblemsController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
-    }    
-    
-    public void display(Problem p, User u, boolean ale, int h, int f, int numP) {
         /* ===== INIT SESION ===== */
-        hits = h;
-        faults = f;
+        hits = SessionContext.getHits();
+        faults = SessionContext.getFaults();
         /* ======================= */
         
         /* ===== DISPLAY USER ===== */
-        currentUser = u;
-        nickLabel.setText(u.getNickName());
-        imgUser.setImage(u.getAvatar());
+        currentUser = SessionContext.getUser();
+        nickLabel.setText(currentUser.getNickName());
+        imgUser.setImage(currentUser.getAvatar());
+    }    
+    
+    public void display(Problem p, boolean ale) {
+
         aleatorio = ale;
-        display(p, numP);
+        display(p, (hits + faults + 1));
     }
     
     protected void display(Problem p, int numP) {
@@ -101,13 +103,7 @@ public class ProblemsController implements Initializable {
         answer2.setText(shuffled.get(1).getText());
         answer3.setText(shuffled.get(2).getText());
         answer4.setText(shuffled.get(3).getText());
-        
-        //Resetear los colores
-        answer1.setStyle("-fx-text-fill: black;");
-        answer2.setStyle("-fx-text-fill: black;");
-        answer3.setStyle("-fx-text-fill: black;");
-        answer4.setStyle("-fx-text-fill: black;");
-        
+
         
         /* ===== RESETEAR LOS FORMATOS ===== */
         for (Toggle toggle : AnswerGroup.getToggles()) {
@@ -115,6 +111,7 @@ public class ProblemsController implements Initializable {
             rb.setMouseTransparent(false); // permite clics
             rb.setFocusTraversable(true); // permite que se seleccione con tabulador
             //rb.setStyle("-fx-background-color: white;"); ///Sobra de momento
+            rb.setStyle("-fx-text-fill: black;"); // Resetear colores
         }
         
         AnswerGroup.selectToggle(null);
@@ -190,30 +187,28 @@ public class ProblemsController implements Initializable {
             }
             /* =========================== [CHAT-GPT]*/
             
-        } else {noAnswerErr.setVisible(true);}
+        } else {noAnswerErr.setVisible(true);} // No se ha seleccionado ninguna opción
     }
 
     @FXML
     private void newRandomProblem(ActionEvent event) throws NavDAOException {
         
         if(aleatorio){
-        Navigation navigation = Navigation.getInstance();
-        List<Problem> l = navigation.getProblems();
-        int x = (int) (Math.floor(Math.random()*l.size())); 
-        Problem p = l.get(x);
-        display(p, x);
+            Navigation navigation = Navigation.getInstance();
+            List<Problem> l = navigation.getProblems();
+            int x = (int) (Math.floor(Math.random()*l.size())); 
+            Problem p = l.get(x);
+            display(p, (hits + faults + 1));
         } else {
             Navigation navigation = Navigation.getInstance();
             List<Problem> l = navigation.getProblems();
             Problem p = l.get(i);
-            i++;
-            display(p, i); //---- DA ERROR CUANDO i > 18 pq solo hay 18 problemas
+            i = ++i % l.size(); // No sobrepasar la cantidad de problemas en la BD
+            display(p, (hits + faults + 1));
         }
     }
 
     @FXML
-    
-    
     private void volverHome(ActionEvent event) throws IOException {
         ///HACER, ES PARA VOLVER AL MENÚ PRINCIPAL
         FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/MenuUser.fxml"));
@@ -229,10 +224,8 @@ public class ProblemsController implements Initializable {
         stage.setTitle("Menu");
         stage.setScene(scene);
         stage.show();
-                
-        MenuUserController miController = loader.getController();
-        miController.setUser(currentUser);
-        miController.setHitsAndFaults(hits, faults);
+        
+        SessionContext.setHitsAndFaults(hits, faults);
         
         nickLabel.getScene().getWindow().hide();
     }

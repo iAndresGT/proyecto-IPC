@@ -13,6 +13,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import model.Session;
 import model.User;
+import modelos.SessionContext;
 
 /**
  * FXML Controller class
@@ -26,15 +27,9 @@ public class EstadisticasUserController implements Initializable {
     private Label nickNameText;
     
     private User currentUser = null;
-    private Session currentSession;
+    
     @FXML
     private ImageView imgUserlabe;
-    
-    public void refresh() {
-        /* ===== FOTO Y NICKNAME ===== */
-        imgUser.setImage(currentUser.getAvatar());
-        nickNameText.setText(currentUser.getNickName());
-    }
 
     /**
      * Initializes the controller class.
@@ -42,14 +37,11 @@ public class EstadisticasUserController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
-    }    
-    
-    public void setUser(User user) {
-        this.currentUser = user;
-        // Puedes usar currentUser ahora para mostrar datos en la vista
+        this.currentUser = SessionContext.getUser();
         System.out.println("Bienvenido " + currentUser.getNickName());
         
-        refresh();
-    }
-    
+        /* ===== FOTO Y NICKNAME ===== */
+        imgUser.setImage(currentUser.getAvatar());
+        nickNameText.setText(currentUser.getNickName());
+    }    
 }

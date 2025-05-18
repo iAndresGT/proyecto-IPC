@@ -5,6 +5,7 @@
 package modelos;
 
 import controladores.MenuUserController;
+import model.User;
 
 /**
  *
@@ -12,17 +13,31 @@ import controladores.MenuUserController;
  */
 public class SessionContext {
     private static boolean sesionIniciada = false;
+    private static User currentUser = null;
+    private static int hits = 0;
+    private static int faults = 0;
 
-    public static boolean isSesionIniciada() {
-        return sesionIniciada;
-    }
+    /* ===== GET Y SET USUARIO ===== */
+    // Misama funcion que sesion Iniciada if (currentUser = null) => (sesionIniciada = false)
+    public static boolean isSesionIniciada() { return currentUser != null; }
 
-    public static void setSesionIniciada(boolean iniciada) {
-        sesionIniciada = iniciada;
-    }
+    public static void setUser(User user) { currentUser = user; }
+    
+    public static User getUser() { return currentUser;}
+    /* ============================= */
    
+    /* ===== GET Y SET HITS & FAULTS ===== */
+    public static int getHits() { return hits; }
+    public static int getFaults() { return faults; }
+    
+    public static void setHitsAndFaults(int h, int f) { hits = h; faults = f;}
+    /* =================================== */
+    
+    
+    
     public static void guardarDatosSesion(){
         ///Aquí es guardar la Session cuando confirmas que quieres salir de la aplicación
+        if(hits != 0 || faults != 0) {currentUser.addSession(hits, faults);} // AÑADIR LA SESION
     }
 
 }

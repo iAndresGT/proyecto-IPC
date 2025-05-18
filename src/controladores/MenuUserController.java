@@ -7,6 +7,7 @@ package controladores;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -14,6 +15,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.image.ImageView;
@@ -24,6 +27,7 @@ import model.User;
 import model.Navigation;
 import model.Problem;
 import model.Session;
+import modelos.SessionContext;
 
 /**
  * FXML Controller class
@@ -47,18 +51,21 @@ public class MenuUserController implements Initializable {
     /**
      * Initializes the controller class.
      */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        
-    }    
-
-    public void setUser(User user) {
-        this.currentUser = user;
-        // Puedes usar currentUser ahora para mostrar datos en la vista
+    
+    public void iniMenu() {
+        if(!SessionContext.isSesionIniciada()) {
+            SessionContext.setHitsAndFaults(0, 0);
+        }
+        this.currentUser = SessionContext.getUser();
         System.out.println("Bienvenido " + currentUser.getNickName());
-        setHitsAndFaults(0,0);
         refresh();
     }
+    
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        //TODO
+        iniMenu();
+    }    
     
     public void refresh() {
         /* ===== FOTO Y NICKNAME ===== */
@@ -66,7 +73,7 @@ public class MenuUserController implements Initializable {
         nickNameText.setText(currentUser.getNickName());
     }
     
-    private void cambiarVentana(String ruta, String title, ActionEvent event, Problem p, boolean ale, int numP) throws IOException {
+    private void cambiarVentana(String ruta, String title, ActionEvent event, Problem p, boolean ale) throws IOException {
 
             // 1- creación del grafo de escena a partir del fichero FXML
             FXMLLoader loader = new  FXMLLoader(getClass().getResource(ruta));
@@ -76,7 +83,7 @@ public class MenuUserController implements Initializable {
             Scene scene = new Scene(root);
             if(p != null) {
                 ProblemsController problemsController = loader.getController();
-                problemsController.display(p, currentUser, ale, hits, faults, numP);
+                problemsController.display(p, ale);
             }
             //======================================================================
             // 3- asiganación de la escena al Stage que recibe el metodo 
@@ -94,10 +101,10 @@ public class MenuUserController implements Initializable {
     private void cerrarSesion(ActionEvent event) throws IOException {
         System.out.println("Quiero SALIR");
         /* ===== GUARDAR SESION ===== */
-        if(hits != 0 || faults != 0) {currentUser.addSession(hits, faults);} // AÑADIR LA SESION
+        SessionContext.guardarDatosSesion();
         currentUser = null; // Quitar usuario
         ///Ir a primera ventana
-        cambiarVentana("/vistas/login.fxml", "Menú Inicio Nautica", event, null, false, -1);
+        cambiarVentana("/vistas/login.fxml", "Menú Inicio Nautica", event, null, false);
         
     }
 
@@ -125,7 +132,7 @@ public class MenuUserController implements Initializable {
         List<Problem> l = navigation.getProblems();
         int x = (int) (Math.floor(Math.random()*l.size())); 
         Problem p = l.get(x);
-        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p, true, x);
+        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p, true);
     }
 
     @FXML
@@ -138,7 +145,7 @@ public class MenuUserController implements Initializable {
         Navigation navigation = Navigation.getInstance();
         List<Problem> l = navigation.getProblems();
         Problem p = l.get(0);
-        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p, false , 1);
+        cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p, false);
     }
 
     @FXML
@@ -158,7 +165,5 @@ public class MenuUserController implements Initializable {
         stage.showAndWait();
         refresh();
     }
-    
-    public void setHitsAndFaults(int h, int f) { hits = h; faults = f;}
  
 }

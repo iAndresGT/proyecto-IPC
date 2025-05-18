@@ -56,7 +56,7 @@ public class PoiUPVApp extends Application {
         // CÓDIGO EN EL CONTROLADOR QUE ESTÁ EN OTRA VENTANA (otro Stage) PARA QUE SALGA EL DIÁLOGO
         // No sé si es lo que queremos pero yo lo dejo aquí por si queréis ver cómo va
         // Ahora mismo solo funciona en la primera pestaña, y si inicias sesión y le das a cerrar
-        //Si cambias a otro lado y vuelves ya no
+        // Si cambias a otro lado y vuelves ya no
         
         ///Avisar si quiere cerrar sesión
         stage.setOnCloseRequest(event -> {
