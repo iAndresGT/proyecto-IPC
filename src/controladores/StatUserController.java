@@ -17,6 +17,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -51,6 +52,8 @@ public class StatUserController implements Initializable {
     
     private ArrayList<Session> userSessions;
     private ObservableList<Session> datos; // Colecci�n vinculada a la vista.
+    @FXML
+    private DatePicker dateSelector;
     
     public void display(User u) {
         currentUser = u;
@@ -72,10 +75,8 @@ public class StatUserController implements Initializable {
         // connect model with tableView setItems()
         sessionTableV.setItems(datos);
         //=================================================
-        // initialize tableColumn   setCellValueFactory()
-        //nombreColumn.setCellValueFactory(new PropertyValueFactory<Persona, String>("nombre"));
-        dateColumn.setCellValueFactory((sessionFila) -> { // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!! CAMBIAR FORMATO DE STRING !!!!!!!!!!!!!!!!!!
-            // !!!!!!!!!!!!!!! HECHO !!!!!!!!!!!!!!!! :DDD
+
+        dateColumn.setCellValueFactory((sessionFila) -> { 
             
             Session s = sessionFila.getValue();
             /*
@@ -107,6 +108,21 @@ public class StatUserController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
+        dateSelector.valueProperty().addListener((obv, oldVal, newVal) -> {
+            if(newVal != null) {
+                ArrayList<Session> selectedUserSessions = new ArrayList<>();
+                for(int i = 0; i < userSessions.size(); i++) { // Seleccionar las sesiones que cumplan la regla
+                    Session s = userSessions.get(i);
+                    LocalDateTime ldt = s.getTimeStamp();
+                    if(ldt.isAfter(newVal.atStartOfDay())) {
+                        selectedUserSessions.add(s);
+                    }
+                }
+                datos = FXCollections.observableArrayList(selectedUserSessions);
+                sessionTableV.setItems(datos);
+            }
+        });
+        
     }       
 }
     

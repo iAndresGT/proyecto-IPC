@@ -96,7 +96,7 @@ public class MenuUserController implements Initializable {
             
             imgUser.getScene().getWindow().hide();
     }
-
+ 
     @FXML
     private void cerrarSesion(ActionEvent event) throws IOException {
         System.out.println("Quiero SALIR");
@@ -136,8 +136,23 @@ public class MenuUserController implements Initializable {
     }
 
     @FXML
-    private void displayProblemList(ActionEvent event) {
+    private void displayProblemList(ActionEvent event) throws IOException {
         
+        /* ===== POP UP ===== */
+        FXMLLoader miCargador = new FXMLLoader(getClass().getResource("/vistas/ProblemList.fxml"));
+        Parent root = miCargador.load();
+        
+        Scene scene = new Scene(root, 750, 500);
+        Stage stage = new Stage();
+        stage.setScene(scene);
+        stage.setTitle("Seleccionar problema");
+        stage.initModality(Modality.APPLICATION_MODAL);
+        
+        stage.showAndWait();
+        /* ================== */
+        
+        Problem p = SessionContext.getProblem();
+        if(p != null) {cambiarVentana("/vistas/Problems.fxml", "Problemas", event, p, false);}
     }
 
     @FXML

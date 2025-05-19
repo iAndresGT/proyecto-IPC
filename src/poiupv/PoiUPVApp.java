@@ -13,7 +13,7 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 /* ====== IMPORTAR EL CONTROLADOR INICIO ====== */
-import controladores.InicioController;
+import controladores.LoginController;
 import java.util.Optional;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;

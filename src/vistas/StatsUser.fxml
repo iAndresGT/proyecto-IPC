@@ -65,7 +65,7 @@
                         <Insets top="20.0" />
                      </VBox.margin>
                   </Label>
-                  <DatePicker prefHeight="26.0" prefWidth="356.0">
+                  <DatePicker fx:id="dateSelector" prefHeight="26.0" prefWidth="356.0">
                      <VBox.margin>
                         <Insets top="10.0" />
                      </VBox.margin>

@@ -64,7 +64,7 @@ public class ProblemsController implements Initializable {
     private ImageView imgUser;
     
     private boolean aleatorio;
-    private int i = 1;
+    private int x = 1;
     private User currentUser;
     private int hits;
     private int faults;
@@ -122,7 +122,6 @@ public class ProblemsController implements Initializable {
     private void showMap(ActionEvent event) throws IOException {
         FXMLLoader miCargador = new FXMLLoader(getClass().getResource("/poiupv/FXMLDocument.fxml"));
         Parent root = miCargador.load();
-        FXMLDocumentController miControlador = miCargador.getController();
         
         Scene scene = new Scene(root, 600, 500);
         Stage stage = new Stage();
@@ -202,8 +201,8 @@ public class ProblemsController implements Initializable {
         } else {
             Navigation navigation = Navigation.getInstance();
             List<Problem> l = navigation.getProblems();
-            Problem p = l.get(i);
-            i = ++i % l.size(); // No sobrepasar la cantidad de problemas en la BD
+            Problem p = l.get(x);
+            x = ++x % l.size(); // No sobrepasar la cantidad de problemas en la BD
             display(p, (hits + faults + 1));
         }
     }

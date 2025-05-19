@@ -5,6 +5,7 @@
 package modelos;
 
 import controladores.MenuUserController;
+import model.Problem;
 import model.User;
 
 /**
@@ -16,6 +17,7 @@ public class SessionContext {
     private static User currentUser = null;
     private static int hits = 0;
     private static int faults = 0;
+    private static Problem currentProblem = null;
 
     /* ===== GET Y SET USUARIO ===== */
     // Misama funcion que sesion Iniciada if (currentUser = null) => (sesionIniciada = false)
@@ -32,6 +34,11 @@ public class SessionContext {
     
     public static void setHitsAndFaults(int h, int f) { hits = h; faults = f;}
     /* =================================== */
+    
+    /* ===== GET Y SET PROBLEM ===== */
+    public static void setProblem(Problem p) {currentProblem = p;}
+    public static Problem getProblem() {return currentProblem;}
+    /* ============================= */
     
     
     

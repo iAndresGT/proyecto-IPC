@@ -7,6 +7,7 @@ package controladores;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -19,6 +20,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import model.NavDAOException;
 
 /* ===== Clases Librerias IPC ===== */
@@ -105,6 +107,7 @@ public class LoginController implements Initializable {
         //     - configuracion del stage
         //     - se muestra el stage de manera no modal mediante el metodo show()
         //Stage stage = new Stage(); ///SE ABRE UN NUEVO STAGE, NO LO QUEREMOS ESTO (CREO)
+        
         Stage stage = (Stage) iniUser.getScene().getWindow();
         stage.setTitle(title);
         stage.setScene(scene);
