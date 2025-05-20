@@ -84,6 +84,7 @@ public class ProblemListSelector implements Initializable {
         if (result.isPresent() && result.get() == ButtonType.OK){
             listV.getScene().getWindow().hide();
             SessionContext.setProblem(listaP.get(index));
+            SessionContext.setX(index);
             System.out.println("Realizando problema " + (index+1));
         } else {
             System.out.println("CANCEL");

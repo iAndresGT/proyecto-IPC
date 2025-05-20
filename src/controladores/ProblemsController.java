@@ -19,6 +19,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.ImageView;
@@ -63,11 +64,20 @@ public class ProblemsController implements Initializable {
     @FXML
     private ImageView imgUser;
     
-    private boolean aleatorio;
+    //private int mode;
     private int x = 0;
     private User currentUser;
     private int hits;
     private int faults;
+    
+    @FXML
+    private ToggleGroup selectionGroup;
+    @FXML
+    private RadioMenuItem randomToggle;
+    @FXML
+    private RadioMenuItem selectToggle;
+    @FXML
+    private RadioMenuItem orderToggle;
 
     /**
      * Initializes the controller class.
@@ -84,12 +94,24 @@ public class ProblemsController implements Initializable {
         currentUser = SessionContext.getUser();
         nickLabel.setText(currentUser.getNickName());
         imgUser.setImage(currentUser.getAvatar());
+        
+        /* ===== LISTENER DE MODE ===== */
+        selectionGroup.selectedToggleProperty().addListener((obv, oldVal, newVal)->{
+            if(newVal != null) {
+                RadioMenuItem rmi = (RadioMenuItem) newVal;
+                if(rmi.getText().equals(randomToggle.getText())) { // RANDOM MODE
+                    SessionContext.setMode(0);
+                } else if(rmi.getText().equals(selectToggle.getText())){ // SELECTION MODE
+                    SessionContext.setMode(1);
+                } else { // ORDER MODE
+                    SessionContext.setMode(2);
+                }
+            }
+        });
     }    
     
-    public void display(Problem p, boolean ale) {
-
-        aleatorio = ale;
-        display(p, (hits + faults + 1));
+    public void display(Problem p) {
+        display(p, SessionContext.getX());
     }
     
     protected void display(Problem p, int numP) {
@@ -115,6 +137,19 @@ public class ProblemsController implements Initializable {
         }
         
         AnswerGroup.selectToggle(null);
+        
+        /* ===== SELECCIONAR MODO ===== */
+        switch (SessionContext.getMode()) {
+            case 0:
+                randomToggle.setSelected(true);
+                break;
+            case 1:
+                selectToggle.setSelected(true);
+                break;
+            case 2:
+                orderToggle.setSelected(true);
+                break;
+        }
         
     }
 
@@ -193,22 +228,46 @@ public class ProblemsController implements Initializable {
     }
 
     @FXML
-    private void newRandomProblem(ActionEvent event) throws NavDAOException {
+    private void newRandomProblem(ActionEvent event) throws NavDAOException, IOException {
         
         noAnswerErr.setVisible(false);
+        Navigation navigation = Navigation.getInstance();
+        List<Problem> l = navigation.getProblems();
         
-        if(aleatorio){
-            Navigation navigation = Navigation.getInstance();
-            List<Problem> l = navigation.getProblems();
-            int x = (int) (Math.floor(Math.random()*l.size())); 
-            Problem p = l.get(x);
-            display(p, (x+1));
-        } else {
-            Navigation navigation = Navigation.getInstance();
-            List<Problem> l = navigation.getProblems();
-            Problem p = l.get(x);
-            x = ++x % l.size(); // No sobrepasar la cantidad de problemas en la BD
-            display(p, (x+1));
+        switch (SessionContext.getMode()) {
+            case 0:
+                {
+                    x = (int) (Math.floor(Math.random()*l.size()));
+                    Problem p = l.get(x);
+                    display(p, (x+1));
+                    break;
+                }
+            case 2:
+                {
+                    Problem p = l.get(x);
+                    x = ++x % l.size(); // No sobrepasar la cantidad de problemas en la BD
+                    display(p, (x+1));
+                    break;
+                }
+            case 1:
+                {
+                    /* ===== POP UP ===== */
+                    FXMLLoader miCargador = new FXMLLoader(getClass().getResource("/vistas/ProblemList.fxml"));
+                    Parent root = miCargador.load();
+
+                    Scene scene = new Scene(root, 750, 500);
+                    Stage stage = new Stage();
+                    stage.setScene(scene);
+                    stage.setTitle("Seleccionar problema");
+                    stage.initModality(Modality.APPLICATION_MODAL);
+
+                    stage.showAndWait();
+                    /* ================== */
+                    
+                    display(SessionContext.getProblem(), x = SessionContext.getX());
+                    x--;
+                    break;
+                }
         }
     }
 

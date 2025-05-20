@@ -17,6 +17,19 @@ public class SessionContext {
     private static int hits = 0;
     private static int faults = 0;
     private static Problem currentProblem = null;
+    private static int x = 0;
+    private static int mode = 0;
+    
+    /* ===== GET Y SET MODE ===== */
+    //   -------------------
+    //    + RANDOM MODE = 0
+    //    + SELECT MODE = 1
+    //    + ORDER  MODE = 2
+    //   -------------------
+    public static int getMode() { return mode;}
+
+    public static void setMode(int m) { mode = m; }
+    /* ========================== */
 
     /* ===== GET Y SET USUARIO ===== */
     // Misama funcion que sesion Iniciada if (currentUser = null) => (sesionIniciada = false)
@@ -37,6 +50,9 @@ public class SessionContext {
     /* ===== GET Y SET PROBLEM ===== */
     public static void setProblem(Problem p) {currentProblem = p;}
     public static Problem getProblem() {return currentProblem;}
+    
+    public static void setX(int z) {x = z;}
+    public static int getX() {return x+1;}
     /* ============================= */
     
     
