@@ -10,12 +10,13 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="400.0" minWidth="600.0" prefHeight="700.0" prefWidth="950.0" style="-fx-background-image: url(&quot;/resources/fondopantalla.jpg&quot;); -fx-background-size: cover; -fx-background-position: center center;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.LoginController">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="950.0" style="-fx-background-image: url(&quot;/resources/fondopantalla.jpg&quot;); -fx-background-size: cover; -fx-background-position: center center;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.LoginController">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -50,9 +51,9 @@
             </Label>
          </children>
       </HBox>
-      <VBox alignment="BOTTOM_CENTER" minHeight="0.0" minWidth="0.0" prefHeight="200.0" prefWidth="100.0" GridPane.columnSpan="2" GridPane.rowIndex="1" GridPane.rowSpan="2">
+      <VBox alignment="BOTTOM_CENTER" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="430.0" prefWidth="100.0" GridPane.columnSpan="2" GridPane.rowIndex="1" GridPane.rowSpan="3">
          <children>
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+            <HBox alignment="CENTER" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="100.0" prefWidth="430.0" style="-fx-background-color: rgba(255,255,255,0.8);">
                <children>
                   <Label prefHeight="22.0" prefWidth="62.0" text="Usuario:" textFill="#000aff">
                      <font>
@@ -63,7 +64,7 @@
                   <TextField fx:id="iniUser" maxWidth="225.0" minWidth="275.0" prefHeight="26.0" prefWidth="225.0" />
                </children>
             </HBox>
-            <HBox alignment="CENTER" prefHeight="42.0" prefWidth="514.0">
+            <HBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="42.0" prefWidth="430.0" style="-fx-background-color: rgba(255,255,255,0.8);">
                <children>
                   <Label prefHeight="22.0" prefWidth="87.0" text="Contraseña:" textFill="#000aff">
                      <font>
@@ -88,12 +89,13 @@
                   </StackPane>
                </children>
             </HBox>
-            <VBox alignment="CENTER" prefHeight="148.0" prefWidth="534.0">
+            <VBox alignment="CENTER" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="148.0" prefWidth="430.0" style="-fx-background-color: rgba(255,255,255,0.8);">
                <children>
                   <Label fx:id="iniErrorLabel" alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="350.0" textFill="RED">
                      <font>
                         <Font name="System Bold" size="12.0" />
-                     </font></Label>
+                     </font>
+                  </Label>
                   <Button mnemonicParsing="false" onAction="#iniSesion" prefHeight="40.0" prefWidth="210.0" text="Iniciar sesión" textFill="#000aff">
                      <font>
                         <Font name="Arial Bold" size="15.0" />
@@ -103,21 +105,25 @@
                      </VBox.margin>
                   </Button>
                </children>
-            </VBox>
-         </children>
-      </VBox>
-      <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" GridPane.columnSpan="2" GridPane.rowIndex="3">
-         <children>
-            <Label text="¿No tienes cuenta?" textAlignment="CENTER" textFill="#000aff">
                <VBox.margin>
-                  <Insets bottom="5.0" />
+                  <Insets />
                </VBox.margin>
-            </Label>
-            <Button mnemonicParsing="false" onAction="#autRegistrar" prefHeight="14.0" prefWidth="89.0" text="Registrarse" textFill="#000aff">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
+            </VBox>
+            <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="430.0" style="-fx-background-color: rgba(255,255,255,0.8);">
+               <children>
+                  <Label text="¿No tienes cuenta?" textAlignment="CENTER" textFill="#000aff">
+                     <VBox.margin>
+                        <Insets bottom="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Button mnemonicParsing="false" onAction="#autRegistrar" prefHeight="14.0" prefWidth="89.0" text="Registrarse" textFill="#000aff">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Button>
+               </children>
+            </VBox>
+            <Region prefHeight="50.0" prefWidth="200.0" />
          </children>
       </VBox>
    </children>

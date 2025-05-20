@@ -66,7 +66,7 @@
                <children>
                   <VBox minWidth="-Infinity" prefWidth="290.0">
                      <children>
-                        <Label prefHeight="18.0" prefWidth="89.0" text="Usuario:" textFill="#006aff">
+                        <Label prefHeight="18.0" prefWidth="89.0" text="Usuario:" textFill="#000aff">
                            <VBox.margin>
                               <Insets left="20.0" top="10.0" />
                            </VBox.margin>
@@ -94,7 +94,7 @@
                <children>
                   <VBox minHeight="-Infinity" minWidth="-Infinity" prefWidth="290.0">
                      <children>
-                        <Label prefHeight="18.0" prefWidth="100.0" text="Contraseña:" textFill="#006aff">
+                        <Label prefHeight="18.0" prefWidth="100.0" text="Contraseña:" textFill="#000aff">
                            <font>
                               <Font name="Arial Bold" size="12.0" />
                            </font>
@@ -151,7 +151,7 @@
                <children>
                   <VBox minWidth="-Infinity" prefWidth="290.0">
                      <children>
-                        <Label minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="150.0" text="Comprobar Contraseña:" textFill="#006aff">
+                        <Label minHeight="-Infinity" minWidth="-Infinity" prefHeight="18.0" prefWidth="150.0" text="Comprobar Contraseña:" textFill="#000aff">
                            <font>
                               <Font name="Arial Bold" size="12.0" />
                            </font>
@@ -198,7 +198,7 @@
                <children>
                   <VBox minWidth="-Infinity" prefHeight="200.0" prefWidth="290.0">
                      <children>
-                        <Label prefHeight="18.0" prefWidth="337.0" text="E-Mail:" textFill="#006aff">
+                        <Label prefHeight="18.0" prefWidth="337.0" text="E-Mail:" textFill="#000aff">
                            <padding>
                               <Insets left="20.0" />
                            </padding>
@@ -226,7 +226,7 @@
                <children>
                   <VBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="45.0" prefWidth="290.0">
                      <children>
-                        <Label maxHeight="30.0" prefHeight="30.0" prefWidth="310.0" text="Fecha de nacimiento:" textFill="#006aff">
+                        <Label maxHeight="30.0" prefHeight="30.0" prefWidth="310.0" text="Fecha de nacimiento:" textFill="#000aff">
                            <font>
                               <Font name="Arial Bold" size="12.0" />
                            </font>
@@ -260,7 +260,7 @@
                         <ImageView fx:id="regAvatar" fitHeight="46.0" fitWidth="53.0" pickOnBounds="true" preserveRatio="true" />
                      </graphic>
                   </Button>
-                  <Label prefHeight="17.0" prefWidth="119.0" text="Sube un avatar:" textFill="#006aff">
+                  <Label prefHeight="17.0" prefWidth="119.0" text="Sube un avatar:" textFill="#000aff">
                      <padding>
                         <Insets left="20.0" />
                      </padding>
@@ -275,20 +275,20 @@
             </HBox>
             <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="8">
                <children>
-                  <Button mnemonicParsing="false" onAction="#registrar" prefHeight="40.0" prefWidth="85.0" text="Registrar" textFill="#006aff">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                     <HBox.margin>
-                        <Insets bottom="10.0" />
-                     </HBox.margin>
-                  </Button>
-                  <Button mnemonicParsing="false" onAction="#regVolver" prefHeight="40.0" prefWidth="85.0" text="Volver" textFill="#006aff">
+                  <Button mnemonicParsing="false" onAction="#regVolver" prefHeight="40.0" prefWidth="85.0" text="Volver" textFill="#000aff">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                      <HBox.margin>
                         <Insets bottom="10.0" left="20.0" right="30.0" />
+                     </HBox.margin>
+                  </Button>
+                  <Button mnemonicParsing="false" onAction="#registrar" prefHeight="40.0" prefWidth="85.0" text="Registrar" textFill="#000aff">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets bottom="10.0" right="30.0" />
                      </HBox.margin>
                   </Button>
                </children>

@@ -179,6 +179,9 @@ public class ProblemsController implements Initializable {
                 }
             }
             
+            ///Actualizar hits y faults
+            SessionContext.setHitsAndFaults(hits, faults);
+            
             /* ===== DISABLE OPTIONS ===== [CHAT-GPT]*/
             for (Toggle toggle : AnswerGroup.getToggles()) {
                 ((RadioButton) toggle).setMouseTransparent(true); // no permite clics
@@ -192,7 +195,7 @@ public class ProblemsController implements Initializable {
     @FXML
     private void newRandomProblem(ActionEvent event) throws NavDAOException {
         
-        noAnswerErr.setDisable(true);
+        noAnswerErr.setVisible(false);
         
         if(aleatorio){
             Navigation navigation = Navigation.getInstance();
@@ -226,7 +229,7 @@ public class ProblemsController implements Initializable {
         stage.setScene(scene);
         stage.show();
         
-        SessionContext.setHitsAndFaults(hits, faults);
+        
         
     }
 }
