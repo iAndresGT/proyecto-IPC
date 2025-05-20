@@ -197,11 +197,13 @@ public class RegisterController implements Initializable {
             // 1- creación del grafo de escena a partir del fichero FXML
             FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/MenuUser.fxml"));
             Parent root = loader.load();
+            
+            //INFORMAR DEL USUARIO QUE INICIA SESION
+            SessionContext.setUser(usuario);
             // ---- Si se cierra sesion no vuelve a ejecutar inizialice ----
             MenuUserController micontroller = loader.getController();
             micontroller.iniMenu();
-            //INFORMAR DEL USUARIO QUE INICIA SESION
-            SessionContext.setUser(usuario);
+            
             //======================================================================
             // 2- creación de la escena con el nodo raiz del grafo de escena
             
@@ -212,13 +214,12 @@ public class RegisterController implements Initializable {
             //     - configuracion del stage
             //     - se muestra el stage de manera no modal mediante el metodo show()
             
-            Stage newStage = new Stage();
-            newStage.setTitle("Menú Usuario");
-            newStage.setScene(scene);
-            newStage.show();
+            Stage stage = (Stage) regNick.getScene().getWindow();
+            stage.setTitle("Menú Usuario");
+            stage.setScene(scene);
+            stage.show();
             
-            // Cierra la ventana actual después de abrir la nueva
-            regNick.getScene().getWindow().hide();
+            //------------------- AHORA SI VA :DDDDDDDDDDDDDDDDDDDDDDD ------------------------//
         }
     }
 
@@ -244,7 +245,6 @@ public class RegisterController implements Initializable {
     
     @FXML
     private void regVolver(ActionEvent event) throws IOException {
-        regNick.getScene().getWindow().hide();
         
         // 1- creación del grafo de escena a partir del fichero FXML
         FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/login.fxml"));
@@ -256,7 +256,7 @@ public class RegisterController implements Initializable {
         // 3- asiganación de la escena al Stage que recibe el metodo 
         //     - configuracion del stage
         //     - se muestra el stage de manera no modal mediante el metodo show()
-        Stage stage = new Stage();
+        Stage stage = (Stage) regNick.getScene().getWindow();
         stage.setTitle("Pantalla Inicio Nautica UPV");
         stage.setScene(scene);
         stage.show();

@@ -89,12 +89,10 @@ public class MenuUserController implements Initializable {
             // 3- asiganación de la escena al Stage que recibe el metodo 
             //     - configuracion del stage
             //     - se muestra el stage de manera no modal mediante el metodo show()
-            Stage stage = new Stage();
+            Stage stage = (Stage) imgUser.getScene().getWindow();
             stage.setTitle(title);
             stage.setScene(scene);
             stage.show();
-            
-            imgUser.getScene().getWindow().hide();
     }
  
     @FXML

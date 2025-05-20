@@ -221,13 +221,12 @@ public class ProblemsController implements Initializable {
         // 3- asiganación de la escena al Stage que recibe el metodo 
         //     - configuracion del stage
         //     - se muestra el stage de manera no modal mediante el metodo show()
-        Stage stage = new Stage();
+        Stage stage = (Stage) nickLabel.getScene().getWindow();
         stage.setTitle("Menu");
         stage.setScene(scene);
         stage.show();
         
         SessionContext.setHitsAndFaults(hits, faults);
         
-        nickLabel.getScene().getWindow().hide();
     }
 }
