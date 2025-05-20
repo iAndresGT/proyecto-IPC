@@ -64,7 +64,7 @@ public class ProblemsController implements Initializable {
     private ImageView imgUser;
     
     private boolean aleatorio;
-    private int x = 1;
+    private int x = 0;
     private User currentUser;
     private int hits;
     private int faults;
@@ -192,18 +192,20 @@ public class ProblemsController implements Initializable {
     @FXML
     private void newRandomProblem(ActionEvent event) throws NavDAOException {
         
+        noAnswerErr.setDisable(true);
+        
         if(aleatorio){
             Navigation navigation = Navigation.getInstance();
             List<Problem> l = navigation.getProblems();
             int x = (int) (Math.floor(Math.random()*l.size())); 
             Problem p = l.get(x);
-            display(p, (hits + faults + 1));
+            display(p, (x+1));
         } else {
             Navigation navigation = Navigation.getInstance();
             List<Problem> l = navigation.getProblems();
             Problem p = l.get(x);
             x = ++x % l.size(); // No sobrepasar la cantidad de problemas en la BD
-            display(p, (hits + faults + 1));
+            display(p, (x+1));
         }
     }
 

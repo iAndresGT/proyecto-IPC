@@ -13,7 +13,6 @@ import model.User;
  * @author Andrés
  */
 public class SessionContext {
-    private static boolean sesionIniciada = false;
     private static User currentUser = null;
     private static int hits = 0;
     private static int faults = 0;

@@ -69,7 +69,7 @@ public class ModUserController implements Initializable {
         
         nickNameLabel.setText(currentUser.getNickName());
         modPass.setText(currentUser.getPassword());
-        modPassComp.setText(currentUser.getPassword());
+        modPassComp.setText("");
         modEmail.setText(currentUser.getEmail());
         modBirth.setValue(currentUser.getBirthdate());
         modAvatar.setImage(currentUser.getAvatar());
