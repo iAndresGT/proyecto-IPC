@@ -158,7 +158,7 @@ public class ProblemsController implements Initializable {
         FXMLLoader miCargador = new FXMLLoader(getClass().getResource("/poiupv/FXMLDocument.fxml"));
         Parent root = miCargador.load();
         
-        Scene scene = new Scene(root, 600, 500);
+        Scene scene = new Scene(root, 1200, 700);
         Stage stage = new Stage();
         stage.setScene(scene);
         stage.setTitle("Mapa Mar");

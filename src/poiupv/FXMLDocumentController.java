@@ -34,6 +34,7 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
@@ -68,6 +69,8 @@ public class FXMLDocumentController implements Initializable {
     private MenuItem pin_info;
     @FXML
     private StackPane mesa;
+    @FXML
+    private ToggleGroup dibujos;
     
     //======== Probando Hallo :D =========
  
@@ -182,7 +185,6 @@ public class FXMLDocumentController implements Initializable {
         ((Stage) zoom_slider.getScene().getWindow()).close();
     }
 
-    @FXML
     private void about(ActionEvent event) {
         Alert mensaje = new Alert(Alert.AlertType.INFORMATION);
         // Acceder al Stage del Dialog y cambiar el icono
