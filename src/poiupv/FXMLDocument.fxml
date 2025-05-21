@@ -35,12 +35,12 @@
             </Label>
             <ButtonBar prefHeight="40.0" prefWidth="200.0">
               <buttons>
-                  <ToggleButton mnemonicParsing="false" text="Punto">
+                  <ToggleButton mnemonicParsing="false" onAction="#makePunto" text="Punto">
                      <toggleGroup>
                         <ToggleGroup fx:id="dibujos" />
                      </toggleGroup>
                   </ToggleButton>
-                  <ToggleButton mnemonicParsing="false" text="Línea" toggleGroup="$dibujos" />
+                  <ToggleButton mnemonicParsing="false" onAction="#makeLine" text="Línea" toggleGroup="$dibujos" />
                   <ToggleButton mnemonicParsing="false" text="Arco" toggleGroup="$dibujos" />
                   <ToggleButton mnemonicParsing="false" text="Texto" toggleGroup="$dibujos" />
               </buttons>

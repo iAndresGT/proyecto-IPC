@@ -4,6 +4,7 @@
  * and open the template in the editor.
  */
 package poiupv;
+import javafx.scene.paint.Color;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -17,13 +18,19 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
 import javafx.geometry.Point2D;
+import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.Group;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ColorPicker;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -37,8 +44,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import poiupv.Poi;
@@ -240,6 +251,166 @@ public class FXMLDocumentController implements Initializable {
     @FXML
     private void showPosition(MouseEvent event) {
     }
+    
+    private boolean creandoPunto = false;
+    
+    @FXML
+    private void makePunto(ActionEvent event) {
+        /* ===== CHAT GPT ===== */
+        // Crear el diálogo
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Selecciona el estilo del punto");
 
+        // Crear controles
+        ComboBox<String> formaCombo = new ComboBox<>();
+        formaCombo.getItems().addAll("Círculo", "Cuadrado");
+        formaCombo.setValue("Círculo");
 
+        ColorPicker colorPicker = new ColorPicker(Color.RED);
+
+        VBox contenido = new VBox(10, new Label("Forma:"), formaCombo, new Label("Color:"), colorPicker);
+        contenido.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(contenido);
+
+        // Botones
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+        
+        /* ===== CHAT GPT ===== */
+
+        // Mostrar y procesar resultado
+        Optional<ButtonType> resultado = dialog.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            String forma = formaCombo.getValue();
+            Color color = colorPicker.getValue();
+            creandoPunto = true;
+            añadirPunto(forma, color); // ejemplo de coordenadas
+        }
+    }
+    
+    private void añadirPunto(String forma, Color color) {
+        
+        Scene scene = map_scrollpane.getScene();
+        scene.setCursor(Cursor.CROSSHAIR);
+        
+        map_scrollpane.setOnMousePressed(event -> {
+            
+            if(creandoPunto) {
+                Node punto;
+                if (forma.equals("Círculo")) {
+                    Circle c = new Circle(4);
+                    c.setFill(color);
+                    c.setStroke(Color.BLACK);
+                    punto = c;
+                } else {
+                    Rectangle r = new Rectangle(8, 8);
+                    r.setFill(color);
+                    r.setStroke(Color.BLACK);
+                    punto = r;
+                }
+
+                mesa.getChildren().add(punto);
+                zoomGroup.getChildren().add(punto); 
+
+                Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
+
+                punto.setTranslateX(localPoint.getX());
+                punto.setTranslateY(localPoint.getY());
+                
+                creandoPunto = false;
+                scene.setCursor(Cursor.DEFAULT);
+            }
+            
+            event.consume();
+       });
+    }
+
+    private boolean creandoLinea = false;
+    private Line linea = null;
+
+    @FXML
+    private void makeLine(ActionEvent event) {
+        // Crear el diálogo
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Selecciona el estilo de la línea");
+
+        // Crear controles
+        Slider grosor = new Slider();
+        grosor.setMax(20.0); grosor.setMin(2.0);
+        grosor.setValue(10.0);
+        
+        Label size = new Label();
+        size.setText("10");
+        VBox content = new VBox(2, size);
+        content.setAlignment(Pos.CENTER);
+        
+        grosor.valueProperty().addListener((obv, oldVal, newVal) -> {
+            size.setText(newVal.intValue() + "");
+        });
+
+        ColorPicker colorPicker = new ColorPicker(Color.RED);
+
+        VBox contenido = new VBox(10, new Label("Grosor:"), grosor, content,new Label("Color:"), colorPicker);
+        contenido.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(contenido);
+
+        // Botones
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+        
+        /* ===== CHAT GPT ===== */
+
+        // Mostrar y procesar resultado
+        Optional<ButtonType> resultado = dialog.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            double tam = grosor.getValue();
+            Color color = colorPicker.getValue();
+            creandoLinea = true;
+            añadirLinea(tam, color); // ejemplo de coordenadas
+        }
+    }
+    
+    private void añadirLinea(double grosor, Color color) {
+        Scene scene = map_scrollpane.getScene();
+        scene.setCursor(Cursor.CROSSHAIR);
+        
+        
+        map_scrollpane.setOnMousePressed(event -> {
+            
+            if(creandoLinea) {
+                linea = new Line(event.getSceneX(), event.getSceneY(), event.getSceneX(), event.getSceneY());
+                linea.setFill(color);
+                linea.setStroke(color);
+                linea.setStrokeWidth(grosor);
+                
+                mesa.getChildren().add(linea);
+                zoomGroup.getChildren().add(linea); 
+
+                Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
+
+                linea.setStartX(localPoint.getX());
+                linea.setStartY(localPoint.getY());
+                
+            }
+            
+            event.consume();
+        });
+        
+        map_scrollpane.setOnMouseDragged(event -> {
+            if(creandoLinea) {
+                Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
+
+                linea.setEndX(localPoint.getX());
+                linea.setEndY(localPoint.getY());
+            }
+            event.consume();
+        });
+        
+        map_scrollpane.setOnMouseDragReleased(event -> {
+            creandoLinea = false;
+            scene.setCursor(Cursor.DEFAULT);
+            event.consume();
+        });
+        
+    }
+    
+    
 }
