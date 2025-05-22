@@ -355,8 +355,6 @@ public class FXMLDocumentController implements Initializable {
 
         // Botones
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
-        
-        /* ===== CHAT GPT ===== */
 
         // Mostrar y procesar resultado
         Optional<ButtonType> resultado = dialog.showAndWait();
@@ -364,7 +362,7 @@ public class FXMLDocumentController implements Initializable {
             double tam = grosor.getValue();
             Color color = colorPicker.getValue();
             creandoLinea = true;
-            añadirLinea(tam, color); // ejemplo de coordenadas
+            añadirLinea(tam, color);
         }
     }
     
@@ -376,32 +374,18 @@ public class FXMLDocumentController implements Initializable {
         map_scrollpane.setOnMousePressed(event -> {
             
             if(creandoLinea) {
-                linea = new Line(event.getSceneX(), event.getSceneY(), event.getSceneX(), event.getSceneY());
+                Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
+                
+                linea = new Line(localPoint.getX(),localPoint.getY(),localPoint.getX(),localPoint.getY());
+                mesa.getChildren().add(linea);
+                zoomGroup.getChildren().add(linea);
+                
                 linea.setFill(color);
                 linea.setStroke(color);
                 linea.setStrokeWidth(grosor);
-                
-                mesa.getChildren().add(linea);
-                zoomGroup.getChildren().add(linea); 
 
-                Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
-
-                linea.setStartX(localPoint.getX());
-                linea.setStartY(localPoint.getY());
-                
+                linea.setOnMouseDragged(this::colocarLinea);   
             }
-            
-            event.consume();
-        });
-        
-        map_scrollpane.setOnMouseDragged(event -> {
-            if(creandoLinea) {
-                Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
-
-                linea.setEndX(localPoint.getX());
-                linea.setEndY(localPoint.getY());
-            }
-            event.consume();
         });
         
         map_scrollpane.setOnMouseDragReleased(event -> {
@@ -410,6 +394,16 @@ public class FXMLDocumentController implements Initializable {
             event.consume();
         });
         
+    }
+    
+    private void colocarLinea(MouseEvent event) {
+        if(creandoLinea) {
+            Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
+            System.out.println("Estoy en COLOCAR LINEA :D");
+            linea.setEndX(localPoint.getX());
+            linea.setEndY(localPoint.getY());
+        }
+        event.consume();
     }
     
     
