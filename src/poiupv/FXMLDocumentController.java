@@ -31,6 +31,7 @@ import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -41,6 +42,7 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
@@ -79,11 +81,17 @@ public class FXMLDocumentController implements Initializable {
     @FXML
     private MenuItem pin_info;
     @FXML
-    private StackPane mesa;
-    @FXML
     private ToggleGroup dibujos;
+    @FXML
+    private ToggleButton puntoButton;
+    @FXML
+    private ToggleButton lineaButton;
     
     //======== Probando Hallo :D =========
+    
+    private Group cosasDibujadas = new Group();
+    @FXML
+    private StackPane mesa;
  
     @FXML
     void zoomIn(ActionEvent event) {
@@ -252,10 +260,10 @@ public class FXMLDocumentController implements Initializable {
     private void showPosition(MouseEvent event) {
     }
     
-    private boolean creandoPunto = false;
     
     @FXML
     private void makePunto(ActionEvent event) {
+        if(!puntoButton.isSelected()) return;
         /* ===== CHAT GPT ===== */
         // Crear el diálogo
         Dialog<ButtonType> dialog = new Dialog<>();
@@ -282,9 +290,8 @@ public class FXMLDocumentController implements Initializable {
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
             String forma = formaCombo.getValue();
             Color color = colorPicker.getValue();
-            creandoPunto = true;
             añadirPunto(forma, color); // ejemplo de coordenadas
-        }
+        } else {puntoButton.setSelected(false);}
     }
     
     private void añadirPunto(String forma, Color color) {
@@ -294,7 +301,7 @@ public class FXMLDocumentController implements Initializable {
         
         map_scrollpane.setOnMousePressed(event -> {
             
-            if(creandoPunto) {
+            if(puntoButton.isSelected()) {
                 Node punto;
                 if (forma.equals("Círculo")) {
                     Circle c = new Circle(4);
@@ -308,7 +315,7 @@ public class FXMLDocumentController implements Initializable {
                     punto = r;
                 }
 
-                mesa.getChildren().add(punto);
+                cosasDibujadas.getChildren().add(punto);
                 zoomGroup.getChildren().add(punto); 
 
                 Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
@@ -316,30 +323,43 @@ public class FXMLDocumentController implements Initializable {
                 punto.setTranslateX(localPoint.getX());
                 punto.setTranslateY(localPoint.getY());
                 
-                creandoPunto = false;
                 scene.setCursor(Cursor.DEFAULT);
+                
+                punto.setOnContextMenuRequested(e -> {
+                    puntoButton.setSelected(false);
+                    ContextMenu menuContext = new ContextMenu();
+                    MenuItem borrarItem = new MenuItem("eliminar");
+                    menuContext.getItems().add(borrarItem);
+                    borrarItem.setOnAction(ev -> {
+                        cosasDibujadas.getChildren().remove((Node)e.getSource());
+                        zoomGroup.getChildren().remove((Node)e.getSource());
+                        ev.consume();
+                    });
+                    menuContext.show((Node)e.getSource(), e.getScreenX(), e.getSceneY());
+                    e.consume();                  
+                });
             }
             
             event.consume();
        });
     }
 
-    private boolean creandoLinea = false;
     private Line linea = null;
 
     @FXML
     private void makeLine(ActionEvent event) {
+        if(!lineaButton.isSelected()) return;
         // Crear el diálogo
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Selecciona el estilo de la línea");
 
         // Crear controles
         Slider grosor = new Slider();
-        grosor.setMax(20.0); grosor.setMin(2.0);
-        grosor.setValue(10.0);
+        grosor.setMax(10.0); grosor.setMin(1.0);
+        grosor.setValue(5.0);
         
         Label size = new Label();
-        size.setText("10");
+        size.setText("5");
         VBox content = new VBox(2, size);
         content.setAlignment(Pos.CENTER);
         
@@ -361,9 +381,8 @@ public class FXMLDocumentController implements Initializable {
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
             double tam = grosor.getValue();
             Color color = colorPicker.getValue();
-            creandoLinea = true;
             añadirLinea(tam, color);
-        }
+        } else {lineaButton.setSelected(false);}
     }
     
     private void añadirLinea(double grosor, Color color) {
@@ -373,37 +392,92 @@ public class FXMLDocumentController implements Initializable {
         
         map_scrollpane.setOnMousePressed(event -> {
             
-            if(creandoLinea) {
+            if(lineaButton.isSelected()) {
                 Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
                 
                 linea = new Line(localPoint.getX(),localPoint.getY(),localPoint.getX(),localPoint.getY());
-                mesa.getChildren().add(linea);
+                cosasDibujadas.getChildren().add(linea);
                 zoomGroup.getChildren().add(linea);
+                
+                //linea.setPickOnBounds(true); //Si la línea es muy fina !!!!!! Problema si hay juntas!!!!!! (GPT)
                 
                 linea.setFill(color);
                 linea.setStroke(color);
                 linea.setStrokeWidth(grosor);
-
-                linea.setOnMouseDragged(this::colocarLinea);   
+                
+                //map_scrollpane.setFocusTraversable(false);
+                zoomGroup.setOnMouseDragged(this::colocarLinea);  
+                zoomGroup.setOnMouseReleased(ev -> {
+                    scene.setCursor(Cursor.DEFAULT);
+                    event.consume();
+                });
+                
+                linea.setOnContextMenuRequested(e -> {
+                    lineaButton.setSelected(false);
+                    ContextMenu menuContext = new ContextMenu();
+                    MenuItem borrarItem = new MenuItem("Eliminar");
+                    menuContext.getItems().add(borrarItem);
+                    borrarItem.setOnAction(ev -> {
+                        cosasDibujadas.getChildren().remove((Node)e.getSource());
+                        zoomGroup.getChildren().remove((Node)e.getSource());
+                        ev.consume();
+                    });
+                    
+                    MenuItem modificarItem = new MenuItem("Modificar");
+                    menuContext.getItems().add(modificarItem);
+                    modificarItem.setOnAction(ev -> {
+                        modificarLinea(); // Método aparte para más claridez
+                    });
+                    menuContext.show((Node)e.getSource(),e.getScreenX(), e.getScreenY());
+                    e.consume();                  
+                });
             }
         });
-        
-        map_scrollpane.setOnMouseDragReleased(event -> {
-            creandoLinea = false;
-            scene.setCursor(Cursor.DEFAULT);
-            event.consume();
-        });
-        
     }
     
     private void colocarLinea(MouseEvent event) {
-        if(creandoLinea) {
+        if(lineaButton.isSelected()) {
             Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
-            System.out.println("Estoy en COLOCAR LINEA :D");
             linea.setEndX(localPoint.getX());
             linea.setEndY(localPoint.getY());
         }
         event.consume();
+    }
+    
+    private void modificarLinea() {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Selecciona el estilo de la línea");
+
+        // Crear controles
+        Slider grosor = new Slider();
+        grosor.setMax(10.0); grosor.setMin(1.0);
+        grosor.setValue(linea.getStrokeWidth());
+
+        Label size = new Label();
+        size.setText(((int) grosor.getValue()) + "");
+        VBox content = new VBox(2, size);
+        content.setAlignment(Pos.CENTER);
+
+        grosor.valueProperty().addListener((obv, oldVal, newVal) -> {
+            size.setText(newVal.intValue() + "");
+        });
+
+        ColorPicker colorPicker = new ColorPicker((Color)linea.getFill());
+
+        VBox contenido = new VBox(10, new Label("Grosor:"), grosor, content,new Label("Color:"), colorPicker);
+        contenido.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(contenido);
+
+        // Botones
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        // Mostrar y procesar resultado
+        Optional<ButtonType> resultado = dialog.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            linea.setFill(colorPicker.getValue());
+            linea.setStroke(colorPicker.getValue());
+            linea.setStrokeWidth(grosor.getValue());
+        }
     }
     
     
