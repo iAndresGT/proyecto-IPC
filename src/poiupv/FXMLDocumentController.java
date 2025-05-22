@@ -92,6 +92,8 @@ public class FXMLDocumentController implements Initializable {
     private Group cosasDibujadas = new Group();
     @FXML
     private StackPane mesa;
+    @FXML
+    private Pane mapPane;
  
     @FXML
     void zoomIn(ActionEvent event) {
@@ -148,13 +150,6 @@ public class FXMLDocumentController implements Initializable {
         map_pin.setVisible(true);
     }
 
-    private void initData() {
-        data=map_listview.getItems();
-        data.add(new Poi("1F", "Edificion del DSIC", 275, 250));
-        data.add( new Poi("Agora", "Agora", 575, 350));
-        data.add( new Poi("Pista", "Pista de atletismo y campo de futbol", 950, 350));
-    }
-
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
@@ -173,6 +168,7 @@ public class FXMLDocumentController implements Initializable {
         zoomGroup = new Group();
         contentGroup.getChildren().add(zoomGroup);
         zoomGroup.getChildren().add(map_scrollpane.getContent());
+        zoomGroup.getChildren().add(cosasDibujadas); //solo hay que añadir/modificar dibujos en cosasDibujadas
         map_scrollpane.setContent(contentGroup);
         
         Button protractor = new Button();
@@ -193,26 +189,7 @@ public class FXMLDocumentController implements Initializable {
         });
     }
 
-    /*
-    @FXML
-    private void showPosition(MouseEvent event) {
-        mousePosition.setText("sceneX: " + (int) event.getSceneX() + ", sceneY: " + (int) event.getSceneY() + "\n"
-                + "         X: " + (int) event.getX() + ",          Y: " + (int) event.getY());
-    }*/
 
-    private void closeApp(ActionEvent event) {
-        ((Stage) zoom_slider.getScene().getWindow()).close();
-    }
-
-    private void about(ActionEvent event) {
-        Alert mensaje = new Alert(Alert.AlertType.INFORMATION);
-        // Acceder al Stage del Dialog y cambiar el icono
-        Stage dialogStage = (Stage) mensaje.getDialogPane().getScene().getWindow();
-        dialogStage.getIcons().add(new Image(getClass().getResourceAsStream("/resources/logo.png")));
-        mensaje.setTitle("Acerca de");
-        mensaje.setHeaderText("IPC - 2025");
-        mensaje.showAndWait();
-    }
 
     @FXML
     private void addPoi(MouseEvent event) {
@@ -316,8 +293,6 @@ public class FXMLDocumentController implements Initializable {
                 }
 
                 cosasDibujadas.getChildren().add(punto);
-                zoomGroup.getChildren().add(punto); 
-
                 Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
 
                 punto.setTranslateX(localPoint.getX());
@@ -332,9 +307,16 @@ public class FXMLDocumentController implements Initializable {
                     menuContext.getItems().add(borrarItem);
                     borrarItem.setOnAction(ev -> {
                         cosasDibujadas.getChildren().remove((Node)e.getSource());
-                        zoomGroup.getChildren().remove((Node)e.getSource());
                         ev.consume();
                     });
+                    
+                    MenuItem modificarItem = new MenuItem("Modificar");
+                    menuContext.getItems().add(modificarItem);
+                    modificarItem.setOnAction(ev -> {
+                        if(punto instanceof Circle) modificarPunto((Circle) punto); // Método aparte para más claridez
+                        else modificarPunto((Rectangle) punto);
+                    });
+                    
                     menuContext.show((Node)e.getSource(), e.getScreenX(), e.getSceneY());
                     e.consume();                  
                 });
@@ -344,6 +326,82 @@ public class FXMLDocumentController implements Initializable {
        });
     }
 
+    private void modificarPunto(Circle puntoActual){
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Selecciona el estilo del punto");
+
+        // Crear controles
+        Slider grosor = new Slider(1,10, puntoActual.getStrokeWidth());
+
+        Label size = new Label();
+        size.setText(((int) grosor.getValue()) + "");
+        VBox content = new VBox(2, size);
+        content.setAlignment(Pos.CENTER);
+
+        grosor.valueProperty().addListener((obv, oldVal, newVal) -> {
+            size.setText(newVal.intValue() + "");
+        });
+
+        ColorPicker colorPicker = new ColorPicker((Color) puntoActual.getFill());
+
+        VBox contenido = new VBox(10, 
+                new Label("Grosor:"), grosor, content,
+                new Label("Color:"), colorPicker
+        );
+        
+        contenido.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(contenido);
+
+        // Botones
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        // Mostrar y procesar resultado
+        Optional<ButtonType> resultado = dialog.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            puntoActual.setFill(colorPicker.getValue());
+            puntoActual.setStroke(colorPicker.getValue());
+            puntoActual.setStrokeWidth(grosor.getValue());
+        }
+    }
+    
+    private void modificarPunto(Rectangle puntoActual){
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Selecciona el estilo del punto");
+
+        // Crear controles
+        Slider grosor = new Slider(1,10, puntoActual.getStrokeWidth());
+
+        Label size = new Label();
+        size.setText(((int) grosor.getValue()) + "");
+        VBox content = new VBox(2, size);
+        content.setAlignment(Pos.CENTER);
+
+        grosor.valueProperty().addListener((obv, oldVal, newVal) -> {
+            size.setText(newVal.intValue() + "");
+        });
+
+        ColorPicker colorPicker = new ColorPicker((Color) puntoActual.getFill());
+
+        VBox contenido = new VBox(10, 
+                new Label("Grosor:"), grosor, content,
+                new Label("Color:"), colorPicker
+        );
+        
+        contenido.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(contenido);
+
+        // Botones
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        // Mostrar y procesar resultado
+        Optional<ButtonType> resultado = dialog.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            puntoActual.setFill(colorPicker.getValue());
+            puntoActual.setStroke(colorPicker.getValue());
+            puntoActual.setStrokeWidth(grosor.getValue());
+        }
+    }
+    
     private Line linea = null;
 
     @FXML
@@ -385,6 +443,7 @@ public class FXMLDocumentController implements Initializable {
         } else {lineaButton.setSelected(false);}
     }
     
+   ///MÉTODO AUXILIAR, CONTINUACIÓN de makeLine
     private void añadirLinea(double grosor, Color color) {
         Scene scene = map_scrollpane.getScene();
         scene.setCursor(Cursor.CROSSHAIR);
@@ -397,7 +456,6 @@ public class FXMLDocumentController implements Initializable {
                 
                 linea = new Line(localPoint.getX(),localPoint.getY(),localPoint.getX(),localPoint.getY());
                 cosasDibujadas.getChildren().add(linea);
-                zoomGroup.getChildren().add(linea);
                 
                 //linea.setPickOnBounds(true); //Si la línea es muy fina !!!!!! Problema si hay juntas!!!!!! (GPT)
                 
@@ -419,14 +477,13 @@ public class FXMLDocumentController implements Initializable {
                     menuContext.getItems().add(borrarItem);
                     borrarItem.setOnAction(ev -> {
                         cosasDibujadas.getChildren().remove((Node)e.getSource());
-                        zoomGroup.getChildren().remove((Node)e.getSource());
                         ev.consume();
                     });
                     
                     MenuItem modificarItem = new MenuItem("Modificar");
                     menuContext.getItems().add(modificarItem);
                     modificarItem.setOnAction(ev -> {
-                        modificarLinea(); // Método aparte para más claridez
+                        modificarLinea(linea); // Método aparte para más claridez
                     });
                     menuContext.show((Node)e.getSource(),e.getScreenX(), e.getScreenY());
                     e.consume();                  
@@ -434,6 +491,7 @@ public class FXMLDocumentController implements Initializable {
             }
         });
     }
+    
     
     private void colocarLinea(MouseEvent event) {
         if(lineaButton.isSelected()) {
@@ -444,14 +502,12 @@ public class FXMLDocumentController implements Initializable {
         event.consume();
     }
     
-    private void modificarLinea() {
+    private void modificarLinea(Line lineaActual) {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Selecciona el estilo de la línea");
 
         // Crear controles
-        Slider grosor = new Slider();
-        grosor.setMax(10.0); grosor.setMin(1.0);
-        grosor.setValue(linea.getStrokeWidth());
+        Slider grosor = new Slider(1,10,lineaActual.getStrokeWidth());
 
         Label size = new Label();
         size.setText(((int) grosor.getValue()) + "");
@@ -462,9 +518,13 @@ public class FXMLDocumentController implements Initializable {
             size.setText(newVal.intValue() + "");
         });
 
-        ColorPicker colorPicker = new ColorPicker((Color)linea.getFill());
+        ColorPicker colorPicker = new ColorPicker((Color) lineaActual.getFill());
 
-        VBox contenido = new VBox(10, new Label("Grosor:"), grosor, content,new Label("Color:"), colorPicker);
+        VBox contenido = new VBox(10, 
+                new Label("Grosor:"), grosor, content,
+                new Label("Color:"), colorPicker
+        );
+        
         contenido.setPadding(new Insets(10));
         dialog.getDialogPane().setContent(contenido);
 
@@ -474,10 +534,15 @@ public class FXMLDocumentController implements Initializable {
         // Mostrar y procesar resultado
         Optional<ButtonType> resultado = dialog.showAndWait();
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
-            linea.setFill(colorPicker.getValue());
-            linea.setStroke(colorPicker.getValue());
-            linea.setStrokeWidth(grosor.getValue());
+            lineaActual.setFill(colorPicker.getValue());
+            lineaActual.setStroke(colorPicker.getValue());
+            lineaActual.setStrokeWidth(grosor.getValue());
         }
+    }
+
+    @FXML
+    private void limpiarMapa(ActionEvent event) {
+        cosasDibujadas.getChildren().clear();
     }
     
     

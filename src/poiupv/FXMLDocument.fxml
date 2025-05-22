@@ -43,6 +43,7 @@
                   <ToggleButton fx:id="lineaButton" mnemonicParsing="false" onAction="#makeLine" text="Línea" toggleGroup="$dibujos" />
                   <ToggleButton mnemonicParsing="false" text="Arco" toggleGroup="$dibujos" />
                   <ToggleButton mnemonicParsing="false" text="Texto" toggleGroup="$dibujos" />
+                  <Button mnemonicParsing="false" onAction="#limpiarMapa" text="Limpiar" />
               </buttons>
             </ButtonBar>
             <Region HBox.hgrow="ALWAYS" />
@@ -64,7 +65,7 @@
          <children>
             <ScrollPane fx:id="map_scrollpane" hbarPolicy="ALWAYS" onMouseMoved="#showPosition" onMousePressed="#addPoi" pannable="true" prefHeight="398.0" prefWidth="358.0" vbarPolicy="ALWAYS">
                <content>
-                  <Pane>
+                  <Pane fx:id="mapPane">
                      <children>
                         <ImageView pickOnBounds="true">
                            <image>
