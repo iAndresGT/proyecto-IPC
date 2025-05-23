@@ -41,7 +41,7 @@
                      </toggleGroup>
                   </ToggleButton>
                   <ToggleButton fx:id="lineaButton" mnemonicParsing="false" onAction="#makeLine" text="Línea" toggleGroup="$dibujos" />
-                  <ToggleButton mnemonicParsing="false" text="Arco" toggleGroup="$dibujos" />
+                  <ToggleButton fx:id="arcoButton" mnemonicParsing="false" onAction="#makeArco" text="Arco" toggleGroup="$dibujos" />
                   <ToggleButton mnemonicParsing="false" text="Texto" toggleGroup="$dibujos" />
                   <Button mnemonicParsing="false" onAction="#limpiarMapa" text="Limpiar" />
               </buttons>

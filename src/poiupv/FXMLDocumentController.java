@@ -14,8 +14,10 @@ import java.util.ResourceBundle;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
+import javafx.beans.binding.Bindings;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
@@ -29,6 +31,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContextMenu;
@@ -45,7 +48,9 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.Image;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -94,6 +99,8 @@ public class FXMLDocumentController implements Initializable {
     private StackPane mesa;
     @FXML
     private Pane mapPane;
+    @FXML
+    private ToggleButton arcoButton;
  
     @FXML
     void zoomIn(ActionEvent event) {
@@ -278,7 +285,7 @@ public class FXMLDocumentController implements Initializable {
         
         map_scrollpane.setOnMousePressed(event -> {
             
-            if(puntoButton.isSelected()) {
+            if(puntoButton.isSelected() && event.getButton() != MouseButton.SECONDARY) {
                 Node punto;
                 if (forma.equals("Círculo")) {
                     Circle c = new Circle(4);
@@ -303,7 +310,7 @@ public class FXMLDocumentController implements Initializable {
                 punto.setOnContextMenuRequested(e -> {
                     puntoButton.setSelected(false);
                     ContextMenu menuContext = new ContextMenu();
-                    MenuItem borrarItem = new MenuItem("eliminar");
+                    MenuItem borrarItem = new MenuItem("Eliminar");
                     menuContext.getItems().add(borrarItem);
                     borrarItem.setOnAction(ev -> {
                         cosasDibujadas.getChildren().remove((Node)e.getSource());
@@ -451,7 +458,7 @@ public class FXMLDocumentController implements Initializable {
         
         map_scrollpane.setOnMousePressed(event -> {
             
-            if(lineaButton.isSelected()) {
+            if(lineaButton.isSelected() && event.getButton() != MouseButton.SECONDARY) {
                 Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
                 
                 linea = new Line(localPoint.getX(),localPoint.getY(),localPoint.getX(),localPoint.getY());
@@ -543,6 +550,237 @@ public class FXMLDocumentController implements Initializable {
     @FXML
     private void limpiarMapa(ActionEvent event) {
         cosasDibujadas.getChildren().clear();
+    }
+    
+    @FXML
+    private void makeArco(ActionEvent event) {
+        if(!arcoButton.isSelected()) return;
+        // Crear el diálogo
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Selecciona el estilo del arco");
+
+        // Crear controles
+        Slider grosor = new Slider();
+        grosor.setMax(10.0); grosor.setMin(1.0);
+        grosor.setValue(5.0);
+        
+        Label size = new Label();
+        size.setText("5");
+        VBox content = new VBox(2, size);
+        content.setAlignment(Pos.CENTER);
+        
+        grosor.valueProperty().addListener((obv, oldVal, newVal) -> {
+            size.setText(newVal.intValue() + "");
+        });
+
+        CheckBox radioCheck = new CheckBox("Seleccionar un radio");
+        TextField radioInput = new TextField();
+        radioInput.setPromptText("33.14");
+        radioInput.disableProperty().bind(Bindings.not(radioCheck.selectedProperty()));
+        radioInput.textProperty().addListener((obv, oldVal, newVal) -> {
+            try {
+                if(!newVal.equals("")) { Double.parseDouble(newVal); }
+            } catch (NumberFormatException e) {
+                radioInput.setText(oldVal);
+            }
+        });
+
+        ColorPicker colorPicker = new ColorPicker(Color.RED);
+
+        VBox contenido = new VBox(10, new Label("Grosor:"), grosor, content,
+                new Label("Color:"), colorPicker, radioCheck, radioInput);
+        contenido.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(contenido);
+
+        // Botones
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        // Mostrar y procesar resultado
+        Optional<ButtonType> resultado = dialog.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            double tam = grosor.getValue();
+            Color color = colorPicker.getValue();
+            if(!radioCheck.isSelected())añadirArco(tam, color);
+            
+            if(radioInput.getText() == null) {añadirArco(tam, color, 0.0);}
+            else {añadirArco(tam, color, Double.parseDouble(radioInput.getText()));}
+            
+        } else {arcoButton.setSelected(false);}
+    }
+    
+    private Circle arco = null;
+    private Circle clip = null; //Para hacer un SemiCirculo
+    private double inicioXArc = 0;
+    private double inicioYArc = 0;
+    
+    private void añadirArco(double grosor, Color color) {
+        Scene scene = map_scrollpane.getScene();
+        scene.setCursor(Cursor.CROSSHAIR);
+        
+        
+        map_scrollpane.setOnMousePressed(event -> {
+            
+            if(arcoButton.isSelected() && event.getButton() != MouseButton.SECONDARY) {
+                Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
+                
+                arco = new Circle(1);
+                clip = new Circle(1); // Sustituir por un circulo para regular cantidad del arco?
+                cosasDibujadas.getChildren().add(arco);
+                
+                // --- Centrar el clip ---
+                clip.setCenterX(localPoint.getX());
+                clip.setCenterY(localPoint.getY());
+                
+                /* -- Debug -- (Ver el clip)*/ 
+                //clip.setStroke(Color.BLACK);
+                //clip.setFill(Color.TRANSPARENT);
+                //zoomGroup.getChildren().add(clip);
+                // -----------------------
+                arco.setCenterX(localPoint.getX());
+                arco.setCenterY(localPoint.getY());
+                inicioXArc = localPoint.getX();
+                inicioYArc = localPoint.getY();
+                
+                arco.setFill(Color.TRANSPARENT);
+                arco.setStroke(color);
+                arco.setStrokeWidth(grosor);
+  
+                zoomGroup.setOnMouseDragged(this::colocarArco);  
+                
+                zoomGroup.setOnMouseReleased(ev -> {
+                    scene.setCursor(Cursor.DEFAULT);
+                    event.consume();
+                });
+                
+                arco.setOnContextMenuRequested(e -> {
+                    arcoButton.setSelected(false);
+                    ContextMenu menuContext = new ContextMenu();
+                    MenuItem borrarItem = new MenuItem("Eliminar");
+                    menuContext.getItems().add(borrarItem);
+                    borrarItem.setOnAction(ev -> {
+                        cosasDibujadas.getChildren().remove((Node)e.getSource());
+                        ev.consume();
+                    });
+                    
+                    MenuItem modificarItem = new MenuItem("Modificar");
+                    menuContext.getItems().add(modificarItem);
+                    modificarItem.setOnAction(ev -> {
+                        modificarArco(arco); // Método aparte para más claridez
+                    });
+                    menuContext.show((Node)e.getSource(),e.getScreenX(), e.getScreenY());
+                    e.consume();                  
+                });
+            }
+        });
+    }
+    
+    private boolean follow = true;
+    private void añadirArco(double grosor, Color color, double radio) {
+        Scene scene = map_scrollpane.getScene();
+        scene.setCursor(Cursor.CROSSHAIR);
+        
+        arco = new Circle(radio);
+        arco.setFill(Color.TRANSPARENT);
+        arco.setStroke(color);
+        arco.setStrokeWidth(grosor);
+        cosasDibujadas.getChildren().add(arco);
+        
+        follow = true;
+        
+        map_scrollpane.setOnMouseMoved(this::mouseMover);
+
+        // Detener cuando se presiona un botón del ratón
+        map_scrollpane.setOnMousePressed(e -> {
+            follow = false;
+            map_scrollpane.setOnMouseMoved(null); // Elimina el "listener"
+            arcoButton.setSelected(false);
+            scene.setCursor(Cursor.DEFAULT);
+            e.consume();
+        });
+        
+        arcoButton.selectedProperty().addListener((obv, oldVal, newVal) -> {
+            if(!newVal && follow) {
+                map_scrollpane.setOnMouseMoved(null); // Elimina el "listener"
+                cosasDibujadas.getChildren().remove(arco);
+                scene.setCursor(Cursor.DEFAULT);
+            }
+        });
+        
+        arco.setOnContextMenuRequested(e -> {
+            arcoButton.setSelected(false);
+            ContextMenu menuContext = new ContextMenu();
+            MenuItem borrarItem = new MenuItem("Eliminar");
+            menuContext.getItems().add(borrarItem);
+            borrarItem.setOnAction(ev -> {
+                cosasDibujadas.getChildren().remove((Node)e.getSource());
+                ev.consume();
+            });
+
+            MenuItem modificarItem = new MenuItem("Modificar");
+            menuContext.getItems().add(modificarItem);
+            modificarItem.setOnAction(ev -> {
+                modificarArco(arco); // Método aparte para más claridez
+            });
+            menuContext.show((Node)e.getSource(),e.getScreenX(), e.getScreenY());
+            e.consume();                  
+        });
+    }
+    
+    private void mouseMover(MouseEvent event) {
+        Point2D lp = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
+        arco.setCenterX(lp.getX());
+        arco.setCenterY(lp.getY());
+        event.consume();
+    }
+    
+    private void modificarArco(Circle arcoActual) {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Selecciona el estilo del arco");
+
+        // Crear controles
+        Slider grosor = new Slider(1,10,arcoActual.getStrokeWidth());
+
+        Label size = new Label();
+        size.setText(((int) grosor.getValue()) + "");
+        VBox content = new VBox(2, size);
+        content.setAlignment(Pos.CENTER);
+
+        grosor.valueProperty().addListener((obv, oldVal, newVal) -> {
+            size.setText(newVal.intValue() + "");
+        });
+
+        ColorPicker colorPicker = new ColorPicker((Color) arcoActual.getStroke());
+
+        VBox contenido = new VBox(10, 
+                new Label("Grosor:"), grosor, content,
+                new Label("Color:"), colorPicker
+        );
+        
+        contenido.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(contenido);
+
+        // Botones
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        // Mostrar y procesar resultado
+        Optional<ButtonType> resultado = dialog.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            arcoActual.setStroke(colorPicker.getValue());
+            arcoActual.setStrokeWidth(grosor.getValue());
+        }
+    }
+    
+    private void colocarArco(MouseEvent event) {
+        if(arcoButton.isSelected()) {
+            Point2D lp = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
+            double radio = Math.sqrt(Math.pow((inicioXArc - lp.getX()), 2) + Math.pow((inicioYArc - lp.getY()), 2)); // r = sqrt((centro.x - lp.x)^2 + (centro.y - lp.y)^2)
+            arco.setRadius(radio);
+            clip.setRadius(radio * Math.sqrt(2)); // Si centro esta en el lado del ratón en el circulo clip_radio = sqrt(r*r+r*r)
+            clip.setCenterX(lp.getX());
+            clip.setCenterY(lp.getY());
+            arco.setClip(clip); // Comment to debug
+        }
+        event.consume();
     }
     
     
