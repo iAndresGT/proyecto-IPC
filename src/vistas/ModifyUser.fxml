@@ -95,7 +95,7 @@
                               <Insets left="20.0" />
                            </VBox.margin>
                         </Label>
-                        <TextField fx:id="modPass" prefHeight="25.0" prefWidth="270.0">
+                        <TextField fx:id="modPass" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="280.0">
                            <VBox.margin>
                               <Insets left="20.0" />
                            </VBox.margin>
@@ -105,7 +105,13 @@
                         <Insets />
                      </HBox.margin>
                   </VBox>
-                  <Label fx:id="regPasswordError" prefWidth="250.0" text="Contraseña Fea" textFill="RED" visible="false" />
+                  <Label fx:id="regPasswordError" prefWidth="250.0" text="Contraseña no válida" textFill="RED" visible="false">
+                     <HBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Label>
                </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" maxHeight="50.0" maxWidth="600.0" minHeight="50.0" minWidth="600.0" prefHeight="100.0" prefWidth="200.0" GridPane.rowIndex="2">
@@ -120,7 +126,7 @@
                               <Insets left="20.0" />
                            </VBox.margin>
                         </Label>
-                        <PasswordField fx:id="modPassComp" maxWidth="250.0" minWidth="250.0" prefHeight="26.0" prefWidth="522.0">
+                        <PasswordField fx:id="modPassComp" maxWidth="280.0" minWidth="280.0" prefHeight="26.0" prefWidth="280.0">
                            <VBox.margin>
                               <Insets left="20.0" right="332.0" />
                            </VBox.margin>
@@ -130,7 +136,13 @@
                         <Insets />
                      </HBox.margin>
                   </VBox>
-                  <Label fx:id="regPasswordCompError" prefWidth="250.0" text="No es la misma :/" textFill="RED" visible="false" />
+                  <Label fx:id="regPasswordCompError" prefWidth="250.0" text="Las contraseñas no coinciden" textFill="RED" visible="false">
+                     <HBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Label>
                </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" maxHeight="50.0" minHeight="50.0" prefHeight="50.0" prefWidth="200.0" GridPane.columnSpan="2" GridPane.rowIndex="4">
@@ -145,14 +157,20 @@
                               <Font name="Arial" size="12.0" />
                            </font>
                         </Label>
-                        <TextField fx:id="modEmail" maxWidth="250.0" minWidth="250.0" prefWidth="250.0">
+                        <TextField fx:id="modEmail" maxWidth="280.0" minWidth="280.0" prefWidth="280.0">
                            <VBox.margin>
                               <Insets left="20.0" />
                            </VBox.margin>
                         </TextField>
                      </children>
                   </VBox>
-                  <Label fx:id="regEmailError" prefWidth="250.0" text="Email incorrecto" textFill="RED" visible="false" />
+                  <Label fx:id="regEmailError" prefWidth="250.0" text="Email incorrecto" textFill="RED" visible="false">
+                     <HBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Label>
                </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnSpan="2" GridPane.rowIndex="5">
@@ -174,7 +192,13 @@
                         </DatePicker>
                      </children>
                   </VBox>
-                  <Label fx:id="regBirthError" prefWidth="250.0" text="Debes seleccionar una fecha de cumpleaños" textFill="RED" visible="false" />
+                  <Label fx:id="regBirthError" prefWidth="250.0" text="Debes seleccionar una fecha de cumpleaños" textFill="RED" visible="false">
+                     <HBox.margin>
+                        <Insets left="10.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Label>
                </children>
                <GridPane.margin>
                   <Insets />

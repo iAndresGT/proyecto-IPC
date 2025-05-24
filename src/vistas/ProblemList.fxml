@@ -67,7 +67,7 @@
                               </ListView>
                            </children>
                         </VBox>
-                        <Button fx:id="selectButton" mnemonicParsing="false" onAction="#selectProblem" text="Select Problem">
+                        <Button fx:id="selectButton" mnemonicParsing="false" onAction="#selectProblem" text="Seleccionar Problema">
                            <font>
                               <Font name="System Bold" size="16.0" />
                            </font>

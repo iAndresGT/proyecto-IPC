@@ -10,6 +10,7 @@ import java.io.FileNotFoundException;
 import java.net.URL;
 import java.time.LocalDate;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -91,6 +92,12 @@ public class ModUserController implements Initializable {
                     setDisable(empty || date.compareTo(limit) > 0);
                 }
             };
+        });
+        
+        //---- CHAT-GPT -----//
+        //"nadie" tiene el focus//
+        Platform.runLater(() -> {
+            nickNameLabel.requestFocus();  // pane puede ser cualquier contenedor como VBox, HBox, etc.
         });
     }    
 

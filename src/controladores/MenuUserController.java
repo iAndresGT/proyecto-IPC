@@ -117,7 +117,7 @@ public class MenuUserController implements Initializable {
         Scene scene = new Scene(root, 600, 500);
         Stage stage = new Stage();
         stage.setScene(scene);
-        stage.setTitle("Modificar de Perfil");
+        stage.setTitle("Modificar Perfil");
         stage.initModality(Modality.APPLICATION_MODAL);
         
         stage.showAndWait();
