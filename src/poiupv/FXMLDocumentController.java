@@ -194,6 +194,11 @@ public class FXMLDocumentController implements Initializable {
             protractor.setTranslateX(event.getSceneX() - offsetX[0]);
             protractor.setTranslateY(event.getSceneY() - offsetY[0]);
         });
+        
+        dibujos.selectedToggleProperty().addListener((obv, oldVal, newVal) -> {
+            if(newVal == null) map_scrollpane.setCursor(Cursor.DEFAULT);
+            else map_scrollpane.setCursor(Cursor.CROSSHAIR);
+        });
     }
 
 
@@ -279,10 +284,7 @@ public class FXMLDocumentController implements Initializable {
     }
     
     private void añadirPunto(String forma, Color color) {
-        
-        Scene scene = map_scrollpane.getScene();
-        scene.setCursor(Cursor.CROSSHAIR);
-        
+
         map_scrollpane.setOnMousePressed(event -> {
             
             if(puntoButton.isSelected() && event.getButton() != MouseButton.SECONDARY) {
@@ -305,7 +307,7 @@ public class FXMLDocumentController implements Initializable {
                 punto.setTranslateX(localPoint.getX());
                 punto.setTranslateY(localPoint.getY());
                 
-                scene.setCursor(Cursor.DEFAULT);
+                
                 
                 punto.setOnContextMenuRequested(e -> {
                     puntoButton.setSelected(false);
@@ -452,10 +454,7 @@ public class FXMLDocumentController implements Initializable {
     
    ///MÉTODO AUXILIAR, CONTINUACIÓN de makeLine
     private void añadirLinea(double grosor, Color color) {
-        Scene scene = map_scrollpane.getScene();
-        scene.setCursor(Cursor.CROSSHAIR);
-        
-        
+
         map_scrollpane.setOnMousePressed(event -> {
             
             if(lineaButton.isSelected() && event.getButton() != MouseButton.SECONDARY) {
@@ -472,10 +471,6 @@ public class FXMLDocumentController implements Initializable {
                 
                 //map_scrollpane.setFocusTraversable(false);
                 zoomGroup.setOnMouseDragged(this::colocarLinea);  
-                zoomGroup.setOnMouseReleased(ev -> {
-                    scene.setCursor(Cursor.DEFAULT);
-                    event.consume();
-                });
                 
                 linea.setOnContextMenuRequested(e -> {
                     lineaButton.setSelected(false);
@@ -600,9 +595,8 @@ public class FXMLDocumentController implements Initializable {
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
             double tam = grosor.getValue();
             Color color = colorPicker.getValue();
-            if(!radioCheck.isSelected())añadirArco(tam, color);
-            
-            if(radioInput.getText() == null) {añadirArco(tam, color, 0.0);}
+            if(!radioCheck.isSelected()) {añadirArco(tam, color);}
+            else if(radioInput.getText() == null) {añadirArco(tam, color, 0.0);}
             else {añadirArco(tam, color, Double.parseDouble(radioInput.getText()));}
             
         } else {arcoButton.setSelected(false);}
@@ -614,10 +608,7 @@ public class FXMLDocumentController implements Initializable {
     private double inicioYArc = 0;
     
     private void añadirArco(double grosor, Color color) {
-        Scene scene = map_scrollpane.getScene();
-        scene.setCursor(Cursor.CROSSHAIR);
-        
-        
+
         map_scrollpane.setOnMousePressed(event -> {
             
             if(arcoButton.isSelected() && event.getButton() != MouseButton.SECONDARY) {
@@ -647,11 +638,6 @@ public class FXMLDocumentController implements Initializable {
   
                 zoomGroup.setOnMouseDragged(this::colocarArco);  
                 
-                zoomGroup.setOnMouseReleased(ev -> {
-                    scene.setCursor(Cursor.DEFAULT);
-                    event.consume();
-                });
-                
                 arco.setOnContextMenuRequested(e -> {
                     arcoButton.setSelected(false);
                     ContextMenu menuContext = new ContextMenu();
@@ -676,9 +662,7 @@ public class FXMLDocumentController implements Initializable {
     
     private boolean follow = true;
     private void añadirArco(double grosor, Color color, double radio) {
-        Scene scene = map_scrollpane.getScene();
-        scene.setCursor(Cursor.CROSSHAIR);
-        
+
         arco = new Circle(radio);
         arco.setFill(Color.TRANSPARENT);
         arco.setStroke(color);
@@ -694,7 +678,6 @@ public class FXMLDocumentController implements Initializable {
             follow = false;
             map_scrollpane.setOnMouseMoved(null); // Elimina el "listener"
             arcoButton.setSelected(false);
-            scene.setCursor(Cursor.DEFAULT);
             e.consume();
         });
         
@@ -702,7 +685,6 @@ public class FXMLDocumentController implements Initializable {
             if(!newVal && follow) {
                 map_scrollpane.setOnMouseMoved(null); // Elimina el "listener"
                 cosasDibujadas.getChildren().remove(arco);
-                scene.setCursor(Cursor.DEFAULT);
             }
         });
         
