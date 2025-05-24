@@ -5,10 +5,12 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.CheckMenuItem?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
@@ -33,7 +35,7 @@
                   <Font name="System Bold" size="12.0" />
                </font>
             </Label>
-            <ButtonBar prefHeight="40.0" prefWidth="200.0">
+            <ButtonBar prefHeight="40.0" prefWidth="325.0">
               <buttons>
                   <ToggleButton fx:id="puntoButton" mnemonicParsing="false" onAction="#makePunto" text="Punto">
                      <toggleGroup>
@@ -43,9 +45,27 @@
                   <ToggleButton fx:id="lineaButton" mnemonicParsing="false" onAction="#makeLine" text="Línea" toggleGroup="$dibujos" />
                   <ToggleButton fx:id="arcoButton" mnemonicParsing="false" onAction="#makeArco" text="Arco" toggleGroup="$dibujos" />
                   <ToggleButton mnemonicParsing="false" text="Texto" toggleGroup="$dibujos" />
-                  <Button mnemonicParsing="false" onAction="#limpiarMapa" text="Limpiar" />
               </buttons>
             </ButtonBar>
+            <HBox alignment="CENTER" prefHeight="37.0" prefWidth="201.0">
+               <children>
+                  <MenuButton mnemonicParsing="false" prefHeight="25.0" text="Herramientas">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                     <items>
+                        <CheckMenuItem fx:id="transportadorButton" mnemonicParsing="false" onAction="#addTransportador" text="Transportador" />
+                        <CheckMenuItem mnemonicParsing="false" text="Regla" />
+                        <CheckMenuItem mnemonicParsing="false" text="Compas" />
+                     </items>
+                  </MenuButton>
+                  <Separator orientation="VERTICAL" prefHeight="37.0" prefWidth="19.0" />
+                  <Button mnemonicParsing="false" onAction="#limpiarMapa" text="Limpiar" />
+               </children>
+               <HBox.margin>
+                  <Insets left="-8.0" />
+               </HBox.margin>
+            </HBox>
             <Region HBox.hgrow="ALWAYS" />
             <Label text="Zoom">
                <font>

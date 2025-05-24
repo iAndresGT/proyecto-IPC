@@ -32,6 +32,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.CheckMenuItem;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContextMenu;
@@ -57,6 +58,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.transform.Rotate;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import poiupv.Poi;
@@ -101,6 +103,8 @@ public class FXMLDocumentController implements Initializable {
     private Pane mapPane;
     @FXML
     private ToggleButton arcoButton;
+    @FXML
+    private CheckMenuItem transportadorButton;
  
     @FXML
     void zoomIn(ActionEvent event) {
@@ -177,24 +181,9 @@ public class FXMLDocumentController implements Initializable {
         zoomGroup.getChildren().add(map_scrollpane.getContent());
         zoomGroup.getChildren().add(cosasDibujadas); //solo hay que añadir/modificar dibujos en cosasDibujadas
         map_scrollpane.setContent(contentGroup);
+                
         
-        Button protractor = new Button();
-        protractor.getStyleClass().add("transportador");
-        mesa.getChildren().add(protractor);
-        
-        final double[] offsetX = new double[1];
-        final double[] offsetY = new double[1];
-        
-        protractor.setOnMousePressed(event -> {
-            offsetX[0] = event.getSceneX() - protractor.getTranslateX();
-            offsetY[0] = event.getSceneY() - protractor.getTranslateY();     
-       });
-        
-        protractor.setOnMouseDragged(event -> {
-            protractor.setTranslateX(event.getSceneX() - offsetX[0]);
-            protractor.setTranslateY(event.getSceneY() - offsetY[0]);
-        });
-        
+        /* ===== MODIFICAR CURSOR CUANDO DIBUJAS ===== */
         dibujos.selectedToggleProperty().addListener((obv, oldVal, newVal) -> {
             if(newVal == null) map_scrollpane.setCursor(Cursor.DEFAULT);
             else map_scrollpane.setCursor(Cursor.CROSSHAIR);
@@ -763,6 +752,76 @@ public class FXMLDocumentController implements Initializable {
             arco.setClip(clip); // Comment to debug
         }
         event.consume();
+    }
+
+    private Button protractor = null;
+    private boolean girar = false;
+    private Button copyProtractor = protractor;
+    private double alfa = 0, previousAlfa = alfa;
+    
+    @FXML
+    private void addTransportador(ActionEvent event) {
+        
+        if(transportadorButton.isSelected()) {
+            
+            protractor = new Button();
+            protractor.getStyleClass().add("transportador");
+            mesa.getChildren().add(protractor);
+            
+            copyProtractor = new Button();
+            copyProtractor.getStyleClass().add("transportador");
+            mesa.getChildren().add(copyProtractor);
+            copyProtractor.setDisable(true);
+
+            final double[] offsetX = new double[2];
+            final double[] offsetY = new double[2];
+
+            protractor.setOnMousePressed(ev -> {
+                if(ev.getButton() != MouseButton.SECONDARY) {
+                    girar = false;
+                    offsetX[0] = ev.getSceneX() - protractor.getTranslateX();
+                    offsetY[0] = ev.getSceneY() - protractor.getTranslateY();
+                } else { 
+                    Point2D lp = protractor.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+
+                    offsetX[0] = protractor.getWidth()/2;
+                    offsetY[0] = protractor.getHeight()/2;
+                    offsetX[1] = lp.getX();
+                    offsetY[1] = lp.getY();
+                    girar = true; 
+                }
+           });
+
+            protractor.setOnMouseDragged(ev -> {
+                if(girar) { 
+                    /* Math.atan2(coordy, coordx) ->  Calcula el ángulo respecto del eje X(GPT)
+                    * v = Mouse(x,y) - Protractor(x,y) ; w = ActualMouse(x,y) - Protractor(x,y)
+                    * vx = xm - xp :: vy = ym - yp ; wx = xa - xp :: wy = ya - yp
+                    */
+                    Point2D lp = copyProtractor.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+                    double vx = offsetX[1] - offsetX[0], vy = offsetY[1] - offsetY[0];
+                    double wx = lp.getX() - offsetX[0], wy = lp.getY() - offsetY[0];
+                    double angle1 = Math.atan2(vy, vx);
+                    double angle2 = Math.atan2(wy, wx);
+                    alfa = Math.toDegrees(angle1 - angle2) + previousAlfa;
+                    protractor.setRotate(alfa);
+                } else {
+                    protractor.setTranslateX(ev.getSceneX() - offsetX[0]);
+                    protractor.setTranslateY(ev.getSceneY() - offsetY[0]);
+                    
+                    copyProtractor.setTranslateX(ev.getSceneX() - offsetX[0]);
+                    copyProtractor.setTranslateY(ev.getSceneY() - offsetY[0]);
+                    copyProtractor.setRotate(previousAlfa);
+                }
+            });
+            
+            protractor.setOnMouseReleased(eh -> {
+                copyProtractor.setRotate(alfa);
+                previousAlfa = alfa;
+                alfa = 0;
+            });
+            
+        } else { mesa.getChildren().remove(protractor); mesa.getChildren().remove(copyProtractor); }
     }
     
     
