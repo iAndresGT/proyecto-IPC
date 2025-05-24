@@ -816,9 +816,11 @@ public class FXMLDocumentController implements Initializable {
             });
             
             protractor.setOnMouseReleased(eh -> {
-                copyProtractor.setRotate(alfa);
-                previousAlfa = alfa;
-                alfa = 0;
+                if(girar) {
+                    copyProtractor.setRotate(alfa);
+                    previousAlfa = alfa;
+                    alfa = 0;
+                }
             });
             
         } else { mesa.getChildren().remove(protractor); mesa.getChildren().remove(copyProtractor); }
