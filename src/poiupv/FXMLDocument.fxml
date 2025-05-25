@@ -55,8 +55,8 @@
                      </HBox.margin>
                      <items>
                         <CheckMenuItem fx:id="transportadorButton" mnemonicParsing="false" onAction="#addTransportador" text="Transportador" />
-                        <CheckMenuItem mnemonicParsing="false" text="Regla" />
-                        <CheckMenuItem mnemonicParsing="false" text="Compas" />
+                        <CheckMenuItem fx:id="reglaButton" mnemonicParsing="false" onAction="#addRegla" text="Regla" />
+                        <CheckMenuItem fx:id="compasButton" mnemonicParsing="false" onAction="#addCompas" text="Compas" />
                      </items>
                   </MenuButton>
                   <Separator orientation="VERTICAL" prefHeight="37.0" prefWidth="19.0" />

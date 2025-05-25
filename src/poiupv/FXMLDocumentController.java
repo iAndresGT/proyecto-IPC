@@ -105,6 +105,10 @@ public class FXMLDocumentController implements Initializable {
     private ToggleButton arcoButton;
     @FXML
     private CheckMenuItem transportadorButton;
+    @FXML
+    private CheckMenuItem reglaButton;
+    @FXML
+    private CheckMenuItem compasButton;
  
     @FXML
     void zoomIn(ActionEvent event) {
@@ -777,7 +781,7 @@ public class FXMLDocumentController implements Initializable {
             final double[] offsetY = new double[2];
 
             protractor.setOnMousePressed(ev -> {
-                if(ev.getButton() != MouseButton.SECONDARY) {
+                if(ev.getButton() != MouseButton.SECONDARY && transportadorButton.isSelected()) {
                     girar = false;
                     offsetX[0] = ev.getSceneX() - protractor.getTranslateX();
                     offsetY[0] = ev.getSceneY() - protractor.getTranslateY();
@@ -793,7 +797,7 @@ public class FXMLDocumentController implements Initializable {
            });
 
             protractor.setOnMouseDragged(ev -> {
-                if(girar) { 
+                if(girar && transportadorButton.isSelected()) { 
                     /* Math.atan2(coordy, coordx) ->  Calcula el ángulo respecto del eje X(GPT)
                     * v = Mouse(x,y) - Protractor(x,y) ; w = ActualMouse(x,y) - Protractor(x,y)
                     * vx = xm - xp :: vy = ym - yp ; wx = xa - xp :: wy = ya - yp
@@ -816,7 +820,139 @@ public class FXMLDocumentController implements Initializable {
             });
             
             protractor.setOnMouseReleased(eh -> {
-                if(girar) {
+                if(girar && transportadorButton.isSelected()) {
+                    copyProtractor.setRotate(alfa);
+                    previousAlfa = alfa;
+                    alfa = 0;
+                }
+            });
+            
+        } else { mesa.getChildren().remove(protractor); mesa.getChildren().remove(copyProtractor); }
+    }
+
+    @FXML
+    private void addRegla(ActionEvent event) {
+        if(reglaButton.isSelected()) {
+            
+            protractor = new Button();
+            protractor.getStyleClass().add("regla");
+            mesa.getChildren().add(protractor);
+            
+            copyProtractor = new Button();
+            copyProtractor.getStyleClass().add("regla");
+            mesa.getChildren().add(copyProtractor);
+            copyProtractor.setDisable(true);
+
+            final double[] offsetX = new double[2];
+            final double[] offsetY = new double[2];
+
+            protractor.setOnMousePressed(ev -> {
+                if(ev.getButton() != MouseButton.SECONDARY && reglaButton.isSelected()) {
+                    girar = false;
+                    offsetX[0] = ev.getSceneX() - protractor.getTranslateX();
+                    offsetY[0] = ev.getSceneY() - protractor.getTranslateY();
+                } else { 
+                    Point2D lp = protractor.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+
+                    offsetX[0] = protractor.getWidth()/2;
+                    offsetY[0] = protractor.getHeight()/2;
+                    offsetX[1] = lp.getX();
+                    offsetY[1] = lp.getY();
+                    girar = true; 
+                }
+           });
+
+            protractor.setOnMouseDragged(ev -> {
+                if(girar && reglaButton.isSelected()) { 
+                    /* Math.atan2(coordy, coordx) ->  Calcula el ángulo respecto del eje X(GPT)
+                    * v = Mouse(x,y) - Protractor(x,y) ; w = ActualMouse(x,y) - Protractor(x,y)
+                    * vx = xm - xp :: vy = ym - yp ; wx = xa - xp :: wy = ya - yp
+                    */
+                    Point2D lp = copyProtractor.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+                    double vx = offsetX[1] - offsetX[0], vy = offsetY[1] - offsetY[0];
+                    double wx = lp.getX() - offsetX[0], wy = lp.getY() - offsetY[0];
+                    double angle1 = Math.atan2(wy, wx);
+                    double angle2 = Math.atan2(vy, vx);
+                    alfa = Math.toDegrees(angle1 - angle2) + previousAlfa;
+                    protractor.setRotate(alfa);
+                } else {
+                    protractor.setTranslateX(ev.getSceneX() - offsetX[0]);
+                    protractor.setTranslateY(ev.getSceneY() - offsetY[0]);
+                    
+                    copyProtractor.setTranslateX(ev.getSceneX() - offsetX[0]);
+                    copyProtractor.setTranslateY(ev.getSceneY() - offsetY[0]);
+                    copyProtractor.setRotate(previousAlfa);
+                }
+            });
+            
+            protractor.setOnMouseReleased(eh -> {
+                if(girar && reglaButton.isSelected()) {
+                    copyProtractor.setRotate(alfa);
+                    previousAlfa = alfa;
+                    alfa = 0;
+                }
+            });
+            
+        } else { mesa.getChildren().remove(protractor); mesa.getChildren().remove(copyProtractor); }
+    }
+
+    @FXML
+    private void addCompas(ActionEvent event) {
+        if(compasButton.isSelected()) {
+            
+            protractor = new Button();
+            protractor.getStyleClass().add("compas");
+            mesa.getChildren().add(protractor);
+            
+            copyProtractor = new Button();
+            copyProtractor.getStyleClass().add("compas");
+            mesa.getChildren().add(copyProtractor);
+            copyProtractor.setDisable(true);
+
+            final double[] offsetX = new double[2];
+            final double[] offsetY = new double[2];
+
+            protractor.setOnMousePressed(ev -> {
+                if(ev.getButton() != MouseButton.SECONDARY && protractor.isFocused()) {
+                    girar = false;
+                    offsetX[0] = ev.getSceneX() - protractor.getTranslateX();
+                    offsetY[0] = ev.getSceneY() - protractor.getTranslateY();
+                } else { 
+                    Point2D lp = protractor.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+
+                    offsetX[0] = protractor.getWidth()/2;
+                    offsetY[0] = protractor.getHeight()/2;
+                    offsetX[1] = lp.getX();
+                    offsetY[1] = lp.getY();
+                    girar = true; 
+                }
+           });
+
+            protractor.setOnMouseDragged(ev -> {
+                if(girar && protractor.isFocused()) { 
+                    /* Math.atan2(coordy, coordx) ->  Calcula el ángulo respecto del eje X(GPT)
+                    * v = Mouse(x,y) - Protractor(x,y) ; w = ActualMouse(x,y) - Protractor(x,y)
+                    * vx = xm - xp :: vy = ym - yp ; wx = xa - xp :: wy = ya - yp
+                    */
+                    Point2D lp = copyProtractor.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+                    double vx = offsetX[1] - offsetX[0], vy = offsetY[1] - offsetY[0];
+                    double wx = lp.getX() - offsetX[0], wy = lp.getY() - offsetY[0];
+                    double angle1 = Math.atan2(wy, wx);
+                    double angle2 = Math.atan2(vy, vx);
+                    alfa = Math.toDegrees(angle1 - angle2) + previousAlfa;
+                    protractor.setRotate(alfa);
+                } else {
+                    protractor.setTranslateX(ev.getSceneX() - offsetX[0]);
+                    protractor.setTranslateY(ev.getSceneY() - offsetY[0]);
+                    
+                    copyProtractor.setTranslateX(ev.getSceneX() - offsetX[0]);
+                    copyProtractor.setTranslateY(ev.getSceneY() - offsetY[0]);
+                    copyProtractor.setRotate(previousAlfa);
+                }
+            });
+            
+            protractor.setOnMouseReleased(eh -> {
+                if(girar && protractor.isFocused()) {
                     copyProtractor.setRotate(alfa);
                     previousAlfa = alfa;
                     alfa = 0;
