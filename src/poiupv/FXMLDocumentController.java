@@ -828,6 +828,7 @@ public class FXMLDocumentController implements Initializable {
     }
     
     private TextField text = null;
+    private Label textDone = null;
     
     private void añadirTexto(double tam, Color color) {
 
@@ -869,6 +870,49 @@ public class FXMLDocumentController implements Initializable {
                     menuContext.show((Node)e.getSource(),e.getScreenX(), e.getScreenY());
                     e.consume();                  
                 });
+                
+                /*
+                text.focusedProperty().addListener((obv, oldVal, newVal) -> {
+                    if(!newVal) {
+                        textDone = new Label();
+                        textDone.setStyle(text.getStyle());
+                        textDone.setTranslateX(text.getTranslateX());
+                        textDone.setTranslateY(text.getTranslateY());
+                        textDone.setText(text.getText());
+                        
+                        cosasDibujadas.getChildren().add(textDone);
+                        
+                        textDone.setOnContextMenuRequested(e -> {
+                            textButton.setSelected(false);
+                            ContextMenu menuContext = new ContextMenu();
+                            MenuItem borrarItem = new MenuItem("Eliminar");
+                            menuContext.getItems().add(borrarItem);
+                            borrarItem.setOnAction(ev -> {
+                                cosasDibujadas.getChildren().remove((Node)e.getSource());
+                                ev.consume();
+                            });
+
+                            MenuItem modificarItem = new MenuItem("Modificar");
+                            menuContext.getItems().add(modificarItem);
+                            modificarItem.setOnAction(ev -> {
+                                text = new TextField();
+                                text.setStyle(textDone.getStyle());
+                                text.setTranslateX(textDone.getTranslateX());
+                                text.setTranslateY(textDone.getTranslateY());
+                                text.setText(textDone.getText());
+                                
+                                cosasDibujadas.getChildren().remove(textDone);
+                                cosasDibujadas.getChildren().add(text);
+                                
+                                modificarTexto(text); // Método aparte para más claridez
+                            });
+                            menuContext.show((Node)e.getSource(),e.getScreenX(), e.getScreenY());
+                            e.consume();                  
+                        });
+                        
+                        cosasDibujadas.getChildren().remove(text);
+                    }
+                }); */
             }
         });
     }
@@ -888,8 +932,8 @@ public class FXMLDocumentController implements Initializable {
         tam.valueProperty().addListener((obv, oldVal, newVal) -> {
             size.setText(newVal.intValue() + "");
         });
-        
-        ColorPicker colorPicker = new ColorPicker((Color) Color.RED);
+        String hexC = textoActual.getStyle().substring(15, 22);
+        ColorPicker colorPicker = new ColorPicker(Color.web(hexC));
 
         VBox contenido = new VBox(10, 
                 new Label("Tamaño:"), tam, content,
