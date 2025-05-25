@@ -106,7 +106,7 @@ public class LoginController implements Initializable {
         // 3- asiganación de la escena al Stage que recibe el metodo 
         //     - configuracion del stage
         //     - se muestra el stage de manera no modal mediante el metodo show()
-        //Stage stage = new Stage(); ///SE ABRE UN NUEVO STAGE, NO LO QUEREMOS ESTO (CREO)
+        //Stage stage = new Stage(); ///SE ABRE UN NUEVO STAGE, NO LO QUEREMOS
         
         Stage stage = (Stage) iniUser.getScene().getWindow();
         stage.setTitle(title);

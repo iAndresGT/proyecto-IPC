@@ -109,6 +109,8 @@ public class FXMLDocumentController implements Initializable {
     private CheckMenuItem reglaButton;
     @FXML
     private CheckMenuItem compasButton;
+    @FXML
+    private ToggleButton textButton;
  
     @FXML
     void zoomIn(ActionEvent event) {
@@ -242,6 +244,14 @@ public class FXMLDocumentController implements Initializable {
     private void showPosition(MouseEvent event) {
     }
     
+    
+    /* ==============================================
+    *                     ✦ PUNTO ✦
+    *      * makePunto :: PopUp para parámetros
+    *      * añadirPunto :: Eventos para colocar los puntos
+    *      * mosificarPunto :: (Circle) / (Rectangle)
+    *              - Mod Param del punto       
+    * ============================================== */
     
     @FXML
     private void makePunto(ActionEvent event) {
@@ -404,6 +414,14 @@ public class FXMLDocumentController implements Initializable {
         }
     }
     
+    /* ==============================================
+    *                     ✦ LINEA ✦
+    *      * makeLine :: PopUp para parámetros
+    *      * añadirLinea :: Eventos para colocar las lineas
+    *      * colocarLinea :: Delimitar final
+    *      * mosificarLinea :: Mod Param Linea       
+    * ============================================== */
+    
     private Line linea = null;
 
     @FXML
@@ -487,7 +505,6 @@ public class FXMLDocumentController implements Initializable {
         });
     }
     
-    
     private void colocarLinea(MouseEvent event) {
         if(lineaButton.isSelected()) {
             Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
@@ -534,11 +551,17 @@ public class FXMLDocumentController implements Initializable {
             lineaActual.setStrokeWidth(grosor.getValue());
         }
     }
-
-    @FXML
-    private void limpiarMapa(ActionEvent event) {
-        cosasDibujadas.getChildren().clear();
-    }
+    
+    /* ==============================================
+    *                     ✦ ARCO ✦
+    *      * makeArco :: PopUp para parámetros
+    *      * añadirArco :: Eventos para colocar las lineas
+    *               + (radio) si se conoce del PopUp
+    *      * mouseMover :: Conocer pos del ratón para posicionar el circulo
+    *           ** Exclusivo para cuando se conoce el radio **
+    *      * colocarArco :: Delimitar radio
+    *      * mosificarLinea :: Mod Param Arco       
+    * ============================================== */
     
     @FXML
     private void makeArco(ActionEvent event) {
@@ -757,6 +780,153 @@ public class FXMLDocumentController implements Initializable {
         }
         event.consume();
     }
+    
+    /* ==============================================
+    *                     ✦ TEXTO ✦
+    *      * makeText :: PopUp para parámetros
+    *      * añadirTexto :: Eventos para coloca el texto
+    *      * mosificarText :: Mod Param del texto       
+    * ============================================== */
+    
+    @FXML
+    private void makeText(ActionEvent event) {
+        if(!textButton.isSelected()) return;
+        // Crear el diálogo
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Selecciona el estilo para el texto");
+
+        // Crear controles
+        Slider tam = new Slider();
+        tam.setMax(20.0); tam.setMin(1.0);
+        tam.setValue(10.0);
+        
+        Label size = new Label();
+        size.setText("10");
+        VBox content = new VBox(2, size);
+        content.setAlignment(Pos.CENTER);
+        
+        tam.valueProperty().addListener((obv, oldVal, newVal) -> {
+            size.setText(newVal.intValue() + "");
+        });
+
+        ColorPicker colorPicker = new ColorPicker(Color.RED);
+
+        VBox contenido = new VBox(10, new Label("Tamaño:"), tam, content,new Label("Color:"), colorPicker);
+        contenido.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(contenido);
+
+        // Botones
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        // Mostrar y procesar resultado
+        Optional<ButtonType> resultado = dialog.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            double ta = tam.getValue();
+            Color color = colorPicker.getValue();
+            añadirTexto(ta, color);
+        } else {lineaButton.setSelected(false);}
+    }
+    
+    private TextField text = null;
+    
+    private void añadirTexto(double tam, Color color) {
+
+        map_scrollpane.setOnMousePressed(event -> {
+            
+            if(textButton.isSelected() && event.getButton() != MouseButton.SECONDARY) {
+                Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
+                
+                text = new TextField();
+                cosasDibujadas.getChildren().add(text);
+                
+                /* === CHAT-GPT === */
+                int r = (int) Math.round(color.getRed() * 255);
+                int g = (int) Math.round(color.getGreen() * 255);
+                int b = (int) Math.round(color.getBlue() * 255);
+
+                String hex = String.format("#%02X%02X%02X", r, g, b);
+                /* === CHAT-GPT === */
+
+                text.setStyle("-fx-text-fill: " + hex + "; -fx-font-size: " + tam + "px;");
+                text.setTranslateX(localPoint.getX());
+                text.setTranslateY(localPoint.getY());
+                
+                text.setOnContextMenuRequested(e -> {
+                    textButton.setSelected(false);
+                    ContextMenu menuContext = new ContextMenu();
+                    MenuItem borrarItem = new MenuItem("Eliminar");
+                    menuContext.getItems().add(borrarItem);
+                    borrarItem.setOnAction(ev -> {
+                        cosasDibujadas.getChildren().remove((Node)e.getSource());
+                        ev.consume();
+                    });
+                    
+                    MenuItem modificarItem = new MenuItem("Modificar");
+                    menuContext.getItems().add(modificarItem);
+                    modificarItem.setOnAction(ev -> {
+                        modificarTexto(text); // Método aparte para más claridez
+                    });
+                    menuContext.show((Node)e.getSource(),e.getScreenX(), e.getScreenY());
+                    e.consume();                  
+                });
+            }
+        });
+    }
+    
+    private void modificarTexto(TextField textoActual) {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Selecciona el estilo de la línea");
+
+        // Crear controles
+        Slider tam = new Slider(1,20,textoActual.getFont().getSize());
+
+        Label size = new Label();
+        size.setText(((int) tam.getValue()) + "");
+        VBox content = new VBox(2, size);
+        content.setAlignment(Pos.CENTER);
+
+        tam.valueProperty().addListener((obv, oldVal, newVal) -> {
+            size.setText(newVal.intValue() + "");
+        });
+        
+        ColorPicker colorPicker = new ColorPicker((Color) Color.RED);
+
+        VBox contenido = new VBox(10, 
+                new Label("Tamaño:"), tam, content,
+                new Label("Color:"), colorPicker
+        );
+        
+        contenido.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(contenido);
+
+        // Botones
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        // Mostrar y procesar resultado
+        Optional<ButtonType> resultado = dialog.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            Color color = colorPicker.getValue();
+            int r = (int) Math.round(color.getRed() * 255);
+            int g = (int) Math.round(color.getGreen() * 255);
+            int b = (int) Math.round(color.getBlue() * 255);
+
+            String hex = String.format("#%02X%02X%02X", r, g, b);
+            text.setStyle("-fx-text-fill: " + hex + "; -fx-font-size: " + tam.getValue() + "px;");
+        }
+    }
+    
+    // ==============================================
+    //                  ✦ LIMPIAR ✦
+    // ==============================================
+
+    @FXML
+    private void limpiarMapa(ActionEvent event) {
+        cosasDibujadas.getChildren().clear();
+    }
+    
+    // =====================================================
+    //                 ✦ TRANSPORTADOR ✦
+    // =====================================================
 
     private Button protractor = null;
     private boolean girar = false;
@@ -788,10 +958,10 @@ public class FXMLDocumentController implements Initializable {
                 } else { 
                     Point2D lp = protractor.sceneToLocal(ev.getSceneX(), ev.getSceneY());
 
-                    offsetX[0] = protractor.getWidth()/2;
-                    offsetY[0] = protractor.getHeight()/2;
-                    offsetX[1] = lp.getX();
-                    offsetY[1] = lp.getY();
+                    offsetX[0] = protractor.getWidth()/2; // :: COORD X DEL CENTRO
+                    offsetY[0] = protractor.getHeight()/2; // :: COORD Y DEL CENTRO
+                    offsetX[1] = lp.getX(); // :: COORD X DEL CLICK DEL RATÓN
+                    offsetY[1] = lp.getY(); // :: COORD Y DEL CLICK DEL RATÓN
                     girar = true; 
                 }
            });
@@ -827,74 +997,100 @@ public class FXMLDocumentController implements Initializable {
                 }
             });
             
-        } else { mesa.getChildren().remove(protractor); mesa.getChildren().remove(copyProtractor); }
+        }
+        
+        transportadorButton.selectedProperty().addListener((obv, oldVal, newVal) -> {
+            if(!newVal) {
+                mesa.getChildren().remove(protractor); mesa.getChildren().remove(copyProtractor);
+                alfa = 0; previousAlfa = alfa;
+            }
+        });
     }
-
+    
+    // ==============================================
+    //                  ✦ REGLA ✦
+    // ==============================================
+    
+    private Button regla = null;
+    private boolean girarR = false;
+    private Button copyRegla = regla;
+    private double alfaR = 0, previousAlfaR = alfaR;
+    
     @FXML
     private void addRegla(ActionEvent event) {
         if(reglaButton.isSelected()) {
             
-            protractor = new Button();
-            protractor.getStyleClass().add("regla");
-            mesa.getChildren().add(protractor);
+            regla = new Button();
+            regla.getStyleClass().add("regla");
+            mesa.getChildren().add(regla);
             
-            copyProtractor = new Button();
-            copyProtractor.getStyleClass().add("regla");
-            mesa.getChildren().add(copyProtractor);
-            copyProtractor.setDisable(true);
+            copyRegla = new Button();
+            copyRegla.getStyleClass().add("regla");
+            mesa.getChildren().add(copyRegla);
+            copyRegla.setDisable(true);
 
             final double[] offsetX = new double[2];
             final double[] offsetY = new double[2];
 
-            protractor.setOnMousePressed(ev -> {
+            regla.setOnMousePressed(ev -> {
                 if(ev.getButton() != MouseButton.SECONDARY && reglaButton.isSelected()) {
-                    girar = false;
-                    offsetX[0] = ev.getSceneX() - protractor.getTranslateX();
-                    offsetY[0] = ev.getSceneY() - protractor.getTranslateY();
+                    girarR = false;
+                    offsetX[0] = ev.getSceneX() - regla.getTranslateX();
+                    offsetY[0] = ev.getSceneY() - regla.getTranslateY();
                 } else { 
-                    Point2D lp = protractor.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+                    Point2D lp = regla.sceneToLocal(ev.getSceneX(), ev.getSceneY());
 
-                    offsetX[0] = protractor.getWidth()/2;
-                    offsetY[0] = protractor.getHeight()/2;
+                    offsetX[0] = regla.getWidth()/2;
+                    offsetY[0] = regla.getHeight()/2;
                     offsetX[1] = lp.getX();
                     offsetY[1] = lp.getY();
-                    girar = true; 
+                    girarR = true; 
                 }
            });
 
-            protractor.setOnMouseDragged(ev -> {
-                if(girar && reglaButton.isSelected()) { 
+            regla.setOnMouseDragged(ev -> {
+                if(girarR && reglaButton.isSelected()) { 
                     /* Math.atan2(coordy, coordx) ->  Calcula el ángulo respecto del eje X(GPT)
                     * v = Mouse(x,y) - Protractor(x,y) ; w = ActualMouse(x,y) - Protractor(x,y)
                     * vx = xm - xp :: vy = ym - yp ; wx = xa - xp :: wy = ya - yp
                     */
-                    Point2D lp = copyProtractor.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+                    Point2D lp = copyRegla.sceneToLocal(ev.getSceneX(), ev.getSceneY());
                     double vx = offsetX[1] - offsetX[0], vy = offsetY[1] - offsetY[0];
                     double wx = lp.getX() - offsetX[0], wy = lp.getY() - offsetY[0];
                     double angle1 = Math.atan2(wy, wx);
                     double angle2 = Math.atan2(vy, vx);
-                    alfa = Math.toDegrees(angle1 - angle2) + previousAlfa;
-                    protractor.setRotate(alfa);
+                    alfaR = Math.toDegrees(angle1 - angle2) + previousAlfaR;
+                    regla.setRotate(alfaR);
                 } else {
-                    protractor.setTranslateX(ev.getSceneX() - offsetX[0]);
-                    protractor.setTranslateY(ev.getSceneY() - offsetY[0]);
+                    regla.setTranslateX(ev.getSceneX() - offsetX[0]);
+                    regla.setTranslateY(ev.getSceneY() - offsetY[0]);
                     
-                    copyProtractor.setTranslateX(ev.getSceneX() - offsetX[0]);
-                    copyProtractor.setTranslateY(ev.getSceneY() - offsetY[0]);
-                    copyProtractor.setRotate(previousAlfa);
+                    copyRegla.setTranslateX(ev.getSceneX() - offsetX[0]);
+                    copyRegla.setTranslateY(ev.getSceneY() - offsetY[0]);
                 }
             });
             
-            protractor.setOnMouseReleased(eh -> {
-                if(girar && reglaButton.isSelected()) {
-                    copyProtractor.setRotate(alfa);
-                    previousAlfa = alfa;
-                    alfa = 0;
+            regla.setOnMouseReleased(eh -> {
+                if(girarR && reglaButton.isSelected()) {
+                    copyRegla.setRotate(alfaR);
+                    previousAlfaR = alfaR;
+                    alfaR = 0;
                 }
             });
             
-        } else { mesa.getChildren().remove(protractor); mesa.getChildren().remove(copyProtractor); }
+        }
+        
+        reglaButton.selectedProperty().addListener((obv, oldVal, newVal) -> {
+            if(!newVal) {
+                mesa.getChildren().remove(regla); mesa.getChildren().remove(copyRegla);
+                alfaR = 0; previousAlfaR = 0;
+            }
+        });
     }
+    
+    // ==============================================
+    //                  ✦ COMPAS✦
+    // ==============================================
 
     @FXML
     private void addCompas(ActionEvent event) {
@@ -960,7 +1156,6 @@ public class FXMLDocumentController implements Initializable {
             });
             
         } else { mesa.getChildren().remove(protractor); mesa.getChildren().remove(copyProtractor); }
-    }
-    
+    }  
     
 }

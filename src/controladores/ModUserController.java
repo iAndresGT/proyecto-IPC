@@ -94,7 +94,7 @@ public class ModUserController implements Initializable {
             };
         });
         
-        //---- CHAT-GPT -----//
+        //---- CHAT-GPT ----//
         //"nadie" tiene el focus//
         Platform.runLater(() -> {
             nickNameLabel.requestFocus();  // pane puede ser cualquier contenedor como VBox, HBox, etc.
@@ -127,7 +127,7 @@ public class ModUserController implements Initializable {
     }
     
     private void checkPasswordComp() {
-        boolean isValid = modPass.getText().equals(modPassComp.getText());
+        boolean isValid = modPass.getText().equals(modPassComp.getText()) || modPass.getText().equals(currentUser.getPassword());
         validConfirm = isValid;
         showError(isValid, modPassComp, regPasswordCompError); //muestra o esconde el mensaje de error
     }

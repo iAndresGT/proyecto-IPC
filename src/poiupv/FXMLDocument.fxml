@@ -44,7 +44,7 @@
                   </ToggleButton>
                   <ToggleButton fx:id="lineaButton" mnemonicParsing="false" onAction="#makeLine" text="Línea" toggleGroup="$dibujos" />
                   <ToggleButton fx:id="arcoButton" mnemonicParsing="false" onAction="#makeArco" text="Arco" toggleGroup="$dibujos" />
-                  <ToggleButton mnemonicParsing="false" text="Texto" toggleGroup="$dibujos" />
+                  <ToggleButton fx:id="textButton" mnemonicParsing="false" onAction="#makeText" text="Texto" toggleGroup="$dibujos" />
               </buttons>
             </ButtonBar>
             <HBox alignment="CENTER" prefHeight="37.0" prefWidth="201.0">

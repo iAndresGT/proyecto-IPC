@@ -192,14 +192,14 @@ public class RegisterController implements Initializable {
             Image avatar = regAvatar.getImage();
             
             User usuario = navigation.registerUser(nickName, email, password, avatar, birthdate);
-            
+            SessionContext.setUser(usuario);
             /* ===== CAMBIO DE VENTANA ===== */
             // 1- creación del grafo de escena a partir del fichero FXML
             FXMLLoader loader = new  FXMLLoader(getClass().getResource("/vistas/MenuUser.fxml"));
             Parent root = loader.load();
             
             //INFORMAR DEL USUARIO QUE INICIA SESION
-            SessionContext.setUser(usuario);
+            
             // ---- Si se cierra sesion no vuelve a ejecutar inizialice ----
             MenuUserController micontroller = loader.getController();
             micontroller.iniMenu();
@@ -256,7 +256,7 @@ public class RegisterController implements Initializable {
         // 3- asiganación de la escena al Stage que recibe el metodo 
         //     - configuracion del stage
         //     - se muestra el stage de manera no modal mediante el metodo show()
-        Stage stage = (Stage) regNick.getScene().getWindow();
+        Stage stage = (Stage) regAvatar.getScene().getWindow();
         stage.setTitle("Pantalla Inicio Nautica UPV");
         stage.setScene(scene);
         stage.show();
