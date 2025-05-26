@@ -1039,8 +1039,10 @@ public class FXMLDocumentController implements Initializable {
         Label label = new Label(contenido);
         label.setFont(text.getFont());
         label.setStyle(text.getStyle());
-        label.setLayoutX(text.getLayoutX() + 50); //ajustar al centro
-        label.setLayoutY(text.getLayoutY() + 5); //ajustar al centro
+        label.setPrefHeight(text.getHeight()); label.setPrefWidth(text.getWidth());
+        //label.setStyle("-fx-border-color: black;"); Debug 
+        label.setLayoutX(text.getLayoutX()); //ajustar al centro + 50
+        label.setLayoutY(text.getLayoutY()); //ajustar al centro + 5
         label.setAlignment(Pos.CENTER);
 
         cosasDibujadas.getChildren().remove(text);
@@ -1082,6 +1084,7 @@ public class FXMLDocumentController implements Initializable {
         text = new TextField(label.getText());
         text.setFont(label.getFont());
         text.setStyle(label.getStyle());
+        text.setPrefHeight(label.getHeight()); text.setPrefWidth(label.getWidth());
         text.setLayoutX(label.getLayoutX());
         text.setLayoutY(label.getLayoutY());
         text.setAlignment(Pos.CENTER);
@@ -1089,7 +1092,7 @@ public class FXMLDocumentController implements Initializable {
         cosasDibujadas.getChildren().remove(label);
         cosasDibujadas.getChildren().add(text);
         
-         //-- CENTRAR TEXTO EN LA POSICION DEL LABEL : ARREGLAR, ES LO UNICO --//
+        //-- CENTRAR TEXTO EN LA POSICION DEL LABEL : ARREGLAR, ES LO UNICO --//
         Platform.runLater(() -> {
             // obligamos a evaluar CSS y layout
             text.applyCss();
@@ -1112,7 +1115,8 @@ public class FXMLDocumentController implements Initializable {
 
          //Auto-resize del ancho
         text.textProperty().addListener((obs, oldText, newText) -> {
-
+            double coordX = text.getLayoutX(), coordY = text.getLayoutY();
+            
             final Text textMeasure = new Text();
             textMeasure.setFont(text.getFont()); // usa la misma fuente 
 
@@ -1124,6 +1128,8 @@ public class FXMLDocumentController implements Initializable {
             // Alto
             double height = textMeasure.getLayoutBounds().getHeight() + 10; // margen interno
             text.setPrefHeight(height);
+            
+            text.setLayoutX(coordX); text.setLayoutY(coordY); // Evitar que el texto se mueva del sitio
         });
 
         //Ajustar al centro mientras escribes
