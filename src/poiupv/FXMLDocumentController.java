@@ -20,6 +20,7 @@ import javafx.beans.binding.Bindings;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
+import javafx.event.EventType;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
@@ -519,7 +520,7 @@ public class FXMLDocumentController implements Initializable {
                         modificarLinea(linea); // Método aparte para más claridez
                     });
                     menuContext.show((Node)e.getSource(),e.getScreenX(), e.getScreenY());
-                    e.consume();                  
+                    e.consume();      
                 });
             }
         });
@@ -1063,6 +1064,8 @@ public class FXMLDocumentController implements Initializable {
                 modificarTexto(label); // Método aparte para más claridez
             });
             menuContext.show((Node)e2.getSource(),e2.getScreenX(), e2.getScreenY());
+            menuContext.setWidth(94.0); menuContext.setHeight(83.0);
+            menuContext.setStyle("-fx-text-fill: black; -fx-font-size: 11px;");
             e2.consume();                  
         });
         
