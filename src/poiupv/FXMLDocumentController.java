@@ -14,6 +14,7 @@ import java.util.ResourceBundle;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -58,8 +59,10 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 import javafx.scene.transform.Rotate;
 import javafx.stage.Stage;
+import javafx.stage.Window;
 import javafx.util.Duration;
 import poiupv.Poi;
 
@@ -240,8 +243,17 @@ public class FXMLDocumentController implements Initializable {
         }
     }
 
-    @FXML
-    private void showPosition(MouseEvent event) {
+    /* ===============================================
+                         ✦ COMÚN A TODOS ✦
+        * fixDialogSize :: Cambiar tamaño de diálogos (pop-ups)
+    * ============================================== */
+    
+    private void fixDialogSize(Dialog dialog, double size, VBox contenido){
+        final Window window = dialog.getDialogPane().getScene().getWindow();
+        Stage aviso = (Stage) window;
+
+        aviso.setMinWidth(size);
+        contenido.setMinWidth(size);
     }
     
     
@@ -249,7 +261,7 @@ public class FXMLDocumentController implements Initializable {
     *                     ✦ PUNTO ✦
     *      * makePunto :: PopUp para parámetros
     *      * añadirPunto :: Eventos para colocar los puntos
-    *      * mosificarPunto :: (Circle) / (Rectangle)
+    *      * modificarPunto :: (Circle) / (Rectangle)
     *              - Mod Param del punto       
     * ============================================== */
     
@@ -260,7 +272,6 @@ public class FXMLDocumentController implements Initializable {
         // Crear el diálogo
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Selecciona el estilo del punto");
-
         // Crear controles
         ComboBox<String> formaCombo = new ComboBox<>();
         formaCombo.getItems().addAll("Círculo", "Cuadrado");
@@ -274,6 +285,8 @@ public class FXMLDocumentController implements Initializable {
 
         // Botones
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+        
+        fixDialogSize(dialog,220,contenido);
         
         /* ===== CHAT GPT ===== */
 
@@ -364,6 +377,8 @@ public class FXMLDocumentController implements Initializable {
         contenido.setPadding(new Insets(10));
         dialog.getDialogPane().setContent(contenido);
 
+        fixDialogSize(dialog, 220, contenido);
+        
         // Botones
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
@@ -405,6 +420,8 @@ public class FXMLDocumentController implements Initializable {
         // Botones
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
+        fixDialogSize(dialog, 220, contenido);
+        
         // Mostrar y procesar resultado
         Optional<ButtonType> resultado = dialog.showAndWait();
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
@@ -454,6 +471,8 @@ public class FXMLDocumentController implements Initializable {
         // Botones
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
+        fixDialogSize(dialog, 250, contenido);
+        
         // Mostrar y procesar resultado
         Optional<ButtonType> resultado = dialog.showAndWait();
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
@@ -543,6 +562,8 @@ public class FXMLDocumentController implements Initializable {
         // Botones
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
+        fixDialogSize(dialog, 250, contenido);
+        
         // Mostrar y procesar resultado
         Optional<ButtonType> resultado = dialog.showAndWait();
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
@@ -560,7 +581,7 @@ public class FXMLDocumentController implements Initializable {
     *      * mouseMover :: Conocer pos del ratón para posicionar el circulo
     *           ** Exclusivo para cuando se conoce el radio **
     *      * colocarArco :: Delimitar radio
-    *      * mosificarLinea :: Mod Param Arco       
+    *      * modificarLinea :: Mod Param Arco       
     * ============================================== */
     
     @FXML
@@ -606,6 +627,7 @@ public class FXMLDocumentController implements Initializable {
         // Botones
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
+        fixDialogSize(dialog, 250, contenido);
         // Mostrar y procesar resultado
         Optional<ButtonType> resultado = dialog.showAndWait();
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
@@ -760,6 +782,8 @@ public class FXMLDocumentController implements Initializable {
         // Botones
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
+        fixDialogSize(dialog, 250, contenido);
+        
         // Mostrar y procesar resultado
         Optional<ButtonType> resultado = dialog.showAndWait();
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
@@ -785,7 +809,7 @@ public class FXMLDocumentController implements Initializable {
     *                     ✦ TEXTO ✦
     *      * makeText :: PopUp para parámetros
     *      * añadirTexto :: Eventos para coloca el texto
-    *      * mosificarText :: Mod Param del texto       
+    *      * modificarText :: Mod Param del texto       
     * ============================================== */
     
     @FXML
@@ -797,7 +821,7 @@ public class FXMLDocumentController implements Initializable {
 
         // Crear controles
         Slider tam = new Slider();
-        tam.setMax(20.0); tam.setMin(1.0);
+        tam.setMax(20.0); tam.setMin(5.0);
         tam.setValue(10.0);
         
         Label size = new Label();
@@ -809,7 +833,7 @@ public class FXMLDocumentController implements Initializable {
             size.setText(newVal.intValue() + "");
         });
 
-        ColorPicker colorPicker = new ColorPicker(Color.RED);
+        ColorPicker colorPicker = new ColorPicker(Color.BLACK);
 
         VBox contenido = new VBox(10, new Label("Tamaño:"), tam, content,new Label("Color:"), colorPicker);
         contenido.setPadding(new Insets(10));
@@ -818,13 +842,15 @@ public class FXMLDocumentController implements Initializable {
         // Botones
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
+        fixDialogSize(dialog, 250, contenido);
+        
         // Mostrar y procesar resultado
         Optional<ButtonType> resultado = dialog.showAndWait();
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
             double ta = tam.getValue();
             Color color = colorPicker.getValue();
             añadirTexto(ta, color);
-        } else {lineaButton.setSelected(false);}
+        } else {textButton.setSelected(false);}
     }
     
     private TextField text = null;
@@ -836,9 +862,22 @@ public class FXMLDocumentController implements Initializable {
             
             if(textButton.isSelected() && event.getButton() != MouseButton.SECONDARY) {
                 Point2D localPoint = zoomGroup.sceneToLocal(event.getSceneX(), event.getSceneY());
-                
                 text = new TextField();
+                
                 cosasDibujadas.getChildren().add(text);
+                
+                //-- CENTRAR TEXTO EN EL RATÓN --//
+                Platform.runLater(() -> {
+                    // obligamos a evaluar CSS y layout
+                    text.applyCss();
+                    text.layout();
+                    // centrar:
+                    double w = text.getWidth();
+                    double h = text.getHeight();
+                    text.setLayoutX(localPoint.getX() - w/2);
+                    text.setLayoutY(localPoint.getY() - h/2);
+                    text.requestFocus();
+                });
                 
                 /* === CHAT-GPT === */
                 int r = (int) Math.round(color.getRed() * 255);
@@ -849,9 +888,61 @@ public class FXMLDocumentController implements Initializable {
                 /* === CHAT-GPT === */
 
                 text.setStyle("-fx-text-fill: " + hex + "; -fx-font-size: " + tam + "px;");
-                text.setTranslateX(localPoint.getX());
-                text.setTranslateY(localPoint.getY());
                 
+                /*
+                    ============== LISTENERS ================
+                */
+                
+
+                
+                //Auto-resize del ancho
+                final Text textMeasure = new Text();
+                textMeasure.setFont(text.getFont()); // usa la misma fuente 
+                
+                text.textProperty().addListener((obs, oldText, newText) -> {
+                    // Medimos el texto en píxeles
+                    textMeasure.setText(newText.isEmpty() ? " " : newText); // evitar width = 0
+                    // Ancho
+                    double width = textMeasure.getLayoutBounds().getWidth() + 100; // margen interno
+                    text.setPrefWidth(width);
+                });
+                
+                //Convertir a label cuando se da a enter (o se sale de la pestaña?)
+                text.setOnAction(e -> {
+                    String contenido = text.getText();
+                    Label label = new Label(contenido);
+                    label.setFont(text.getFont());
+                    label.setStyle(text.getStyle());
+                    label.setLayoutX(text.getLayoutX());
+                    label.setLayoutY(text.getLayoutY());
+                    label.setAlignment(Pos.CENTER);
+                    
+                    cosasDibujadas.getChildren().remove(text);
+                    cosasDibujadas.getChildren().add(label);
+                    
+                    
+                    //Menú del botón derecho: FALTA IMPLEMENTAR modificarTexto(label): iría solo aquí
+                    label.setOnContextMenuRequested(e2 -> {
+                        textButton.setSelected(false);
+                        ContextMenu menuContext = new ContextMenu();
+                        MenuItem borrarItem = new MenuItem("Eliminar");
+                        menuContext.getItems().add(borrarItem);
+                        borrarItem.setOnAction(ev -> {
+                            cosasDibujadas.getChildren().remove((Node)e2.getSource());
+                            ev.consume();
+                        });
+
+                        MenuItem modificarItem = new MenuItem("Modificar");
+                        menuContext.getItems().add(modificarItem);
+                        modificarItem.setOnAction(ev -> {
+                            modificarTexto(text); // Método aparte para más claridez
+                        });
+                        menuContext.show((Node)e2.getSource(),e2.getScreenX(), e2.getScreenY());
+                        e2.consume();                  
+                    });
+                });
+                
+                //Menú del botón derecho
                 text.setOnContextMenuRequested(e -> {
                     textButton.setSelected(false);
                     ContextMenu menuContext = new ContextMenu();
@@ -919,7 +1010,7 @@ public class FXMLDocumentController implements Initializable {
     
     private void modificarTexto(TextField textoActual) {
         Dialog<ButtonType> dialog = new Dialog<>();
-        dialog.setTitle("Selecciona el estilo de la línea");
+        dialog.setTitle("Selecciona el estilo del texto");
 
         // Crear controles
         Slider tam = new Slider(1,20,textoActual.getFont().getSize());
@@ -946,6 +1037,8 @@ public class FXMLDocumentController implements Initializable {
         // Botones
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
 
+        fixDialogSize(dialog, 250, contenido);
+        
         // Mostrar y procesar resultado
         Optional<ButtonType> resultado = dialog.showAndWait();
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
@@ -958,6 +1051,7 @@ public class FXMLDocumentController implements Initializable {
             text.setStyle("-fx-text-fill: " + hex + "; -fx-font-size: " + tam.getValue() + "px;");
         }
     }
+    
     
     // ==============================================
     //                  ✦ LIMPIAR ✦

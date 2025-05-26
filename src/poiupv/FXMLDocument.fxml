@@ -83,7 +83,7 @@
    <center>
       <StackPane fx:id="mesa" prefHeight="672.0" prefWidth="853.0" BorderPane.alignment="CENTER">
          <children>
-            <ScrollPane fx:id="map_scrollpane" hbarPolicy="ALWAYS" onMouseMoved="#showPosition" onMousePressed="#addPoi" pannable="true" prefHeight="398.0" prefWidth="358.0" vbarPolicy="ALWAYS">
+            <ScrollPane fx:id="map_scrollpane" hbarPolicy="ALWAYS" onMousePressed="#addPoi" pannable="true" prefHeight="398.0" prefWidth="358.0" vbarPolicy="ALWAYS">
                <content>
                   <Pane fx:id="mapPane">
                      <children>
