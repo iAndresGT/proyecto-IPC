@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import java.util.concurrent.atomic.AtomicBoolean;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
@@ -821,11 +822,11 @@ public class FXMLDocumentController implements Initializable {
 
         // Crear controles
         Slider tam = new Slider();
-        tam.setMax(20.0); tam.setMin(5.0);
-        tam.setValue(10.0);
+        tam.setMax(60.0); tam.setMin(5.0);
+        tam.setValue(20.0);
         
         Label size = new Label();
-        size.setText("10");
+        size.setText("20");
         VBox content = new VBox(2, size);
         content.setAlignment(Pos.CENTER);
         
@@ -858,6 +859,8 @@ public class FXMLDocumentController implements Initializable {
     
     private void añadirTexto(double tam, Color color) {
 
+        
+        
         map_scrollpane.setOnMousePressed(event -> {
             
             if(textButton.isSelected() && event.getButton() != MouseButton.SECONDARY) {
@@ -876,6 +879,7 @@ public class FXMLDocumentController implements Initializable {
                     double h = text.getHeight();
                     text.setLayoutX(localPoint.getX() - w/2);
                     text.setLayoutY(localPoint.getY() - h/2);
+                    text.setAlignment(Pos.CENTER);
                     text.requestFocus();
                 });
                 
@@ -890,120 +894,48 @@ public class FXMLDocumentController implements Initializable {
                 text.setStyle("-fx-text-fill: " + hex + "; -fx-font-size: " + tam + "px;");
                 
                 /*
-                    ============== LISTENERS ================
+                    ============== LISTENERS: CUANDO ES TEXTFIELD ================
                 */
-                
-
-                
-                //Auto-resize del ancho
-                final Text textMeasure = new Text();
-                textMeasure.setFont(text.getFont()); // usa la misma fuente 
-                
+                               
+                 //Auto-resize del ancho
                 text.textProperty().addListener((obs, oldText, newText) -> {
+                   
+                    final Text textMeasure = new Text();
+                    textMeasure.setFont(text.getFont()); // usa la misma fuente 
+                    
                     // Medimos el texto en píxeles
                     textMeasure.setText(newText.isEmpty() ? " " : newText); // evitar width = 0
                     // Ancho
                     double width = textMeasure.getLayoutBounds().getWidth() + 100; // margen interno
                     text.setPrefWidth(width);
+                    // Alto
+                    double height = textMeasure.getLayoutBounds().getHeight() + 10; // margen interno
+                    text.setPrefHeight(height);
                 });
                 
-                //Convertir a label cuando se da a enter (o se sale de la pestaña?)
+                //Ajustar al centro mientras escribes
+                text.prefWidthProperty().addListener((obs, oldW, newW) -> {
+                    text.setLayoutX(localPoint.getX() - newW.doubleValue() / 2);
+                });
+                
+                // Flag para evitar doble ejecución
+                AtomicBoolean yaConvertido = new AtomicBoolean(false);
+                
+                //Convertir a label cuando se da a ENTER,  o se sale de la pestaña
                 text.setOnAction(e -> {
-                    String contenido = text.getText();
-                    Label label = new Label(contenido);
-                    label.setFont(text.getFont());
-                    label.setStyle(text.getStyle());
-                    label.setLayoutX(text.getLayoutX());
-                    label.setLayoutY(text.getLayoutY());
-                    label.setAlignment(Pos.CENTER);
-                    
-                    cosasDibujadas.getChildren().remove(text);
-                    cosasDibujadas.getChildren().add(label);
-                    
-                    
-                    //Menú del botón derecho: FALTA IMPLEMENTAR modificarTexto(label): iría solo aquí
-                    label.setOnContextMenuRequested(e2 -> {
-                        textButton.setSelected(false);
-                        ContextMenu menuContext = new ContextMenu();
-                        MenuItem borrarItem = new MenuItem("Eliminar");
-                        menuContext.getItems().add(borrarItem);
-                        borrarItem.setOnAction(ev -> {
-                            cosasDibujadas.getChildren().remove((Node)e2.getSource());
-                            ev.consume();
-                        });
-
-                        MenuItem modificarItem = new MenuItem("Modificar");
-                        menuContext.getItems().add(modificarItem);
-                        modificarItem.setOnAction(ev -> {
-                            modificarTexto(text); // Método aparte para más claridez
-                        });
-                        menuContext.show((Node)e2.getSource(),e2.getScreenX(), e2.getScreenY());
-                        e2.consume();                  
-                    });
-                });
-                
-                //Menú del botón derecho
-                text.setOnContextMenuRequested(e -> {
+                    if(yaConvertido.get()){return;}
+                    yaConvertido.set(true);
+                    convertirEnLabel(text);
                     textButton.setSelected(false);
-                    ContextMenu menuContext = new ContextMenu();
-                    MenuItem borrarItem = new MenuItem("Eliminar");
-                    menuContext.getItems().add(borrarItem);
-                    borrarItem.setOnAction(ev -> {
-                        cosasDibujadas.getChildren().remove((Node)e.getSource());
-                        ev.consume();
-                    });
-                    
-                    MenuItem modificarItem = new MenuItem("Modificar");
-                    menuContext.getItems().add(modificarItem);
-                    modificarItem.setOnAction(ev -> {
-                        modificarTexto(text); // Método aparte para más claridez
-                    });
-                    menuContext.show((Node)e.getSource(),e.getScreenX(), e.getScreenY());
-                    e.consume();                  
                 });
                 
-                /*
-                text.focusedProperty().addListener((obv, oldVal, newVal) -> {
-                    if(!newVal) {
-                        textDone = new Label();
-                        textDone.setStyle(text.getStyle());
-                        textDone.setTranslateX(text.getTranslateX());
-                        textDone.setTranslateY(text.getTranslateY());
-                        textDone.setText(text.getText());
-                        
-                        cosasDibujadas.getChildren().add(textDone);
-                        
-                        textDone.setOnContextMenuRequested(e -> {
-                            textButton.setSelected(false);
-                            ContextMenu menuContext = new ContextMenu();
-                            MenuItem borrarItem = new MenuItem("Eliminar");
-                            menuContext.getItems().add(borrarItem);
-                            borrarItem.setOnAction(ev -> {
-                                cosasDibujadas.getChildren().remove((Node)e.getSource());
-                                ev.consume();
-                            });
-
-                            MenuItem modificarItem = new MenuItem("Modificar");
-                            menuContext.getItems().add(modificarItem);
-                            modificarItem.setOnAction(ev -> {
-                                text = new TextField();
-                                text.setStyle(textDone.getStyle());
-                                text.setTranslateX(textDone.getTranslateX());
-                                text.setTranslateY(textDone.getTranslateY());
-                                text.setText(textDone.getText());
-                                
-                                cosasDibujadas.getChildren().remove(textDone);
-                                cosasDibujadas.getChildren().add(text);
-                                
-                                modificarTexto(text); // Método aparte para más claridez
-                            });
-                            menuContext.show((Node)e.getSource(),e.getScreenX(), e.getScreenY());
-                            e.consume();                  
-                        });
-                        
-                        cosasDibujadas.getChildren().remove(text);
+                text.focusedProperty().addListener((obs, focusedAntes, focusedAhora) -> {
+                    if (!focusedAhora && !yaConvertido.get()) {
+                        yaConvertido.set(true);
+                        convertirEnLabel(text);
+                        textButton.setSelected(false);
                     }
-                }); */
+                });
             }
         });
     }
@@ -1051,6 +983,188 @@ public class FXMLDocumentController implements Initializable {
             text.setStyle("-fx-text-fill: " + hex + "; -fx-font-size: " + tam.getValue() + "px;");
         }
     }
+    
+    
+    
+    private void modificarTexto(Label label) {
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Selecciona el estilo del texto");
+
+        // Crear controles
+        Slider tam = new Slider(5,60,label.getFont().getSize());
+
+        Label size = new Label();
+        size.setText(((int) tam.getValue()) + "");
+        VBox content = new VBox(2, size);
+        content.setAlignment(Pos.CENTER);
+
+        tam.valueProperty().addListener((obv, oldVal, newVal) -> {
+            size.setText(newVal.intValue() + "");
+        });
+        String hexC = label.getStyle().substring(15, 22);
+        ColorPicker colorPicker = new ColorPicker(Color.web(hexC));
+
+        VBox contenido = new VBox(10, 
+                new Label("Tamaño:"), tam, content,
+                new Label("Color:"), colorPicker
+        );
+        
+        contenido.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(contenido);
+
+        // Botones
+        dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+        fixDialogSize(dialog, 250, contenido);
+        
+        // Mostrar y procesar resultado
+        Optional<ButtonType> resultado = dialog.showAndWait();
+        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
+            Color color = colorPicker.getValue();
+            int r = (int) Math.round(color.getRed() * 255);
+            int g = (int) Math.round(color.getGreen() * 255);
+            int b = (int) Math.round(color.getBlue() * 255);
+
+            String hex = String.format("#%02X%02X%02X", r, g, b);
+            label.setStyle("-fx-text-fill: " + hex + "; -fx-font-size: " + tam.getValue() + "px;");
+        }
+    }
+    
+        
+    
+    private void convertirEnLabel(TextField text){
+        
+        String contenido = text.getText();
+        Label label = new Label(contenido);
+        label.setFont(text.getFont());
+        label.setStyle(text.getStyle());
+        label.setLayoutX(text.getLayoutX() + 50); //ajustar al centro
+        label.setLayoutY(text.getLayoutY() + 5); //ajustar al centro
+        label.setAlignment(Pos.CENTER);
+
+        cosasDibujadas.getChildren().remove(text);
+        cosasDibujadas.getChildren().add(label);
+
+        //Menú del botón derecho:
+        label.setOnContextMenuRequested(e2 -> {
+            textButton.setSelected(false);
+            ContextMenu menuContext = new ContextMenu();
+            MenuItem borrarItem = new MenuItem("Eliminar");
+            menuContext.getItems().add(borrarItem);
+            
+            borrarItem.setOnAction(ev -> {
+                cosasDibujadas.getChildren().remove((Node)e2.getSource());
+                ev.consume();
+            });
+
+            MenuItem modificarItem = new MenuItem("Modificar");
+            menuContext.getItems().add(modificarItem);
+            modificarItem.setOnAction(ev -> {
+                modificarTexto(label); // Método aparte para más claridez
+            });
+            menuContext.show((Node)e2.getSource(),e2.getScreenX(), e2.getScreenY());
+            e2.consume();                  
+        });
+        
+        //Volver a textField si se da doble clic       
+        label.setOnMouseClicked(e ->{
+            if(e.getClickCount() == 2){
+                convertirEnTextField(label);
+            }
+        });
+        
+    }
+    
+    private void convertirEnTextField(Label label){
+        text = new TextField(label.getText());
+        text.setFont(label.getFont());
+        text.setStyle(label.getStyle());
+        text.setLayoutX(label.getLayoutX());
+        text.setLayoutY(label.getLayoutY());
+        text.setAlignment(Pos.CENTER);
+
+        cosasDibujadas.getChildren().remove(label);
+        cosasDibujadas.getChildren().add(text);
+        
+         //-- CENTRAR TEXTO EN LA POSICION DEL LABEL : ARREGLAR, ES LO UNICO --//
+        Platform.runLater(() -> {
+            // obligamos a evaluar CSS y layout
+            text.applyCss();
+            text.layout();
+            // centrar:
+            double w = text.getWidth();
+            double h = text.getHeight();
+            text.setLayoutX(label.getLayoutX());
+            text.setLayoutY(label.getLayoutY());
+            text.setAlignment(Pos.CENTER);
+            text.requestFocus();
+        });
+        
+        
+
+
+        /*
+            ============== LISTENERS: CUANDO ES TEXTFIELD ================
+        */
+
+         //Auto-resize del ancho
+        text.textProperty().addListener((obs, oldText, newText) -> {
+
+            final Text textMeasure = new Text();
+            textMeasure.setFont(text.getFont()); // usa la misma fuente 
+
+            // Medimos el texto en píxeles
+            textMeasure.setText(newText.isEmpty() ? " " : newText); // evitar width = 0
+            // Ancho
+            double width = textMeasure.getLayoutBounds().getWidth() + 100; // margen interno
+            text.setPrefWidth(width);
+            // Alto
+            double height = textMeasure.getLayoutBounds().getHeight() + 10; // margen interno
+            text.setPrefHeight(height);
+        });
+
+        //Ajustar al centro mientras escribes
+        text.prefWidthProperty().addListener((obs, oldW, newW) -> {
+            text.setLayoutX(label.getLayoutX()- newW.doubleValue() / 2);
+        });
+
+        // Flag para evitar doble ejecución
+        AtomicBoolean yaConvertido = new AtomicBoolean(false);
+
+        //Convertir a label cuando se da a ENTER,  o se sale de la pestaña
+        text.setOnAction(e -> {
+            if(yaConvertido.get()){return;}
+            yaConvertido.set(true);
+            convertirEnLabel(text);
+            textButton.setSelected(false);
+        });
+
+        text.focusedProperty().addListener((obs, focusedAntes, focusedAhora) -> {
+            if (!focusedAhora && !yaConvertido.get()) {
+                yaConvertido.set(true);
+                convertirEnLabel(text);
+                textButton.setSelected(false);
+            }
+        });
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     
     
     // ==============================================
