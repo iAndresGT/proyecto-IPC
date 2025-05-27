@@ -98,8 +98,22 @@
                         </ImageView>
                      </graphic>
                   </MenuItem>
-                <MenuItem mnemonicParsing="false" onAction="#displayProblemList" text="Elegir Problema" />
-                  <MenuItem mnemonicParsing="false" onAction="#displayOrderProblem" text="Problemas en orden" />
+                <MenuItem mnemonicParsing="false" onAction="#displayProblemList" text="Elegir Problema">
+                     <graphic>
+                        <ImageView fitHeight="75.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../resources/Seleccion.png" />
+                           </image>
+                        </ImageView>
+                     </graphic></MenuItem>
+                  <MenuItem mnemonicParsing="false" onAction="#displayOrderProblem" text="Problemas en orden">
+                     <graphic>
+                        <ImageView fitHeight="75.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../resources/Orden.png" />
+                           </image>
+                        </ImageView>
+                     </graphic></MenuItem>
               </items>
                <HBox.margin>
                   <Insets bottom="60.0" right="20.0" />

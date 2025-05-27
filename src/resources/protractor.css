@@ -21,3 +21,22 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
     /*-fx-scale-y: -1;  */                      /* invierte verticalmente */
     -fx-background-color: black;
     }
+
+    .pata-compas-izquierda {
+        -fx-shape: "M 0 0 L 5 100 L 0 100 Z"; /* Triángulo estrecho */
+        -fx-fill: #444;
+        -fx-stroke: black;
+        -fx-pref-width: 350;
+        -fx-pref-height: 350;
+        -fx-stroke-width: 2;
+    }
+    
+    .pata-compas-derecha {
+        -fx-shape: "M 0 0 L -5 100 L 0 100 Z"; /* Triángulo invertido */
+        -fx-fill: #444;
+        -fx-stroke: black;
+        -fx-pref-width: 350;
+        -fx-pref-height: 350;
+        -fx-stroke-width: 2;
+    }
+    

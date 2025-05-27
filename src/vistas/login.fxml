@@ -34,7 +34,7 @@
          <children>
             <ImageView fitHeight="81.0" fitWidth="111.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../resources/logo.png" />
+                  <Image url="@../resources/UPV_Logo.png" />
                </image>
                <HBox.margin>
                   <Insets />

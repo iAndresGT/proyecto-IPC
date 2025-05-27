@@ -116,6 +116,8 @@ public class FXMLDocumentController implements Initializable {
     private CheckMenuItem compasButton;
     @FXML
     private ToggleButton textButton;
+    @FXML
+    private CheckMenuItem marcarButton;
  
     @FXML
     void zoomIn(ActionEvent event) {
@@ -301,6 +303,9 @@ public class FXMLDocumentController implements Initializable {
         } else {puntoButton.setSelected(false);}
     }
     
+    private Line lineaH = null;
+    private Line lineaV = null;
+    
     private void añadirPunto(String forma, Color color) {
 
         map_scrollpane.setOnMousePressed(event -> {
@@ -325,8 +330,6 @@ public class FXMLDocumentController implements Initializable {
                 punto.setTranslateX(localPoint.getX());
                 punto.setTranslateY(localPoint.getY());
                 
-                
-                
                 punto.setOnContextMenuRequested(e -> {
                     puntoButton.setSelected(false);
                     ContextMenu menuContext = new ContextMenu();
@@ -346,6 +349,32 @@ public class FXMLDocumentController implements Initializable {
                     
                     menuContext.show((Node)e.getSource(), e.getScreenX(), e.getSceneY());
                     e.consume();                  
+                });
+                
+                
+                // ==============================================
+                //               ✦ MARCAR PUNTO ✦
+                // ==============================================
+                
+                punto.setOnMousePressed(eh ->{
+                    map_scrollpane.setCursor(Cursor.DEFAULT);
+                    if(eh.getButton() == MouseButton.SECONDARY || !marcarButton.isSelected()) return;
+                    marcarButton.setSelected(false);
+                    Point2D lp = zoomGroup.sceneToLocal(eh.getSceneX(), eh.getSceneY());
+                    
+                    /*
+                    *   CoordX: 316.20233154296875 CoordY: 429.53570556640625
+                    *   CoordX: 8380.01171875 CoordY: 5342.86865234375
+                    */
+                    lineaH = new Line(316.202, lp.getY(), 8380.1, lp.getY());
+                    lineaV = new Line(lp.getX(), 429.536, lp.getX(), 5342.869);
+                    
+                    lineaH.setFill(color); lineaV.setFill(color);
+                    lineaH.setStroke(color); lineaV.setStroke(color);
+                    lineaH.setStrokeWidth(2.5); lineaV.setStrokeWidth(2.5);
+                    
+                    cosasDibujadas.getChildren().add(lineaH);
+                    cosasDibujadas.getChildren().add(lineaV);
                 });
             }
             
@@ -1352,17 +1381,22 @@ public class FXMLDocumentController implements Initializable {
     // ==============================================
     //                  ✦ COMPAS✦
     // ==============================================
-
+    
+    private Button compas = null;
+    private boolean girarC = false;
+    private Button copyCompas = compas;
+    private double alfaC = 0, previousAlfaC = alfaC;
+    
     @FXML
     private void addCompas(ActionEvent event) {
         if(compasButton.isSelected()) {
             
             protractor = new Button();
-            protractor.getStyleClass().add("compas");
+            protractor.getStyleClass().add("pata-compas-derecha");
             mesa.getChildren().add(protractor);
             
             copyProtractor = new Button();
-            copyProtractor.getStyleClass().add("compas");
+            copyProtractor.getStyleClass().add("pata-compas-derecha");
             mesa.getChildren().add(copyProtractor);
             copyProtractor.setDisable(true);
 
@@ -1418,5 +1452,13 @@ public class FXMLDocumentController implements Initializable {
             
         } else { mesa.getChildren().remove(protractor); mesa.getChildren().remove(copyProtractor); }
     }  
+    
+    // ==============================================
+    //               ✦ MARCAR PUNTO ✦
+    // ==============================================
+    
+    
+    @FXML
+    private void marcarPunto(ActionEvent event) {map_scrollpane.setCursor(Cursor.CROSSHAIR);}
     
 }
