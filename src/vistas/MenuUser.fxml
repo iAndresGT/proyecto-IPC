@@ -87,7 +87,7 @@
       <Separator prefWidth="200.0" GridPane.columnSpan="2" GridPane.rowIndex="1" />
       <HBox alignment="CENTER" GridPane.columnSpan="2" GridPane.rowIndex="2">
          <children>
-            <MenuButton alignment="CENTER" minHeight="150.0" minWidth="250.0" mnemonicParsing="false" prefHeight="150.0" prefWidth="250.0" text="Realizar un Problema" textAlignment="CENTER">
+            <MenuButton alignment="CENTER" minHeight="150.0" minWidth="250.0" mnemonicParsing="false" prefHeight="150.0" prefWidth="250.0" stylesheets="@../resources/estiloButtons.css" text="Realizar un Problema" textAlignment="CENTER" textFill="#fffefe">
               <items>
                 <MenuItem fx:id="realizarProblemaButton" mnemonicParsing="false" onAction="#displayRandomProblem" text="Problema Aleatorio">
                      <graphic>
@@ -122,7 +122,7 @@
                   <Font name="System Bold" size="18.0" />
                </font>
             </MenuButton>
-            <Button minHeight="150.0" minWidth="250.0" mnemonicParsing="false" onAction="#resultados" prefHeight="150.0" prefWidth="250.0" text="Mostrar Resultados">
+            <Button minHeight="150.0" minWidth="250.0" mnemonicParsing="false" onAction="#resultados" prefHeight="150.0" prefWidth="250.0" stylesheets="@../resources/estiloButtons.css" text="Mostrar Resultados">
                <HBox.margin>
                   <Insets bottom="60.0" />
                </HBox.margin>
