@@ -17,14 +17,17 @@ import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.event.EventType;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.geometry.Bounds;
 import javafx.geometry.Insets;
 import javafx.geometry.Point2D;
+import javafx.geometry.Point3D;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Group;
@@ -52,6 +55,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
@@ -1379,7 +1383,8 @@ public class FXMLDocumentController implements Initializable {
     }
     
     // ==============================================
-    //                  ✦ COMPAS✦
+    //                  ✦COMPAS✦
+    //                    >:(
     // ==============================================
     
     private Button compas = null;
@@ -1389,70 +1394,160 @@ public class FXMLDocumentController implements Initializable {
     
     @FXML
     private void addCompas(ActionEvent event) {
+        System.out.println("COMPAS >:("); // NO BORRAR 
         if(compasButton.isSelected()) {
             
-            protractor = new Button();
-            protractor.getStyleClass().add("pata-compas-derecha");
-            mesa.getChildren().add(protractor);
+            compas = new Button();
+            compas.setGraphic(new ImageView("/resources/top_compas.png"));
+            compas.setStyle("-fx-background-color: transparent; -fx-padding: 0;");
+            mesa.getChildren().add(compas);
             
-            copyProtractor = new Button();
-            copyProtractor.getStyleClass().add("pata-compas-derecha");
-            mesa.getChildren().add(copyProtractor);
-            copyProtractor.setDisable(true);
+            copyCompas = new Button();
+            copyCompas.setGraphic(new ImageView("/resources/top_compas.png"));
+            copyCompas.setStyle("-fx-background-color: transparent; -fx-padding: 0;");
+            mesa.getChildren().add(copyCompas);
+            copyCompas.setDisable(true);
+            
+            addPataI(compas);
+            //addPataD();
 
             final double[] offsetX = new double[2];
             final double[] offsetY = new double[2];
 
-            protractor.setOnMousePressed(ev -> {
-                if(ev.getButton() != MouseButton.SECONDARY && protractor.isFocused()) {
-                    girar = false;
-                    offsetX[0] = ev.getSceneX() - protractor.getTranslateX();
-                    offsetY[0] = ev.getSceneY() - protractor.getTranslateY();
+            compas.setOnMousePressed(ev -> {
+                if(ev.getButton() != MouseButton.SECONDARY && compas.isFocused()) {
+                    girarC = false;
+                    offsetX[0] = ev.getSceneX() - compas.getTranslateX();
+                    offsetY[0] = ev.getSceneY() - compas.getTranslateY();
                 } else { 
-                    Point2D lp = protractor.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+                    Point2D lp = compas.sceneToLocal(ev.getSceneX(), ev.getSceneY());
 
-                    offsetX[0] = protractor.getWidth()/2;
-                    offsetY[0] = protractor.getHeight()/2;
+                    offsetX[0] = compas.getWidth()/2;
+                    offsetY[0] = compas.getHeight()/2;
                     offsetX[1] = lp.getX();
                     offsetY[1] = lp.getY();
-                    girar = true; 
+                    girarC = true; 
                 }
            });
 
-            protractor.setOnMouseDragged(ev -> {
-                if(girar && protractor.isFocused()) { 
+            compas.setOnMouseDragged(ev -> {
+                if(girarC && compas.isFocused()) { 
                     /* Math.atan2(coordy, coordx) ->  Calcula el ángulo respecto del eje X(GPT)
                     * v = Mouse(x,y) - Protractor(x,y) ; w = ActualMouse(x,y) - Protractor(x,y)
                     * vx = xm - xp :: vy = ym - yp ; wx = xa - xp :: wy = ya - yp
                     */
-                    Point2D lp = copyProtractor.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+                    Point2D lp = copyCompas.sceneToLocal(ev.getSceneX(), ev.getSceneY());
                     double vx = offsetX[1] - offsetX[0], vy = offsetY[1] - offsetY[0];
                     double wx = lp.getX() - offsetX[0], wy = lp.getY() - offsetY[0];
                     double angle1 = Math.atan2(wy, wx);
                     double angle2 = Math.atan2(vy, vx);
-                    alfa = Math.toDegrees(angle1 - angle2) + previousAlfa;
-                    protractor.setRotate(alfa);
+                    alfaC = Math.toDegrees(angle1 - angle2) + previousAlfaC;
+                    compas.setRotate(alfaC);
                 } else {
-                    protractor.setTranslateX(ev.getSceneX() - offsetX[0]);
-                    protractor.setTranslateY(ev.getSceneY() - offsetY[0]);
+                    compas.setTranslateX(ev.getSceneX() - offsetX[0]);
+                    compas.setTranslateY(ev.getSceneY() - offsetY[0]);
                     
-                    copyProtractor.setTranslateX(ev.getSceneX() - offsetX[0]);
-                    copyProtractor.setTranslateY(ev.getSceneY() - offsetY[0]);
-                    copyProtractor.setRotate(previousAlfa);
+                    copyCompas.setTranslateX(ev.getSceneX() - offsetX[0]);
+                    copyCompas.setTranslateY(ev.getSceneY() - offsetY[0]);
+                    copyCompas.setRotate(previousAlfaC);
                 }
             });
             
-            protractor.setOnMouseReleased(eh -> {
-                if(girar && protractor.isFocused()) {
-                    copyProtractor.setRotate(alfa);
-                    previousAlfa = alfa;
-                    alfa = 0;
+            compas.setOnMouseReleased(eh -> {
+                if(girarC && compas.isFocused()) {
+                    copyCompas.setRotate(alfaC);
+                    previousAlfaC = alfaC;
+                    alfaC = 0;
                 }
             });
             
-        } else { mesa.getChildren().remove(protractor); mesa.getChildren().remove(copyProtractor); }
+        } else { mesa.getChildren().remove(compas); mesa.getChildren().remove(copyCompas); }
     }  
     
+    private Button pataI = null;
+    //private Button copyPataI = pataI;
+    private double alfaPI = 0, previousAlfaPI = alfaPI;
+        
+    private void addPataI(Button compas) {
+        
+        SimpleDoubleProperty compensacionX = new SimpleDoubleProperty(0), compensacionY = new SimpleDoubleProperty(0);
+        
+        pataI = new Button();
+        pataI.setGraphic(new ImageView("/resources/punta_compas.png"));
+        pataI.setStyle("-fx-background-color: transparent; -fx-padding: 0;");   
+        
+        /* ==== MOVER CON TODO EL COMPAS ===== */
+        pataI.translateXProperty().bind(
+            compas.translateXProperty().subtract(compensacionX)
+        );
+        pataI.translateYProperty().bind(
+            compas.translateYProperty().add(compas.heightProperty().divide(2)).add(pataI.heightProperty().divide(2)).subtract(compensacionY)
+        );
+        /* ==================================== */
+        
+        mesa.getChildren().add(pataI);
+        
+        /*
+        copyPataI = new Button();
+        copyPataI.setGraphic(new ImageView("/resources/punta_compas.png"));
+        copyPataI.setStyle("-fx-background-color: transparent; -fx-padding: 0;");
+        
+        copyPataI.translateXProperty().bind(
+                compas.translateXProperty().add(compensacionX)
+        );
+        copyPataI.translateYProperty().bind(
+            compas.translateYProperty().add(compas.heightProperty().divide(2)).add(pataI.heightProperty().divide(2)).add(compensacionY)
+        );
+        
+        mesa.getChildren().add(copyPataI);
+        copyPataI.setDisable(true);*/
+
+        final double[] offsetX = new double[2];
+        final double[] offsetY = new double[2];
+
+        pataI.setOnMousePressed(ev -> {
+            // Siempre gira
+            Point2D lp = compas.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+            
+            
+            offsetX[0] = compas.getWidth()/2;
+            offsetY[0] = compas.getHeight() - offsetX[0];
+            offsetX[1] = lp.getX();
+            offsetY[1] = lp.getY();
+
+       });
+
+        pataI.setOnMouseDragged(ev -> {
+            if(pataI.isFocused()) { 
+                /* Math.atan2(coordy, coordx) ->  Calcula el ángulo respecto del eje X(GPT)
+                * v = Mouse(x,y) - Protractor(x,y) ; w = ActualMouse(x,y) - Protractor(x,y)
+                * vx = xm - xp :: vy = ym - yp ; wx = xa - xp :: wy = ya - yp
+                */
+                Point2D lp = compas.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+                double vx = offsetX[1] - offsetX[0], vy = offsetY[1] - offsetY[0];
+                double wx = lp.getX() - offsetX[0], wy = lp.getY() - offsetY[0];
+                double angle1 = Math.atan2(wy, wx);
+                double angle2 = Math.atan2(vy, vx);
+                alfaPI = Math.toDegrees(angle1 - angle2) + previousAlfaPI;
+                //System.out.println(alfaPI + "");
+                pataI.setRotate(alfaPI);
+                
+                
+                compensacionX.set(Math.sin(alfaPI) * 10);
+                compensacionY.set(Math.cos(alfaPI) * 10);
+                
+                System.out.println("Alfa: " + alfaPI + " X: " + compensacionX.get() + " Y: " + compensacionY.getName());
+            }
+        });
+
+        pataI.setOnMouseReleased(eh -> {
+            if(pataI.isFocused()) {
+                //copyPataI.setRotate(alfaPI);
+                previousAlfaPI = alfaPI;
+                alfaPI = 0;
+            }
+        });
+    }
     // ==============================================
     //               ✦ MARCAR PUNTO ✦
     // ==============================================
