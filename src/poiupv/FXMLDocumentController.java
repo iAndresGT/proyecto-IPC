@@ -1466,7 +1466,8 @@ public class FXMLDocumentController implements Initializable {
     
     private Button pataI = null;
     //private Button copyPataI = pataI;
-    private double alfaPI = 0, previousAlfaPI = alfaPI;
+    private double alfaPI = 0, previousAlfaPI = alfaPI, omega = 0;
+    
         
     private void addPataI(Button compas) {
         
@@ -1475,14 +1476,7 @@ public class FXMLDocumentController implements Initializable {
         pataI = new Button();
         pataI.setGraphic(new ImageView("/resources/punta_compas.png"));
         pataI.setStyle("-fx-background-color: transparent; -fx-padding: 0;"); 
-        
-        /*
-        double lambda = Math.toRadians(Math.toDegrees(-45));
-        compensacionX.set(Math.sin(-lambda+Math.PI*3/2)* compas.getWidth()/2);
-        compensacionY.set(Math.cos(lambda-Math.PI/2)* compas.getWidth()/2);
-        
-        pataI.setRotate(45.0);
-        
+
         /* ==== MOVER CON TODO EL COMPAS ===== */
         pataI.translateXProperty().bind(
             compas.translateXProperty().subtract(compensacionX)
@@ -1494,20 +1488,23 @@ public class FXMLDocumentController implements Initializable {
         
         mesa.getChildren().add(pataI);
         
-        /*
-        copyPataI = new Button();
-        copyPataI.setGraphic(new ImageView("/resources/punta_compas.png"));
-        copyPataI.setStyle("-fx-background-color: transparent; -fx-padding: 0;");
+        /* ===== AJUSTE DE 45º ===== */
+        Bounds bounds = compas.localToScene(pataI.getBoundsInLocal());
+
+        // Coordenada del centro superior
+        double centerX = (bounds.getMinX() + bounds.getMaxX()) / 2;
+        double topY = bounds.getMinY();
+
+        // Convertimos esas coordenadas a coordenadas locales de cosasDibujadas
+        Point2D pC = compas.sceneToLocal(centerX, topY);
         
-        copyPataI.translateXProperty().bind(
-                compas.translateXProperty().add(compensacionX)
-        );
-        copyPataI.translateYProperty().bind(
-            compas.translateYProperty().add(compas.heightProperty().divide(2)).add(pataI.heightProperty().divide(2)).add(compensacionY)
-        );
+        pataI.getTransforms().add(new Rotate(45.0, pC.getX(), pC.getY()));
         
-        mesa.getChildren().add(copyPataI);
-        copyPataI.setDisable(true);*/
+        previousAlfaPI = 45.0;
+        compensacionX.set(-(Math.cos(Math.PI*5/4) * 25));
+        compensacionY.set(25+(Math.sin(Math.PI*5/4) * 25));
+        
+        /* ========================= */
 
         final double[] offsetX = new double[2];
         final double[] offsetY = new double[2];
@@ -1535,41 +1532,43 @@ public class FXMLDocumentController implements Initializable {
                 double wx = lp.getX() - offsetX[0], wy = lp.getY() - offsetY[0];
                 double angle1 = Math.atan2(wy, wx);
                 double angle2 = Math.atan2(vy, vx);
-                alfaPI = Math.toDegrees(angle1 - angle2) + previousAlfaPI;
-                //System.out.println(alfaPI + "");
-                //pataI.setRotate(alfaPI);
-                //pataI.getTransforms().add(new Rotationn(alfaPI,))
-                alfaPI = 270 - alfaPI;
-                String alf = alfaPI + "";
-                alfaPI = Math.toRadians(alfaPI);
-                compensacionX.set(- (Math.cos(alfaPI) * 25));
-                compensacionY.set(25+(Math.sin(alfaPI) * 25));
-                
-                Bounds boundsInScene = pataI.localToScene(pataI.getBoundsInLocal());
+                alfaPI = Math.toDegrees(angle1 - angle2);
+
+                Bounds boundsInScene = compas.localToScene(pataI.getBoundsInLocal());
 
                 // Coordenada del centro superior
                 double centerXInScene = (boundsInScene.getMinX() + boundsInScene.getMaxX()) / 2;
                 double topYInScene = boundsInScene.getMinY();
-
+                
                 // Convertimos esas coordenadas a coordenadas locales de cosasDibujadas
-                Point2D puntoEnCosas = cosasDibujadas.sceneToLocal(centerXInScene, topYInScene);
+                Point2D puntoEnCosas = compas.sceneToLocal(centerXInScene, topYInScene);
+                
+                
+                //System.out.println("Alfa: " + alfaPI + " Omega: " + omega + " Resta: " + (alfaPI-omega));
+                pataI.getTransforms().add(new Rotate((alfaPI - omega), puntoEnCosas.getX(), puntoEnCosas.getY()));
+                
+                omega = Math.toDegrees(angle1 - angle2);
+                
+                alfaPI = Math.toRadians(alfaPI) + previousAlfaPI;
+                compensacionX.set(-(Math.cos(Math.PI*3/2 - alfaPI) * 25));
+                compensacionY.set(25+(Math.sin(Math.PI*3/2 - alfaPI) * 25));
+
+                //System.out.println(previousAlfaPI + " Alfa: " + alfaPI);
 
                 // Dibujamos el punto
                 Circle c = new Circle(2);
                 c.setLayoutX(puntoEnCosas.getX());
                 c.setLayoutY(puntoEnCosas.getY());
                 cosasDibujadas.getChildren().add(c);
-                
-                System.out.println("Alfa: " + alf + " X: " + compensacionX.get() + " Y: " + compensacionY.get());
             }
         });
 
         pataI.setOnMouseReleased(eh -> {
             if(pataI.isFocused()) {
-                //copyPataI.setRotate(alfaPI);
                 previousAlfaPI = alfaPI;
                 alfaPI = 0;
-            }
+                omega = 0;
+                }
         });
     }
     // ==============================================
