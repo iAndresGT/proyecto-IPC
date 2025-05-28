@@ -1474,7 +1474,14 @@ public class FXMLDocumentController implements Initializable {
         
         pataI = new Button();
         pataI.setGraphic(new ImageView("/resources/punta_compas.png"));
-        pataI.setStyle("-fx-background-color: transparent; -fx-padding: 0;");   
+        pataI.setStyle("-fx-background-color: transparent; -fx-padding: 0;"); 
+        
+        /*
+        double lambda = Math.toRadians(Math.toDegrees(-45));
+        compensacionX.set(Math.sin(-lambda+Math.PI*3/2)* compas.getWidth()/2);
+        compensacionY.set(Math.cos(lambda-Math.PI/2)* compas.getWidth()/2);
+        
+        pataI.setRotate(45.0);
         
         /* ==== MOVER CON TODO EL COMPAS ===== */
         pataI.translateXProperty().bind(
@@ -1530,13 +1537,30 @@ public class FXMLDocumentController implements Initializable {
                 double angle2 = Math.atan2(vy, vx);
                 alfaPI = Math.toDegrees(angle1 - angle2) + previousAlfaPI;
                 //System.out.println(alfaPI + "");
-                pataI.setRotate(alfaPI);
+                //pataI.setRotate(alfaPI);
+                //pataI.getTransforms().add(new Rotationn(alfaPI,))
+                alfaPI = 270 - alfaPI;
+                String alf = alfaPI + "";
+                alfaPI = Math.toRadians(alfaPI);
+                compensacionX.set(- (Math.cos(alfaPI) * 25));
+                compensacionY.set(25+(Math.sin(alfaPI) * 25));
                 
+                Bounds boundsInScene = pataI.localToScene(pataI.getBoundsInLocal());
+
+                // Coordenada del centro superior
+                double centerXInScene = (boundsInScene.getMinX() + boundsInScene.getMaxX()) / 2;
+                double topYInScene = boundsInScene.getMinY();
+
+                // Convertimos esas coordenadas a coordenadas locales de cosasDibujadas
+                Point2D puntoEnCosas = cosasDibujadas.sceneToLocal(centerXInScene, topYInScene);
+
+                // Dibujamos el punto
+                Circle c = new Circle(2);
+                c.setLayoutX(puntoEnCosas.getX());
+                c.setLayoutY(puntoEnCosas.getY());
+                cosasDibujadas.getChildren().add(c);
                 
-                compensacionX.set(Math.sin(alfaPI) * 10);
-                compensacionY.set(Math.cos(alfaPI) * 10);
-                
-                System.out.println("Alfa: " + alfaPI + " X: " + compensacionX.get() + " Y: " + compensacionY.getName());
+                System.out.println("Alfa: " + alf + " X: " + compensacionX.get() + " Y: " + compensacionY.get());
             }
         });
 
