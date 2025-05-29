@@ -1409,7 +1409,7 @@ public class FXMLDocumentController implements Initializable {
             copyCompas.setDisable(true);
             
             addPataI(compas);
-            //addPataD();
+            addPataII(compas);
 
             final double[] offsetX = new double[2];
             final double[] offsetY = new double[2];
@@ -1461,11 +1461,11 @@ public class FXMLDocumentController implements Initializable {
                 }
             });
             
-        } else { mesa.getChildren().remove(compas); mesa.getChildren().remove(copyCompas); }
+        } else { mesa.getChildren().remove(compas); mesa.getChildren().remove(copyCompas);
+                    mesa.getChildren().remove(pataI); mesa.getChildren().remove(pataII);}
     }  
     
     private Button pataI = null;
-    //private Button copyPataI = pataI;
     private double alfaPI = 0, previousAlfaPI = alfaPI, omega = 0;
     
         
@@ -1488,7 +1488,7 @@ public class FXMLDocumentController implements Initializable {
         
         mesa.getChildren().add(pataI);
         
-        /* ===== AJUSTE DE 45º ===== */
+        /* ===== AJUSTE DE 45º ===== /
         Bounds bounds = compas.localToScene(pataI.getBoundsInLocal());
 
         // Coordenada del centro superior
@@ -1554,12 +1554,6 @@ public class FXMLDocumentController implements Initializable {
                 compensacionY.set(25+(Math.sin(Math.PI*3/2 - alfaPI) * 25));
 
                 //System.out.println(previousAlfaPI + " Alfa: " + alfaPI);
-
-                // Dibujamos el punto
-                Circle c = new Circle(2);
-                c.setLayoutX(puntoEnCosas.getX());
-                c.setLayoutY(puntoEnCosas.getY());
-                cosasDibujadas.getChildren().add(c);
             }
         });
 
@@ -1568,6 +1562,106 @@ public class FXMLDocumentController implements Initializable {
                 previousAlfaPI = alfaPI;
                 alfaPI = 0;
                 omega = 0;
+                }
+        });
+    }
+    
+    private Button pataII = null;
+    private double alfaPII = 0, previousAlfaPII = alfaPII, omegaI = 0;
+    
+        
+    private void addPataII(Button compas) {
+        
+        SimpleDoubleProperty compensacionX = new SimpleDoubleProperty(0), compensacionY = new SimpleDoubleProperty(0);
+        
+        pataII = new Button();
+        pataII.setGraphic(new ImageView("/resources/punta_compas.png"));
+        pataII.setStyle("-fx-background-color: transparent; -fx-padding: 0;"); 
+
+        /* ==== MOVER CON TODO EL COMPAS ===== */
+        pataII.translateXProperty().bind(
+            compas.translateXProperty().subtract(compensacionX)
+        );
+        pataII.translateYProperty().bind(
+            compas.translateYProperty().add(compas.heightProperty().divide(2)).add(pataII.heightProperty().divide(2)).subtract(compensacionY)
+        );
+        /* ==================================== */
+        
+        mesa.getChildren().add(pataII);
+        
+        /* ===== AJUSTE DE 45º ===== /
+        Bounds bounds = compas.localToScene(pataI.getBoundsInLocal());
+
+        // Coordenada del centro superior
+        double centerX = (bounds.getMinX() + bounds.getMaxX()) / 2;
+        double topY = bounds.getMinY();
+
+        // Convertimos esas coordenadas a coordenadas locales de cosasDibujadas
+        Point2D pC = compas.sceneToLocal(centerX, topY);
+        
+        pataI.getTransforms().add(new Rotate(45.0, pC.getX(), pC.getY()));
+        
+        previousAlfaPI = 45.0;
+        compensacionX.set(-(Math.cos(Math.PI*5/4) * 25));
+        compensacionY.set(25+(Math.sin(Math.PI*5/4) * 25));
+        
+        /* ========================= */
+
+        final double[] offsetX = new double[2];
+        final double[] offsetY = new double[2];
+
+        pataII.setOnMousePressed(ev -> {
+            // Siempre gira
+            Point2D lp = compas.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+            
+            offsetX[0] = compas.getWidth()/2;
+            offsetY[0] = compas.getHeight() - offsetX[0];
+            offsetX[1] = lp.getX();
+            offsetY[1] = lp.getY();
+
+       });
+
+        pataII.setOnMouseDragged(ev -> {
+            if(pataII.isFocused()) { 
+                /* Math.atan2(coordy, coordx) ->  Calcula el ángulo respecto del eje X(GPT)
+                * v = Mouse(x,y) - Protractor(x,y) ; w = ActualMouse(x,y) - Protractor(x,y)
+                * vx = xm - xp :: vy = ym - yp ; wx = xa - xp :: wy = ya - yp
+                */
+                Point2D lp = compas.sceneToLocal(ev.getSceneX(), ev.getSceneY());
+                double vx = offsetX[1] - offsetX[0], vy = offsetY[1] - offsetY[0];
+                double wx = lp.getX() - offsetX[0], wy = lp.getY() - offsetY[0];
+                double angle1 = Math.atan2(wy, wx);
+                double angle2 = Math.atan2(vy, vx);
+                alfaPII = Math.toDegrees(angle1 - angle2);
+
+                Bounds boundsInScene = compas.localToScene(pataII.getBoundsInLocal());
+
+                // Coordenada del centro superior
+                double centerXInScene = (boundsInScene.getMinX() + boundsInScene.getMaxX()) / 2;
+                double topYInScene = boundsInScene.getMinY();
+                
+                // Convertimos esas coordenadas a coordenadas locales de cosasDibujadas
+                Point2D puntoEnCosas = compas.sceneToLocal(centerXInScene, topYInScene);
+                
+                
+                //System.out.println("Alfa: " + alfaPI + " Omega: " + omega + " Resta: " + (alfaPI-omega));
+                pataII.getTransforms().add(new Rotate((alfaPII - omegaI), puntoEnCosas.getX(), puntoEnCosas.getY()));
+                
+                omegaI = Math.toDegrees(angle1 - angle2);
+                
+                alfaPII = Math.toRadians(alfaPII) + previousAlfaPII;
+                compensacionX.set(-(Math.cos(Math.PI*3/2 - alfaPII) * 25));
+                compensacionY.set(25+(Math.sin(Math.PI*3/2 - alfaPII) * 25));
+
+                //System.out.println(previousAlfaPI + " Alfa: " + alfaPI);
+            }
+        });
+
+        pataII.setOnMouseReleased(eh -> {
+            if(pataII.isFocused()) {
+                previousAlfaPII = alfaPII;
+                alfaPII = 0;
+                omegaI = 0;
                 }
         });
     }
