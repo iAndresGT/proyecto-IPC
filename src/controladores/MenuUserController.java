@@ -102,7 +102,7 @@ public class MenuUserController implements Initializable {
         SessionContext.guardarDatosSesion();
         currentUser = null; // Quitar usuario
         ///Ir a primera ventana
-        cambiarVentana("/vistas/login.fxml", "Menú Inicio Nautica", event, null);
+        cambiarVentana("/vistas/login.fxml", "Carta Náutica UPV", event, null);
         
     }
 

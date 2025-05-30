@@ -219,7 +219,6 @@ public class RegisterController implements Initializable {
             stage.setScene(scene);
             stage.show();
             
-            //------------------- AHORA SI VA :DDDDDDDDDDDDDDDDDDDDDDD ------------------------//
         }
     }
 
@@ -257,7 +256,7 @@ public class RegisterController implements Initializable {
         //     - configuracion del stage
         //     - se muestra el stage de manera no modal mediante el metodo show()
         Stage stage = (Stage) regAvatar.getScene().getWindow();
-        stage.setTitle("Pantalla Inicio Nautica UPV");
+        stage.setTitle("Carta Náutica UPV");
         stage.setScene(scene);
         stage.show();
     }

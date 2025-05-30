@@ -52,7 +52,7 @@ public class SessionContext {
     public static Problem getProblem() {return currentProblem;}
     
     public static void setX(int z) {x = z;}
-    public static int getX() {return x+1;}
+    public static int getX() {return x;}
     /* ============================= */
     
     

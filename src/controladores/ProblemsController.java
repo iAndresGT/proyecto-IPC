@@ -111,7 +111,7 @@ public class ProblemsController implements Initializable {
     }    
     
     public void display(Problem p) {
-        display(p, SessionContext.getX());
+        display(p, SessionContext.getX() + 1);
     }
     
     protected void display(Problem p, int numP) {
@@ -161,7 +161,7 @@ public class ProblemsController implements Initializable {
         Scene scene = new Scene(root, 1200, 700);
         Stage stage = new Stage();
         stage.setScene(scene);
-        stage.setTitle("Mapa Mar");
+        stage.setTitle("Carta Náutica");
         stage.initModality(Modality.WINDOW_MODAL);
         
         stage.showAndWait();
@@ -239,14 +239,17 @@ public class ProblemsController implements Initializable {
                 {
                     x = (int) (Math.floor(Math.random()*l.size()));
                     Problem p = l.get(x);
-                    display(p, (x+1));
+                    SessionContext.setX(x); //numero de problema esta indexado de 0 a n-1
+                    display(p, (x+1)); //1-indexado para bonito
                     break;
                 }
             case 2:
                 {
-                    Problem p = l.get(x);
+                    Problem p = l.get((SessionContext.getX() + 1) % l.size()); //siguiente problema
+                    System.out.println(x + "??");
                     x = ++x % l.size(); // No sobrepasar la cantidad de problemas en la BD
-                    display(p, (x+1));
+                    SessionContext.setX(x);
+                    display(p, (x+1)); //para que sea 1-indexado
                     break;
                 }
             case 1:
@@ -263,9 +266,9 @@ public class ProblemsController implements Initializable {
 
                     stage.showAndWait();
                     /* ================== */
+                    x = SessionContext.getX();
+                    display(SessionContext.getProblem(), x+1); //1-indexado
                     
-                    display(SessionContext.getProblem(), x = SessionContext.getX());
-                    x--;
                     break;
                 }
         }

@@ -47,9 +47,10 @@ public class PoiUPVApp extends Application {
         // 3- asiganación de la escena al Stage que recibe el metodo 
         //     - configuracion del stage
         //     - se muestra el stage de manera no modal mediante el metodo show()
-        stage.setTitle("Pantalla Inicio Nautica UPV");
+        stage.setTitle("Carta Náutica UPV");
         stage.setScene(scene);
-        
+        stage.setMinHeight(660);
+        stage.setMinWidth(600);
         
         //------------ IMPORTANTE (Andrés) ----------- /////
         // PARA QUE ESTO FUNCIONE EN TODAS LAS PESTAÑAS, ES NECESARIO QUE SE MANTENGA LA MISMA VENTANA
