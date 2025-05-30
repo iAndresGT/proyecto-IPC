@@ -1384,17 +1384,16 @@ public class FXMLDocumentController implements Initializable {
     
     // ==============================================
     //                  ✦COMPAS✦
-    //                    >:(
+    //                     :/
     // ==============================================
     
     private Button compas = null;
-    private boolean girarC = false;
     private Button copyCompas = compas;
     private double alfaC = 0, previousAlfaC = alfaC;
     
     @FXML
     private void addCompas(ActionEvent event) {
-        System.out.println("COMPAS >:("); // NO BORRAR 
+        System.out.println("COMPAS D:"); // NO BORRAR 
         if(compasButton.isSelected()) {
             
             compas = new Button();
@@ -1411,39 +1410,18 @@ public class FXMLDocumentController implements Initializable {
             addPataI(compas);
             addPataII(compas);
 
-            final double[] offsetX = new double[2];
-            final double[] offsetY = new double[2];
+            final double[] offsetX = new double[1];
+            final double[] offsetY = new double[1];
 
             compas.setOnMousePressed(ev -> {
                 if(ev.getButton() != MouseButton.SECONDARY && compas.isFocused()) {
-                    girarC = false;
                     offsetX[0] = ev.getSceneX() - compas.getTranslateX();
                     offsetY[0] = ev.getSceneY() - compas.getTranslateY();
-                } else { 
-                    Point2D lp = compas.sceneToLocal(ev.getSceneX(), ev.getSceneY());
-
-                    offsetX[0] = compas.getWidth()/2;
-                    offsetY[0] = compas.getHeight()/2;
-                    offsetX[1] = lp.getX();
-                    offsetY[1] = lp.getY();
-                    girarC = true; 
                 }
            });
 
             compas.setOnMouseDragged(ev -> {
-                if(girarC && compas.isFocused()) { 
-                    /* Math.atan2(coordy, coordx) ->  Calcula el ángulo respecto del eje X(GPT)
-                    * v = Mouse(x,y) - Protractor(x,y) ; w = ActualMouse(x,y) - Protractor(x,y)
-                    * vx = xm - xp :: vy = ym - yp ; wx = xa - xp :: wy = ya - yp
-                    */
-                    Point2D lp = copyCompas.sceneToLocal(ev.getSceneX(), ev.getSceneY());
-                    double vx = offsetX[1] - offsetX[0], vy = offsetY[1] - offsetY[0];
-                    double wx = lp.getX() - offsetX[0], wy = lp.getY() - offsetY[0];
-                    double angle1 = Math.atan2(wy, wx);
-                    double angle2 = Math.atan2(vy, vx);
-                    alfaC = Math.toDegrees(angle1 - angle2) + previousAlfaC;
-                    compas.setRotate(alfaC);
-                } else {
+                if(compas.isFocused()) { 
                     compas.setTranslateX(ev.getSceneX() - offsetX[0]);
                     compas.setTranslateY(ev.getSceneY() - offsetY[0]);
                     
@@ -1453,16 +1431,13 @@ public class FXMLDocumentController implements Initializable {
                 }
             });
             
-            compas.setOnMouseReleased(eh -> {
-                if(girarC && compas.isFocused()) {
-                    copyCompas.setRotate(alfaC);
-                    previousAlfaC = alfaC;
-                    alfaC = 0;
-                }
-            });
-            
-        } else { mesa.getChildren().remove(compas); mesa.getChildren().remove(copyCompas);
-                    mesa.getChildren().remove(pataI); mesa.getChildren().remove(pataII);}
+        } else { 
+            mesa.getChildren().remove(compas); mesa.getChildren().remove(copyCompas);
+            mesa.getChildren().remove(pataI); mesa.getChildren().remove(pataII);
+            alfaC = 0; previousAlfaC = 0; // Reset Vals compas
+            alfaPI = 0; previousAlfaPI = 0; omega = 0; // Reset Vals pataI
+            alfaPII = 0; previousAlfaPII = 0; omegaI = 0; // Reset Vals pataII
+        }
     }  
     
     private Button pataI = null;
@@ -1489,11 +1464,11 @@ public class FXMLDocumentController implements Initializable {
         mesa.getChildren().add(pataI);
         
         /* ===== AJUSTE DE 45º ===== /
-        Bounds bounds = compas.localToScene(pataI.getBoundsInLocal());
+        Bounds boundsI = compas.localToScene(pataI.getBoundsInLocal());
 
         // Coordenada del centro superior
-        double centerX = (bounds.getMinX() + bounds.getMaxX()) / 2;
-        double topY = bounds.getMinY();
+        double centerX = (boundsI.getMinX() + boundsI.getMaxX()) / 2;
+        double topY = boundsI.getMinY();
 
         // Convertimos esas coordenadas a coordenadas locales de cosasDibujadas
         Point2D pC = compas.sceneToLocal(centerX, topY);
