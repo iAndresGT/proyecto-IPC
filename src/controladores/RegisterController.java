@@ -89,7 +89,7 @@ public class RegisterController implements Initializable {
     private void checkNick() throws NavDAOException {
         boolean isValid = User.checkNickName(regNick.getText());
         if(!isValid){
-            regNickError.setText("Usuario incorrecto (introduzca 6-15 caracteres)");
+            regNickError.setText("Usuario incorrecto (introduzca 6-15 caracteres)" + "\n" + "           (sin espacios puede utilizar '-' y '_')");
         }
         Navigation nav = Navigation.getInstance();
         if(nav.exitsNickName(regNick.getText())){
@@ -105,6 +105,7 @@ public class RegisterController implements Initializable {
         boolean isValid = User.checkPassword(regPass.getText());
         validPassword = isValid;
         showError(isValid, regPass, regPasswordError); //muestra o esconde el mensaje de error
+        regPasswordError2.setText("(con 1 mayúsucula, 1 minúscula, 1 dígito " + "\n" +" y 1 carácter especial)");
         showError(isValid, regPass, regPasswordError2); //muestra o esconde el mensaje de error
     }
     

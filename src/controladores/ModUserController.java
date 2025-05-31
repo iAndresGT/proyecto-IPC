@@ -123,6 +123,7 @@ public class ModUserController implements Initializable {
     private void checkPassword() {
         boolean isValid = User.checkPassword(modPass.getText());
         validPassword = isValid;
+        regPasswordError.setText("Contraseña incorrecta: introduzca 8-20 caracteres" + "\n" + "(con 1 mayúsucula, 1 minúscula, 1 dígito " + "\n" +" y 1 carácter especial)");
         showError(isValid, modPass, regPasswordError); //muestra o esconde el mensaje de error
     }
     

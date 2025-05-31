@@ -81,13 +81,16 @@
                         </TextField>
                      </children>
                   </VBox>
-                  <Label fx:id="regNickError" prefWidth="300.0" text="6-15 caracteres, sin espacios" textFill="RED" visible="false">
+                  <Label fx:id="regNickError" prefHeight="35.0" prefWidth="300.0" text="6-15 caracteres, sin espacios" textFill="RED" visible="false">
                      <HBox.margin>
                         <Insets top="20.0" />
                      </HBox.margin>
                      <font>
                         <Font name="System Bold" size="12.0" />
-                     </font></Label>
+                     </font>
+                     <padding>
+                        <Insets bottom="-10.0" />
+                     </padding></Label>
                </children>
             </HBox>
             <HBox alignment="CENTER_LEFT" minHeight="50.0" minWidth="600.0" prefHeight="100.0" prefWidth="800.0" GridPane.columnSpan="2" GridPane.rowIndex="1">
@@ -142,6 +145,9 @@
                            <font>
                               <Font name="System Bold" size="12.0" />
                            </font>
+                           <padding>
+                              <Insets bottom="-10.0" />
+                           </padding>
                         </Label>
                      </children>
                   </VBox>
@@ -213,7 +219,7 @@
                         </TextField>
                      </children>
                   </VBox>
-                  <Label fx:id="regEmailError" prefWidth="250.0" text="Email incorrecto" textFill="RED" visible="false">
+                  <Label fx:id="regEmailError" prefWidth="250.0" text="Introduzca una dirección e-mail valida" textFill="RED" visible="false">
                      <HBox.margin>
                         <Insets top="5.0" />
                      </HBox.margin>
