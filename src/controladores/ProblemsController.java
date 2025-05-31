@@ -22,6 +22,7 @@ import javafx.scene.control.RadioButton;
 import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -132,7 +133,6 @@ public class ProblemsController implements Initializable {
             RadioButton rb = (RadioButton) toggle;
             rb.setMouseTransparent(false); // permite clics
             rb.setFocusTraversable(true); // permite que se seleccione con tabulador
-            //rb.setStyle("-fx-background-color: white;"); ///Sobra de momento
             rb.setStyle("-fx-text-fill: black;"); // Resetear colores
         }
         
@@ -164,6 +164,7 @@ public class ProblemsController implements Initializable {
         stage.setTitle("Carta Náutica");
         stage.initModality(Modality.WINDOW_MODAL);
         
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/resources/logo.png")));
         stage.showAndWait();
     }
 
@@ -246,7 +247,6 @@ public class ProblemsController implements Initializable {
             case 2:
                 {
                     Problem p = l.get((SessionContext.getX() + 1) % l.size()); //siguiente problema
-                    System.out.println(x + "??");
                     x = ++x % l.size(); // No sobrepasar la cantidad de problemas en la BD
                     SessionContext.setX(x);
                     display(p, (x+1)); //para que sea 1-indexado

@@ -19,6 +19,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -120,6 +121,7 @@ public class MenuUserController implements Initializable {
         stage.setTitle("Modificar Perfil");
         stage.initModality(Modality.APPLICATION_MODAL);
         
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/resources/logo.png")));
         stage.showAndWait();
         refresh();
     }
@@ -148,6 +150,7 @@ public class MenuUserController implements Initializable {
         stage.setTitle("Seleccionar problema");
         stage.initModality(Modality.APPLICATION_MODAL);
         
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/resources/logo.png")));
         stage.showAndWait();
         /* ================== */
         
@@ -179,6 +182,7 @@ public class MenuUserController implements Initializable {
         stage.setTitle("Resultados de " + currentUser.getNickName());
         stage.initModality(Modality.APPLICATION_MODAL);
         
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/resources/logo.png")));
         stage.showAndWait();
         refresh();
     }

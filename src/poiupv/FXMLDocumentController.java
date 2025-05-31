@@ -103,8 +103,6 @@ public class FXMLDocumentController implements Initializable {
     @FXML
     private ToggleButton lineaButton;
     
-    //======== Probando Hallo :D =========
-    
     private Group cosasDibujadas = new Group();
     @FXML
     private StackPane mesa;
@@ -1393,7 +1391,7 @@ public class FXMLDocumentController implements Initializable {
     
     @FXML
     private void addCompas(ActionEvent event) {
-        System.out.println("COMPAS D:"); // NO BORRAR 
+        System.out.println("COMPAS D:"); 
         if(compasButton.isSelected()) {
             
             compas = new Button();
@@ -1462,24 +1460,6 @@ public class FXMLDocumentController implements Initializable {
         /* ==================================== */
         
         mesa.getChildren().add(pataI);
-        
-        /* ===== AJUSTE DE 45º ===== /
-        Bounds boundsI = compas.localToScene(pataI.getBoundsInLocal());
-
-        // Coordenada del centro superior
-        double centerX = (boundsI.getMinX() + boundsI.getMaxX()) / 2;
-        double topY = boundsI.getMinY();
-
-        // Convertimos esas coordenadas a coordenadas locales de cosasDibujadas
-        Point2D pC = compas.sceneToLocal(centerX, topY);
-        
-        pataI.getTransforms().add(new Rotate(45.0, pC.getX(), pC.getY()));
-        
-        previousAlfaPI = 45.0;
-        compensacionX.set(-(Math.cos(Math.PI*5/4) * 25));
-        compensacionY.set(25+(Math.sin(Math.PI*5/4) * 25));
-        
-        /* ========================= */
 
         final double[] offsetX = new double[2];
         final double[] offsetY = new double[2];
@@ -1487,7 +1467,6 @@ public class FXMLDocumentController implements Initializable {
         pataI.setOnMousePressed(ev -> {
             // Siempre gira
             Point2D lp = compas.sceneToLocal(ev.getSceneX(), ev.getSceneY());
-            
             
             offsetX[0] = compas.getWidth()/2;
             offsetY[0] = compas.getHeight() - offsetX[0];
@@ -1563,24 +1542,6 @@ public class FXMLDocumentController implements Initializable {
         /* ==================================== */
         
         mesa.getChildren().add(pataII);
-        
-        /* ===== AJUSTE DE 45º ===== /
-        Bounds bounds = compas.localToScene(pataI.getBoundsInLocal());
-
-        // Coordenada del centro superior
-        double centerX = (bounds.getMinX() + bounds.getMaxX()) / 2;
-        double topY = bounds.getMinY();
-
-        // Convertimos esas coordenadas a coordenadas locales de cosasDibujadas
-        Point2D pC = compas.sceneToLocal(centerX, topY);
-        
-        pataI.getTransforms().add(new Rotate(45.0, pC.getX(), pC.getY()));
-        
-        previousAlfaPI = 45.0;
-        compensacionX.set(-(Math.cos(Math.PI*5/4) * 25));
-        compensacionY.set(25+(Math.sin(Math.PI*5/4) * 25));
-        
-        /* ========================= */
 
         final double[] offsetX = new double[2];
         final double[] offsetY = new double[2];

@@ -77,7 +77,7 @@ public class PoiUPVApp extends Application {
             }
         });
         
-        
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/resources/logo.png")));
         stage.show();
     }
 
